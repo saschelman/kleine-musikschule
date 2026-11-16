@@ -8,27 +8,53 @@ async function exportToExcel() {
   console.log('Rufe Kursanmeldungen aus der Datenbank ab...');
   
   try {
-    const registrations = await prisma.courseRegistration.findMany({
-      orderBy: { createdAt: 'desc' },
-    });
+    const [pfinztalRegs, lesPetitsAmisRegs, drachenhoehleRegs, archiveRegs] = await Promise.all([
+      prisma.kursPfinztal.findMany({ orderBy: { createdAt: 'desc' } }),
+      prisma.kursLesPetitsAmis.findMany({ orderBy: { createdAt: 'desc' } }),
+      prisma.kursKitaDrachenhoehle.findMany({ orderBy: { createdAt: 'desc' } }),
+      prisma.courseRegistration.findMany({ orderBy: { createdAt: 'desc' } }),
+    ]);
 
-    if (registrations.length === 0) {
+    const totalCount =
+      pfinztalRegs.length + lesPetitsAmisRegs.length + drachenhoehleRegs.length + archiveRegs.length;
+
+    if (totalCount === 0) {
       console.log('Keine Kursanmeldungen gefunden.');
       return;
     }
 
     const workbook = new ExcelJS.Workbook();
-    
-    // Gruppiere Anmeldungen nach Kurs
-    const groupedRegistrations = registrations.reduce((acc, reg) => {
-      // Wenn es eine Kurszeit gibt, hängen wir sie für die Gruppierung an den Kursnamen an
-      const groupKey = reg.kurs + (reg.kurszeit ? ` (${reg.kurszeit.split(' ')[0]} ${reg.kurszeit.split(' ')[1]})` : '');
-      if (!acc[groupKey]) {
-        acc[groupKey] = [];
-      }
-      acc[groupKey].push(reg);
-      return acc;
-    }, {});
+    const groupedRegistrations = {};
+
+    pfinztalRegs.forEach((reg) => {
+      const timeSuffix = reg.kurszeit ? ` (${reg.kurszeit.split(' ')[0]} ${reg.kurszeit.split(' ')[1]})` : '';
+      const groupKey = `Pfinztal${timeSuffix}`;
+      if (!groupedRegistrations[groupKey]) groupedRegistrations[groupKey] = [];
+      groupedRegistrations[groupKey].push({ ...reg, kurs: 'Musikkurs für Kinder (Pfinztal)' });
+    });
+
+    if (lesPetitsAmisRegs.length > 0) {
+      groupedRegistrations['Les Petits Amis'] = lesPetitsAmisRegs.map((reg) => ({
+        ...reg,
+        kurs: 'Musikkurs für Kinder (Les Petits Amis)',
+      }));
+    }
+
+    if (drachenhoehleRegs.length > 0) {
+      groupedRegistrations['Kita Drachenhöhle'] = drachenhoehleRegs.map((reg) => ({
+        ...reg,
+        kurs: 'Musikkurs für Kinder (Kita Drachenhöhle)',
+      }));
+    }
+
+    archiveRegs.forEach((reg) => {
+      const groupKey =
+        'Archiv - ' +
+        reg.kurs +
+        (reg.kurszeit ? ` (${reg.kurszeit.split(' ')[0]} ${reg.kurszeit.split(' ')[1]})` : '');
+      if (!groupedRegistrations[groupKey]) groupedRegistrations[groupKey] = [];
+      groupedRegistrations[groupKey].push(reg);
+    });
 
     const columns = [
       { header: 'ID', key: 'id', width: 10 },
@@ -101,7 +127,7 @@ async function exportToExcel() {
     await workbook.xlsx.writeFile(filePath);
     
     console.log(`\n✅ Erfolgreich exportiert!`);
-    console.log(`Es wurden ${registrations.length} Anmeldungen in ${Object.keys(groupedRegistrations).length} Tabellenblätter (Kurse) aufgeteilt und gespeichert in:`);
+    console.log(`Es wurden ${totalCount} Anmeldungen in ${Object.keys(groupedRegistrations).length} Tabellenblätter (Kurse) aufgeteilt und gespeichert in:`);
     console.log(filePath);
 
   } catch (error) {

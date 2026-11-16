@@ -95,24 +95,45 @@ async function handleCourseRegistration(req, res) {
   });
 
   try {
-    await prisma.courseRegistration.create({
-      data: {
-        kurs,
-        kurszeit: kurszeit || null,
-        kVorname,
-        kNachname,
-        alter: alter || null,
-        vVorname,
-        vNachname,
-        adresse,
-        email,
-        telefon,
-        nachricht: nachricht || null,
-        agb,
-        datenschutz,
-        medien,
-      },
-    });
+    const baseData = {
+      kVorname,
+      kNachname,
+      alter: alter || null,
+      vVorname,
+      vNachname,
+      adresse,
+      email,
+      telefon,
+      nachricht: nachricht || null,
+      agb,
+      datenschutz,
+      medien,
+    };
+
+    if (kurs.includes("Pfinztal")) {
+      await prisma.kursPfinztal.create({
+        data: {
+          ...baseData,
+          kurszeit: kurszeit || null,
+        },
+      });
+    } else if (kurs.includes("Les Petits Amis")) {
+      await prisma.kursLesPetitsAmis.create({
+        data: baseData,
+      });
+    } else if (kurs.includes("Drachenhöhle") || kurs.includes("Drachenhoehle")) {
+      await prisma.kursKitaDrachenhoehle.create({
+        data: baseData,
+      });
+    } else {
+      await prisma.courseRegistration.create({
+        data: {
+          ...baseData,
+          kurs,
+          kurszeit: kurszeit || null,
+        },
+      });
+    }
   } catch (dbError) {
     console.error("[db-error] Fehler beim Speichern der Kursanmeldung in der DB:", dbError);
   }
