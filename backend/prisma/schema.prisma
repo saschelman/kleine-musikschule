@@ -29,6 +29,67 @@ model CourseRegistration {
   medien      Boolean @default(false)
 }
 
+model KursPfinztal {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+
+  kurszeit  String?
+  kVorname  String
+  kNachname String
+  alter     String?
+  vVorname  String
+  vNachname String
+  bezahlt   Boolean @default(false)
+  adresse   String
+  email     String
+  telefon   String
+  nachricht String? @db.Text
+
+  agb         Boolean @default(false)
+  datenschutz Boolean @default(false)
+  medien      Boolean @default(false)
+}
+
+model KursLesPetitsAmis {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+
+  kVorname  String
+  kNachname String
+  alter     String?
+  vVorname  String
+  vNachname String
+  bezahlt   Boolean @default(false)
+  adresse   String
+  email     String
+  telefon   String
+  nachricht String? @db.Text
+
+  agb         Boolean @default(false)
+  datenschutz Boolean @default(false)
+  medien      Boolean @default(false)
+}
+
+model KursKitaDrachenhoehle {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+
+  kVorname  String
+  kNachname String
+  alter     String?
+  vVorname  String
+  vNachname String
+  bezahlt   Boolean @default(false)
+  adresse   String
+  email     String
+  telefon   String
+  nachricht String? @db.Text
+
+  agb         Boolean @default(false)
+  datenschutz Boolean @default(false)
+  medien      Boolean @default(false)
+}
+
 model ContactRequest {
   id        Int      @id @default(autoincrement())
   createdAt DateTime @default(now())
