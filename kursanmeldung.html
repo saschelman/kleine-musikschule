@@ -532,8 +532,8 @@
                   <h4>Termine &amp; Uhrzeit</h4>
                   <p style="line-height: 1.5; margin-bottom: 0.75rem">
                     Kurs 1 &amp; 2:
-                    <strong>montags um 15:10 - 15:40 Uhr und 15:50 - 16:20 Uhr (bereits voll)</strong><br />
-                    Kurs 3: <strong>montags um 14:30 - 15:00 Uhr</strong>
+                    <strong>montags um 15:10 - 15:40 Uhr und 15:50 - 16:20 Uhr</strong><br />
+                    Kurs 3: <strong>montags um 14:30 - 15:00 Uhr (noch nicht freigegeben)</strong>
                   </p>
                   <ul
                     style="
@@ -546,16 +546,16 @@
                       gap: 0.2rem;
                     "
                   >
-                    <li>12.10.2026</li>
-                    <li>19.10.2026</li>
-                    <li>26.10.2026</li>
-                    <li>02.11.2026</li>
-                    <li>09.11.2026</li>
-                    <li>16.11.2026</li>
-                    <li>23.11.2026</li>
-                    <li>30.11.2026</li>
-                    <li>07.12.2026</li>
-                    <li>14.12.2026</li>
+                    <li>18.01.2027</li>
+                    <li>25.01.2027</li>
+                    <li>01.02.2027</li>
+                    <li>08.02.2027</li>
+                    <li>15.02.2027</li>
+                    <li>22.02.2027</li>
+                    <li>01.03.2027</li>
+                    <li>08.03.2027</li>
+                    <li>15.03.2027</li>
+                    <li>22.03.2027</li>
                   </ul>
                 </div>
                 <div class="course-info-section">
@@ -611,8 +611,7 @@
             >
               ⏳
               <strong>Wichtiger Hinweis:</strong>
-              Alle unsere Kurse sind leider bereits vollständig belegt.<br />
-              Wir freuen uns über das große Interesse und informieren hier über neue Termine.
+              Der Anmeldeschluss für diesen Kurs ist am 11. Januar um 0:00 Uhr.
             </p>
             <form action="https://noreply-email.onrender.com/api/kursanmeldung" id="registrationForm" method="POST">
               <input name="Kursanmeldung" type="hidden" value="Musikkurs für Kinder (Pfinztal)" />
@@ -654,29 +653,24 @@
                   <div style="display: flex; gap: 2rem; flex-wrap: wrap; margin-top: 0.5rem">
                     <div>
                       <input
-                        disabled=""
+                        checked=""
                         id="kurszeit_1"
                         name="Kurszeit"
                         required=""
                         type="radio"
                         value="Kurs 1 (15:10 - 15:40 Uhr)"
                       />
-                      <label for="kurszeit_1" style="color: gray">
-                        Kurs 1 (15:10 - 15:40 Uhr) – Leider bereits voll
-                      </label>
+                      <label for="kurszeit_1">Kurs 1 (15:10 - 15:40 Uhr)</label>
                     </div>
                     <div>
                       <input
-                        disabled=""
                         id="kurszeit_2"
                         name="Kurszeit"
                         required=""
                         type="radio"
                         value="Kurs 2 (15:50 - 16:20 Uhr)"
                       />
-                      <label for="kurszeit_2" style="color: gray">
-                        Kurs 2 (15:50 - 16:20 Uhr) – Leider bereits voll
-                      </label>
+                      <label for="kurszeit_2">Kurs 2 (15:50 - 16:20 Uhr)</label>
                     </div>
                     <div>
                       <input
@@ -688,7 +682,7 @@
                         value="Kurs 3 (14:30 - 15:00 Uhr)"
                       />
                       <label for="kurszeit_3" style="color: gray">
-                        Kurs 3 (14:30 - 15:00 Uhr) – Leider bereits voll
+                        Kurs 3 (14:30 - 15:00 Uhr) – Noch nicht freigegeben
                       </label>
                     </div>
                   </div>
@@ -730,9 +724,9 @@
               </div>
               <ul class="actions">
                 <li>
-                  <input class="primary" disabled="" type="submit" value="Verbindliche Anmeldung senden" />
+                  <input class="primary" type="submit" value="Verbindliche Anmeldung senden" />
                 </li>
-                <li><input disabled="" type="reset" value="Zurücksetzen" /></li>
+                <li><input type="reset" value="Zurücksetzen" /></li>
               </ul>
             </form>
           </section>
