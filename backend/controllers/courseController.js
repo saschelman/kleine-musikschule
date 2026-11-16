@@ -5,6 +5,7 @@ const { sanitizeText, isValidEmail } = require("../utils/validation");
 const {
   getCourseRegistrationAutoReplyHtml,
   getLesPetitsAmisRegistrationAutoReplyHtml,
+  getKitaDrachenhoehleRegistrationAutoReplyHtml,
   getPfinztalRegistrationAutoReplyHtml,
   getInternalCourseRegistrationHtml,
 } = require("../emails/templates");
@@ -16,12 +17,17 @@ async function sendKursanmeldungConfirmationEmail(kVorname, vVorname, email, cou
   if (courseName && courseName.includes("Les Petits Amis")) {
     htmlContent = getLesPetitsAmisRegistrationAutoReplyHtml(kVorname, vVorname, courseName);
     icsAttachment = getIcsAttachment("assets/downloads/les-petits-amis-termine.ics", "Les-Petits-Amis-Termine.ics");
+  } else if (courseName && (courseName.includes("Drachenhöhle") || courseName.includes("Drachenhoehle"))) {
+    htmlContent = getKitaDrachenhoehleRegistrationAutoReplyHtml(kVorname, vVorname, courseName);
+    icsAttachment = getIcsAttachment("assets/downloads/kita-drachenhoehle-termine.ics", "Kita-Drachenhoehle-Termine.ics");
   } else if (courseName && courseName.includes("Pfinztal")) {
     htmlContent = getPfinztalRegistrationAutoReplyHtml(kVorname, vVorname, courseName, kurszeit);
-    const icsFile =
-      kurszeit && kurszeit.includes("15:10")
-        ? "assets/downloads/pfinztal-termine-1.ics"
-        : "assets/downloads/pfinztal-termine-2.ics";
+    let icsFile = "assets/downloads/pfinztal-termine-2.ics";
+    if (kurszeit && kurszeit.includes("15:10")) {
+      icsFile = "assets/downloads/pfinztal-termine-1.ics";
+    } else if (kurszeit && kurszeit.includes("14:30")) {
+      icsFile = "assets/downloads/pfinztal-termine-3.ics";
+    }
     icsAttachment = getIcsAttachment(icsFile, "Pfinztal-Termine.ics");
   } else {
     htmlContent = getCourseRegistrationAutoReplyHtml(vVorname, courseName, kurszeit);

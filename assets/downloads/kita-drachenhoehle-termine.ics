@@ -1,0 +1,75 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kleine Musikschule Karlsruhe//Kita Drachenhoehle//DE
+BEGIN:VEVENT
+SUMMARY:Musikkurs - Kita Drachenhöhle
+DTSTART;TZID=Europe/Berlin:20270120T093000
+DTEND;TZID=Europe/Berlin:20270120T100000
+LOCATION:Steinhäuserstraße 2, 76135 Karlsruhe
+DESCRIPTION:Kleine Musikschule Karlsruhe - Kita Drachenhöhle
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Musikkurs - Kita Drachenhöhle
+DTSTART;TZID=Europe/Berlin:20270127T093000
+DTEND;TZID=Europe/Berlin:20270127T100000
+LOCATION:Steinhäuserstraße 2, 76135 Karlsruhe
+DESCRIPTION:Kleine Musikschule Karlsruhe - Kita Drachenhöhle
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Musikkurs - Kita Drachenhöhle
+DTSTART;TZID=Europe/Berlin:20270203T093000
+DTEND;TZID=Europe/Berlin:20270203T100000
+LOCATION:Steinhäuserstraße 2, 76135 Karlsruhe
+DESCRIPTION:Kleine Musikschule Karlsruhe - Kita Drachenhöhle
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Musikkurs - Kita Drachenhöhle
+DTSTART;TZID=Europe/Berlin:20270210T093000
+DTEND;TZID=Europe/Berlin:20270210T100000
+LOCATION:Steinhäuserstraße 2, 76135 Karlsruhe
+DESCRIPTION:Kleine Musikschule Karlsruhe - Kita Drachenhöhle
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Musikkurs - Kita Drachenhöhle
+DTSTART;TZID=Europe/Berlin:20270217T093000
+DTEND;TZID=Europe/Berlin:20270217T100000
+LOCATION:Steinhäuserstraße 2, 76135 Karlsruhe
+DESCRIPTION:Kleine Musikschule Karlsruhe - Kita Drachenhöhle
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Musikkurs - Kita Drachenhöhle
+DTSTART;TZID=Europe/Berlin:20270224T093000
+DTEND;TZID=Europe/Berlin:20270224T100000
+LOCATION:Steinhäuserstraße 2, 76135 Karlsruhe
+DESCRIPTION:Kleine Musikschule Karlsruhe - Kita Drachenhöhle
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Musikkurs - Kita Drachenhöhle
+DTSTART;TZID=Europe/Berlin:20270303T093000
+DTEND;TZID=Europe/Berlin:20270303T100000
+LOCATION:Steinhäuserstraße 2, 76135 Karlsruhe
+DESCRIPTION:Kleine Musikschule Karlsruhe - Kita Drachenhöhle
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Musikkurs - Kita Drachenhöhle
+DTSTART;TZID=Europe/Berlin:20270310T093000
+DTEND;TZID=Europe/Berlin:20270310T100000
+LOCATION:Steinhäuserstraße 2, 76135 Karlsruhe
+DESCRIPTION:Kleine Musikschule Karlsruhe - Kita Drachenhöhle
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Musikkurs - Kita Drachenhöhle
+DTSTART;TZID=Europe/Berlin:20270317T093000
+DTEND;TZID=Europe/Berlin:20270317T100000
+LOCATION:Steinhäuserstraße 2, 76135 Karlsruhe
+DESCRIPTION:Kleine Musikschule Karlsruhe - Kita Drachenhöhle
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Musikkurs - Kita Drachenhöhle
+DTSTART;TZID=Europe/Berlin:20270324T093000
+DTEND;TZID=Europe/Berlin:20270324T100000
+LOCATION:Steinhäuserstraße 2, 76135 Karlsruhe
+DESCRIPTION:Kleine Musikschule Karlsruhe - Kita Drachenhöhle
+END:VEVENT
+END:VCALENDAR
+

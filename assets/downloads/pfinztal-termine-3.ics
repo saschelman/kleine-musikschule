@@ -1,0 +1,75 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kleine Musikschule Karlsruhe//Musikkurs Pfinztal//DE
+BEGIN:VEVENT
+SUMMARY:Musikkurs für Kinder (Pfinztal)
+DTSTART;TZID=Europe/Berlin:20270118T143000
+DTEND;TZID=Europe/Berlin:20270118T150000
+LOCATION:Dieselstrasse 1, 76327 Pfinztal
+DESCRIPTION:Kleine Musikschule Karlsruhe - Musikkurs für Kinder (Pfinztal)
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Musikkurs für Kinder (Pfinztal)
+DTSTART;TZID=Europe/Berlin:20270125T143000
+DTEND;TZID=Europe/Berlin:20270125T150000
+LOCATION:Dieselstrasse 1, 76327 Pfinztal
+DESCRIPTION:Kleine Musikschule Karlsruhe - Musikkurs für Kinder (Pfinztal)
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Musikkurs für Kinder (Pfinztal)
+DTSTART;TZID=Europe/Berlin:20270201T143000
+DTEND;TZID=Europe/Berlin:20270201T150000
+LOCATION:Dieselstrasse 1, 76327 Pfinztal
+DESCRIPTION:Kleine Musikschule Karlsruhe - Musikkurs für Kinder (Pfinztal)
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Musikkurs für Kinder (Pfinztal)
+DTSTART;TZID=Europe/Berlin:20270208T143000
+DTEND;TZID=Europe/Berlin:20270208T150000
+LOCATION:Dieselstrasse 1, 76327 Pfinztal
+DESCRIPTION:Kleine Musikschule Karlsruhe - Musikkurs für Kinder (Pfinztal)
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Musikkurs für Kinder (Pfinztal)
+DTSTART;TZID=Europe/Berlin:20270215T143000
+DTEND;TZID=Europe/Berlin:20270215T150000
+LOCATION:Dieselstrasse 1, 76327 Pfinztal
+DESCRIPTION:Kleine Musikschule Karlsruhe - Musikkurs für Kinder (Pfinztal)
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Musikkurs für Kinder (Pfinztal)
+DTSTART;TZID=Europe/Berlin:20270222T143000
+DTEND;TZID=Europe/Berlin:20270222T150000
+LOCATION:Dieselstrasse 1, 76327 Pfinztal
+DESCRIPTION:Kleine Musikschule Karlsruhe - Musikkurs für Kinder (Pfinztal)
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Musikkurs für Kinder (Pfinztal)
+DTSTART;TZID=Europe/Berlin:20270301T143000
+DTEND;TZID=Europe/Berlin:20270301T150000
+LOCATION:Dieselstrasse 1, 76327 Pfinztal
+DESCRIPTION:Kleine Musikschule Karlsruhe - Musikkurs für Kinder (Pfinztal)
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Musikkurs für Kinder (Pfinztal)
+DTSTART;TZID=Europe/Berlin:20270308T143000
+DTEND;TZID=Europe/Berlin:20270308T150000
+LOCATION:Dieselstrasse 1, 76327 Pfinztal
+DESCRIPTION:Kleine Musikschule Karlsruhe - Musikkurs für Kinder (Pfinztal)
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Musikkurs für Kinder (Pfinztal)
+DTSTART;TZID=Europe/Berlin:20270315T143000
+DTEND;TZID=Europe/Berlin:20270315T150000
+LOCATION:Dieselstrasse 1, 76327 Pfinztal
+DESCRIPTION:Kleine Musikschule Karlsruhe - Musikkurs für Kinder (Pfinztal)
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Musikkurs für Kinder (Pfinztal)
+DTSTART;TZID=Europe/Berlin:20270322T143000
+DTEND;TZID=Europe/Berlin:20270322T150000
+LOCATION:Dieselstrasse 1, 76327 Pfinztal
+DESCRIPTION:Kleine Musikschule Karlsruhe - Musikkurs für Kinder (Pfinztal)
+END:VEVENT
+END:VCALENDAR
+

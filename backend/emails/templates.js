@@ -192,16 +192,47 @@ function getLesPetitsAmisRegistrationAutoReplyHtml(kVorname, vVorname, courseNam
     ${externalInfoBox(
       `
       <ul style="margin: 10px 0; padding-left: 20px; font-size: 15px; line-height: 1.5; color: ${STYLE.colors.text};">
-        <li>12.10.2026</li>
-        <li>19.10.2026</li>
-        <li>26.10.2026</li>
-        <li>02.11.2026</li>
-        <li>09.11.2026</li>
-        <li>16.11.2026</li>
-        <li>23.11.2026</li>
-        <li>30.11.2026</li>
-        <li>07.12.2026</li>
-        <li>14.12.2026</li>
+        <li>18.01.2027</li>
+        <li>25.01.2027</li>
+        <li>01.02.2027</li>
+        <li>08.02.2027</li>
+        <li>15.02.2027</li>
+        <li>22.02.2027</li>
+        <li>01.03.2027</li>
+        <li>08.03.2027</li>
+        <li>15.03.2027</li>
+        <li>22.03.2027</li>
+      </ul>
+      <p style="margin-top: 15px; font-size: 14px; color: ${STYLE.colors.lightText};">
+        📅 <em>Die Termine findest du auch als iCal-Datei im Anhang dieser E-Mail – einfach öffnen und im Kalender speichern!</em>
+      </p>
+    `,
+      "Die Termine im Überblick",
+    )}
+  `;
+
+  return externalEmailLayout("Vielen Dank für die Anmeldung! 🎵", content);
+}
+
+function getKitaDrachenhoehleRegistrationAutoReplyHtml(kVorname, vVorname, courseName) {
+  const content = `
+    <p style="font-size: 16px; line-height: 1.6;">Hallo <strong>${kVorname}</strong> und <strong>${vVorname}</strong>,</p>
+    <p style="font-size: 16px; line-height: 1.6;">
+      ich habe eure Anmeldung für den <strong>Musikkurs für Kinder (Kita Drachenhöhle)</strong> erhalten. Ich freue mich wirklich sehr über das Interesse!
+    </p>
+    ${externalInfoBox(
+      `
+      <ul style="margin: 10px 0; padding-left: 20px; font-size: 15px; line-height: 1.5; color: ${STYLE.colors.text};">
+        <li>20.01.2027</li>
+        <li>27.01.2027</li>
+        <li>03.02.2027</li>
+        <li>10.02.2027</li>
+        <li>17.02.2027</li>
+        <li>24.02.2027</li>
+        <li>03.03.2027</li>
+        <li>10.03.2027</li>
+        <li>17.03.2027</li>
+        <li>24.03.2027</li>
       </ul>
       <p style="margin-top: 15px; font-size: 14px; color: ${STYLE.colors.lightText};">
         📅 <em>Die Termine findest du auch als iCal-Datei im Anhang dieser E-Mail – einfach öffnen und im Kalender speichern!</em>
@@ -228,16 +259,16 @@ function getPfinztalRegistrationAutoReplyHtml(kVorname, vVorname, courseName, ku
     ${externalInfoBox(
       `
       <ul style="margin: 10px 0; padding-left: 20px; font-size: 15px; line-height: 1.5; color: ${STYLE.colors.text};">
-        <li>12.10.2026</li>
-        <li>19.10.2026</li>
-        <li>26.10.2026</li>
-        <li>02.11.2026</li>
-        <li>09.11.2026</li>
-        <li>16.11.2026</li>
-        <li>23.11.2026</li>
-        <li>30.11.2026</li>
-        <li>07.12.2026</li>
-        <li>14.12.2026</li>
+        <li>18.01.2027</li>
+        <li>25.01.2027</li>
+        <li>01.02.2027</li>
+        <li>08.02.2027</li>
+        <li>15.02.2027</li>
+        <li>22.02.2027</li>
+        <li>01.03.2027</li>
+        <li>08.03.2027</li>
+        <li>15.03.2027</li>
+        <li>22.03.2027</li>
       </ul>
       <p style="margin-top: 15px; font-size: 14px; color: ${STYLE.colors.lightText};">
         📅 <em>Die Termine findest du auch als iCal-Datei im Anhang dieser E-Mail – einfach öffnen und im Kalender speichern!</em>
@@ -409,6 +440,7 @@ module.exports = {
   getContactAutoReplyHtml,
   getCourseRegistrationAutoReplyHtml,
   getLesPetitsAmisRegistrationAutoReplyHtml,
+  getKitaDrachenhoehleRegistrationAutoReplyHtml,
   getPfinztalRegistrationAutoReplyHtml,
   getInternalCourseRegistrationHtml,
   getInternalContactText,
