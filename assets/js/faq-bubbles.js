@@ -3,6 +3,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const faqTools = document.querySelector(".faq-tools");
   if (!faqGrid) return;
 
+  // On mobile and small tablets (<= 768px), keep the searchable accordion grid (faq.js)
+  // so touch scrolling and readability remain optimal on small screens.
+  if (window.innerWidth <= 768 || typeof d3 === "undefined") return;
+
   // Inject realistic bubble styles
   const style = document.createElement("style");
   style.innerHTML = `
@@ -76,8 +80,8 @@ document.addEventListener("DOMContentLoaded", () => {
     };
   });
 
-  const width = container.clientWidth;
-  const height = container.clientHeight;
+  let width = container.clientWidth;
+  let height = container.clientHeight;
 
   // Setup D3 Simulation
   const simulation = d3
@@ -180,11 +184,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Resize handler
   window.addEventListener("resize", () => {
-    const newWidth = container.clientWidth;
-    const newHeight = container.clientHeight;
-    simulation.force("center", d3.forceCenter(newWidth / 2, newHeight / 2));
-    simulation.force("x", d3.forceX(newWidth / 2).strength(0.015));
-    simulation.force("y", d3.forceY(newHeight / 2).strength(0.015));
+    width = container.clientWidth;
+    height = container.clientHeight;
+    simulation.force("center", d3.forceCenter(width / 2, height / 2));
+    simulation.force("x", d3.forceX(width / 2).strength(0.015));
+    simulation.force("y", d3.forceY(height / 2).strength(0.015));
     simulation.alpha(0.3).restart();
   });
 });

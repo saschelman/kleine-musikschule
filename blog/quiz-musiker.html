@@ -501,9 +501,17 @@
         .result-actions {
           flex-direction: column;
         }
+        .btn-start,
         .btn-primary,
         .btn-secondary {
           width: 100%;
+          max-width: 100%;
+          height: auto !important;
+          min-height: 3.25rem !important;
+          padding: 0.85rem 1.25rem !important;
+          white-space: normal !important;
+          line-height: 1.3 !important;
+          text-align: center;
         }
       }
 
@@ -982,9 +990,13 @@
       function resetQuiz() {
         currentQuestion = 0;
         answers = [];
+        selectedInstrument = null;
         document.getElementById("quiz-result").innerHTML = "";
         document.getElementById("quiz-result").classList.remove("active");
+        document.getElementById("quiz-questions").innerHTML = "";
         document.getElementById("quiz-questions").style.display = "block";
+        document.getElementById("instrument-step").classList.add("hidden");
+        document.getElementById("instrument-step").classList.remove("active");
         document.getElementById("quiz-start").style.display = "block";
         document.getElementById("progress-container").classList.add("hidden");
         document.getElementById("progress-fill").style.width = "0%";

@@ -261,6 +261,7 @@
 
       .chord-variants {
         display: flex;
+        flex-wrap: wrap;
         justify-content: center;
         gap: 0.5em;
         margin-bottom: 1.5em;
@@ -566,16 +567,49 @@
       }
 
       @media screen and (max-width: 736px) {
-        .fretboard-grid {
-          min-width: calc(30px + (var(--fret-count, 15) * 50px));
+        .fretboard-container {
+          padding: 1.25em 0.75em;
+          margin: 1.5em auto;
+        }
+
+        .fretboard {
+          padding: 1em 0.75em;
         }
 
         .fretboard-grid {
+          min-width: calc(30px + (var(--fret-count, 15) * 50px));
           grid-template-columns: 30px repeat(var(--fret-count, 15), 50px);
         }
 
         .fret {
-          height: 35px;
+          height: 36px;
+        }
+
+        .finger-dot {
+          width: 30px;
+          height: 28px;
+          font-size: 0.85em;
+          border-width: 2px;
+        }
+
+        .string-label {
+          font-size: 1em;
+          letter-spacing: 0;
+        }
+
+        .root-tab {
+          padding: 0.5em 0.95em;
+          font-size: 0.95em;
+        }
+
+        .chord-types-row {
+          padding: 0 0.25em;
+          gap: 0.5em;
+        }
+
+        .chord-type-btn {
+          padding: 0.55em 0.95em;
+          font-size: 0.85em;
         }
 
         .chord-display-name {
@@ -583,7 +617,7 @@
         }
 
         .legend-box {
-          padding: 1.5em;
+          padding: 1.25em 1em;
         }
 
         .legend-list li {

@@ -41,19 +41,69 @@ iframe {
 /* Base text wrapping and hyphenation */
 p,
 li,
-a,
-span,
-blockquote,
-label,
-td,
-th {
+blockquote {
   max-width: 100%;
-  overflow-wrap: anywhere;
   overflow-wrap: break-word;
   word-wrap: break-word;
   -webkit-hyphens: auto;
   -ms-hyphens: auto;
   hyphens: auto;
+}
+
+a,
+span,
+label,
+td,
+th {
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+/* Prevent hyphenation on navigation, header, and buttons */
+#header,
+#header *,
+#menu,
+#menu *,
+.button,
+button,
+input[type="submit"],
+input[type="reset"],
+input[type="button"],
+.course-cta,
+.root-tab,
+.chord-type-btn,
+.variant-btn {
+  -webkit-hyphens: none !important;
+  -ms-hyphens: none !important;
+  hyphens: none !important;
+}
+
+/* Header logo alignment on narrow mobile screens */
+#header .logo {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+@media (max-width: 420px) {
+  #header .logo {
+    padding: 0 0.65em;
+    font-size: 0.72em;
+    letter-spacing: 0.12em;
+  }
+
+  #header .logo img,
+  #header .logo .logo-img {
+    height: 2em;
+    margin-right: 0.35em;
+  }
+
+  #header nav a[href="#menu"] {
+    width: 3.5em !important;
+    text-indent: 3.5em !important;
+  }
 }
 
 /* Headings scale and wrap on small viewports */
@@ -64,7 +114,6 @@ h4,
 h5,
 h6 {
   max-width: 100%;
-  overflow-wrap: anywhere;
   overflow-wrap: break-word;
   word-wrap: break-word;
   -webkit-hyphens: auto;
@@ -223,15 +272,25 @@ header.major > p {
   }
 }
 
-/* Tiles: revert to original gutterless layout */
+/* Tiles: revert to original gutterless layout and stack cleanly on small screens */
 .tiles {
   gap: 0;
+}
+
+@media (max-width: 736px) {
+  .tiles article {
+    width: 100% !important;
+  }
 }
 
 /* Rows and columns: stack earlier on tight screens */
 @media (max-width: 920px) {
   .row > * {
     width: 100% !important;
+  }
+
+  .row > * + * {
+    margin-top: 1.5em;
   }
 }
 

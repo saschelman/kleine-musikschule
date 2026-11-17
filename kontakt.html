@@ -160,6 +160,17 @@
         box-sizing: border-box;
       }
 
+      @media (max-width: 640px) {
+        #contact form ul.actions {
+          flex-direction: column;
+        }
+
+        #contact form ul.actions li {
+          flex: 1 1 auto;
+          width: 100%;
+        }
+      }
+
       /* Datenschutz-Checkbox: native, clean und lesbar */
       #contact .consent-field {
         display: flex;
@@ -304,7 +315,7 @@
                       style="
                         margin-top: 0.5em;
                         width: 100%;
-                        padding: 0.75em 1.5em;
+                        padding: 0.75em 1.25em;
                         font-weight: 600;
                         border-radius: 4px;
                         cursor: pointer;
@@ -314,6 +325,9 @@
                         justify-content: center;
                         text-align: center;
                         gap: 0.4em;
+                        height: auto;
+                        line-height: 1.4;
+                        white-space: normal;
                       "
                     >
                       📍 Standort teilen (optional)
