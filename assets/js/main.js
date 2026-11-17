@@ -27,7 +27,7 @@
         prefix = src.substring(0, idx);
       }
     }
-    responsiveLink.href = (prefix || "/") + "assets/css/responsive-overrides.css?v=20261030";
+    responsiveLink.href = prefix + "assets/css/responsive-overrides.css?v=20261117";
     document.head.appendChild(responsiveLink);
   }
 

@@ -29,7 +29,7 @@
     <meta name="twitter:image" content="https://www.kleine-musikschule.de/images/preise.jpg" />
     <meta name="twitter:image:alt" content="Preistafel der kleinen Musikschule Karlsruhe" />
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="index, follow" />
     <link
       rel="preload"
@@ -48,7 +48,7 @@
       /* Modern pricing cards */
       .pricing-container {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
         gap: 2em;
         margin: 3em 0;
       }
@@ -296,6 +296,10 @@
           min-width: 100%;
           max-width: 100%;
           flex: 1 1 100%;
+        }
+
+        #map {
+          height: 360px;
         }
       }
 
@@ -778,7 +782,7 @@
                   resultDiv.style.background = "rgba(34, 197, 94, 0.18)";
                   resultDiv.style.border = "2px solid rgba(34, 197, 94, 0.5)";
                   resultDiv.innerHTML = `
-                    <strong style="color: #86efac;">✓ Sorglos Stadt</strong><br>
+                    <strong style="color: #15803d;">✓ Sorglos Stadt</strong><br>
                     <p style="margin: 0.25em 0;">Dein Standort liegt in <strong>Sorglos Stadt</strong>.</p>
                     ${formatRows("Preise", greenMonthly, greenTen)}
                   `;
@@ -797,7 +801,7 @@
                     60: greenTen[60] + 50,
                   };
                   resultDiv.innerHTML = `
-                    <strong style="color: #fdba74;">ℹ️ Sorglos Umgebung</strong><br>
+                    <strong style="color: #c2410c;">ℹ️ Sorglos Umgebung</strong><br>
                     <p style="margin: 0.25em 0;">Dein Standort liegt in <strong>Sorglos Umgebung</strong>.</p>
                     ${formatRows("Preise", orangeMonthly, orangeTen, [45, 60])}
                   `;
@@ -814,7 +818,7 @@
                     60: Math.round((greenTen[60] + outsideSurcharge * tenCardLessons) * 100) / 100,
                   };
                   resultDiv.innerHTML = `
-                    <strong style="color: #fcd34d;">ℹ️ Individuelle Zone</strong><br>
+                    <strong style="color: #b45309;">ℹ️ Individuelle Zone</strong><br>
                     <p style="margin: 0.25em 0;">Dein Standort liegt <strong>außerhalb von Sorglos Umgebung</strong>. Es sind nur 45 und 60 Minuten buchbar.</p>
                     ${formatRows("Ungefähre Preise", indivMonthly, indivTen, [45, 60])}
                     <p style="margin:0.5em 0 0 0; color: rgba(26,26,26,0.85);"><small>Genauer Preis auf Anfrage.</small></p>
@@ -926,6 +930,7 @@
                       resultDiv.style.background = "rgba(239, 68, 68, 0.2)";
                       resultDiv.style.border = "2px solid rgba(239, 68, 68, 0.5)";
                       resultDiv.innerHTML = "❌ Adresse nicht gefunden. Bitte überprüfe die Eingabe.";
+                      return;
                     }
 
                     const lat = Number(data[0].lat);

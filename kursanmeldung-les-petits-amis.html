@@ -68,6 +68,17 @@
         box-sizing: border-box;
       }
 
+      @media (max-width: 640px) {
+        #contact form ul.actions {
+          flex-direction: column;
+        }
+
+        #contact form ul.actions li {
+          flex: 1 1 auto;
+          width: 100%;
+        }
+      }
+
       #contact .consent-field {
         display: flex;
         align-items: center;
@@ -541,8 +552,8 @@
                       margin-bottom: 0.5rem;
                       padding-left: 1.2em;
                       display: grid;
-                      grid-template-columns: 1fr 1fr;
-                      gap: 0.2rem;
+                      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+                      gap: 0.25rem 1.5rem;
                     "
                   >
                     <li>18.01.2027</li>
