@@ -229,10 +229,15 @@ header.major > p {
   max-width: 100%;
   white-space: normal;
   height: auto;
-  min-height: 3em;
+  min-height: 3.25em;
   line-height: 1.35;
-  padding: 0.8em 1.25em;
+  padding: 0.8em 1.75em;
   text-align: center;
+}
+
+.button.next,
+.actions .button.next {
+  padding-right: 5em !important;
 }
 
 @media (max-width: 768px) {
@@ -254,8 +259,15 @@ header.major > p {
     width: 100%;
   }
 
-  .button.next {
-    padding-right: 3.5em !important;
+  .button.next,
+  .actions .button.next {
+    padding-left: 1.5em !important;
+    padding-right: 4.25em !important;
+  }
+
+  .button.next:before,
+  .button.next:after {
+    right: 1.25em !important;
   }
 }
 
