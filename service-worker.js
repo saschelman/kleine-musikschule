@@ -1,4 +1,4 @@
-const CACHE_NAME = "musikschule-v4";
+const CACHE_NAME = "musikschule-v5";
 const urlsToCache = [
   "/assets/css/main.css",
   "/assets/css/main.min.css",
@@ -12,24 +12,29 @@ const urlsToCache = [
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      console.log("Opened cache");
       return cache.addAll(urlsToCache);
     }),
   );
   self.skipWaiting();
 });
 
-// HTML: network first to avoid stale pages.
-// Static assets: cache first for speed.
+// Network-first for HTML, CSS, and JS so updates are visible immediately without stale flashes.
+// Cache fallback when offline.
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") {
     return;
   }
 
   const request = event.request;
-  const isDocument = request.mode === "navigate";
+  const url = new URL(request.url);
+  const isSameOrigin = url.origin === self.location.origin;
+  const isCodeOrDoc =
+    request.mode === "navigate" ||
+    url.pathname.endsWith(".html") ||
+    url.pathname.endsWith(".css") ||
+    url.pathname.endsWith(".js");
 
-  if (isDocument) {
+  if (isSameOrigin && isCodeOrDoc) {
     event.respondWith(
       fetch(request)
         .then((response) => {
