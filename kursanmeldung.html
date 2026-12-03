@@ -600,6 +600,7 @@
           <section>
             <h2>Anmeldung</h2>
             <p
+              id="registrationNotice"
               style="
                 background: rgba(255, 159, 67, 0.1);
                 border-left: 4px solid #ff9f43;
@@ -612,6 +613,7 @@
             >
               ⏳
               <strong>Wichtiger Hinweis:</strong>
+              Die Anmeldung ist ab dem <strong>01.01.2027</strong> offen.<br />
               Der Anmeldeschluss für diesen Kurs ist am 11. Januar um 0:00 Uhr.
             </p>
             <form action="https://noreply-email.onrender.com/api/kursanmeldung" id="registrationForm" method="POST">
@@ -619,35 +621,35 @@
               <div class="fields">
                 <div class="field half">
                   <label for="kursteilnehmer_vorname">Vorname Kursteilnehmer/in *</label>
-                  <input id="kursteilnehmer_vorname" name="Kursteilnehmer Vorname" required="" type="text" />
+                  <input disabled="" id="kursteilnehmer_vorname" name="Kursteilnehmer Vorname" required="" type="text" />
                 </div>
                 <div class="field half">
                   <label for="kursteilnehmer_nachname">Nachname Kursteilnehmer/in *</label>
-                  <input id="kursteilnehmer_nachname" name="Kursteilnehmer Nachname" required="" type="text" />
+                  <input disabled="" id="kursteilnehmer_nachname" name="Kursteilnehmer Nachname" required="" type="text" />
                 </div>
                 <div class="field">
                   <label for="kursteilnehmer_alter">Alter des Kindes *</label>
-                  <input id="kursteilnehmer_alter" name="Alter" required="" type="text" />
+                  <input disabled="" id="kursteilnehmer_alter" name="Alter" required="" type="text" />
                 </div>
                 <div class="field half">
                   <label for="vertreter_vorname">Vorname gesetzlicher Vertreter *</label>
-                  <input id="vertreter_vorname" name="Vertreter Vorname" required="" type="text" />
+                  <input disabled="" id="vertreter_vorname" name="Vertreter Vorname" required="" type="text" />
                 </div>
                 <div class="field half">
                   <label for="vertreter_nachname">Nachname gesetzlicher Vertreter *</label>
-                  <input id="vertreter_nachname" name="Vertreter Nachname" required="" type="text" />
+                  <input disabled="" id="vertreter_nachname" name="Vertreter Nachname" required="" type="text" />
                 </div>
                 <div class="field">
                   <label for="adresse">Adresse *</label>
-                  <input id="adresse" name="Adresse" required="" type="text" />
+                  <input disabled="" id="adresse" name="Adresse" required="" type="text" />
                 </div>
                 <div class="field half">
                   <label for="email">E-Mail *</label>
-                  <input id="email" name="Email" required="" type="email" />
+                  <input disabled="" id="email" name="Email" required="" type="email" />
                 </div>
                 <div class="field half">
                   <label for="telefon">Telefonnummer *</label>
-                  <input id="telefon" name="Telefonnummer" required="" type="tel" />
+                  <input disabled="" id="telefon" name="Telefonnummer" required="" type="tel" />
                 </div>
                 <div class="field">
                   <label>Gewünschte Kurszeit *</label>
@@ -655,6 +657,7 @@
                     <div>
                       <input
                         checked=""
+                        disabled=""
                         id="kurszeit_1"
                         name="Kurszeit"
                         required=""
@@ -665,6 +668,7 @@
                     </div>
                     <div>
                       <input
+                        disabled=""
                         id="kurszeit_2"
                         name="Kurszeit"
                         required=""
@@ -675,6 +679,7 @@
                     </div>
                     <div>
                       <input
+                        data-keep-disabled="true"
                         disabled=""
                         id="kurszeit_3"
                         name="Kurszeit"
@@ -691,6 +696,7 @@
                 <div class="field">
                   <label for="nachricht">Nachricht</label>
                   <textarea
+                    disabled=""
                     id="nachricht"
                     name="Nachricht"
                     placeholder="Hier ist Platz für deine Nachricht (optional)."
@@ -699,7 +705,7 @@
                 </div>
               </div>
               <div class="field consent-field">
-                <input id="medien_erlaubnis" name="Medien Erlaubnis" type="checkbox" />
+                <input disabled="" id="medien_erlaubnis" name="Medien Erlaubnis" type="checkbox" />
                 <label for="medien_erlaubnis">
                   Ich erkläre mich mit der Anfertigung und Verwendung von Foto-, Video- und Tonaufnahmen im Rahmen der
                   Kleinen Musikschule Karlsruhe einverstanden (optional).
@@ -708,7 +714,7 @@
                 </label>
               </div>
               <div class="field consent-field">
-                <input id="agb" name="AGB akzeptiert" required="" type="checkbox" />
+                <input disabled="" id="agb" name="AGB akzeptiert" required="" type="checkbox" />
                 <label for="agb">
                   Ich akzeptiere die
                   <a href="agb-kurs.html">Allgemeinen Geschäftsbedingungen</a>
@@ -716,7 +722,7 @@
                 </label>
               </div>
               <div class="field consent-field">
-                <input id="datenschutz" name="Datenschutz akzeptiert" required="" type="checkbox" />
+                <input disabled="" id="datenschutz" name="Datenschutz akzeptiert" required="" type="checkbox" />
                 <label for="datenschutz">
                   Ich habe die
                   <a href="datenschutz.html">Datenschutzerklärung</a>
@@ -725,9 +731,9 @@
               </div>
               <ul class="actions">
                 <li>
-                  <input class="primary" type="submit" value="Verbindliche Anmeldung senden" />
+                  <input class="primary" disabled="" type="submit" value="Anmeldung ab 01.01. offen" />
                 </li>
-                <li><input type="reset" value="Zurücksetzen" /></li>
+                <li><input disabled="" type="reset" value="Zurücksetzen" /></li>
               </ul>
             </form>
           </section>
@@ -834,9 +840,39 @@
       }
 
       const registrationForm = document.getElementById("registrationForm");
+      const REGISTRATION_OPEN_AT = new Date("2027-01-01T00:00:00+01:00").getTime();
+
+      function syncRegistrationAvailability() {
+        const isOpen = Date.now() >= REGISTRATION_OPEN_AT;
+        const notice = document.getElementById("registrationNotice");
+        const submitBtn = registrationForm.querySelector('input[type="submit"]');
+
+        if (isOpen) {
+          registrationForm.querySelectorAll("input, textarea, select, button").forEach((el) => {
+            if (el.dataset.keepDisabled === "true") return;
+            el.disabled = false;
+          });
+          if (submitBtn) submitBtn.value = "Verbindliche Anmeldung senden";
+          if (notice) {
+            notice.innerHTML =
+              "⏳ <strong>Wichtiger Hinweis:</strong> Der Anmeldeschluss für diesen Kurs ist am 11. Januar um 0:00 Uhr.";
+          }
+        }
+      }
+
+      syncRegistrationAvailability();
 
       registrationForm.addEventListener("submit", async function (e) {
         e.preventDefault();
+
+        if (Date.now() < REGISTRATION_OPEN_AT) {
+          showFormPopup(
+            "Anmeldung noch nicht offen",
+            "Die Anmeldung für den Musikkurs in Pfinztal ist erst ab dem 01.01.2027 geöffnet.",
+            "error",
+          );
+          return;
+        }
 
         const form = e.target;
         const submitButton = form.querySelector('input[type="submit"]');
@@ -873,7 +909,12 @@
             );
             form.reset();
           } else {
-            showFormPopup("Senden fehlgeschlagen", "Fehler beim Senden. Bitte erneut versuchen.", "error");
+            const errData = await response.json().catch(() => ({}));
+            showFormPopup(
+              "Senden fehlgeschlagen",
+              errData.error || "Fehler beim Senden. Bitte erneut versuchen.",
+              "error",
+            );
           }
         } catch (error) {
           showFormPopup("Senden fehlgeschlagen", "Fehler beim Senden. Bitte erneut versuchen.", "error");

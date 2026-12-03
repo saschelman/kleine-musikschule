@@ -46,8 +46,16 @@ async function sendKursanmeldungConfirmationEmail(kVorname, vVorname, email, cou
   await sendEmailViaResend(mailOptions);
 }
 
+const PFINZTAL_REGISTRATION_OPEN_AT = new Date("2027-01-01T00:00:00+01:00").getTime();
+
 async function handleCourseRegistration(req, res) {
   const kurs = sanitizeText(req.body?.["Kursanmeldung"], 200) || "Musikkurs";
+
+  if (kurs.includes("Pfinztal") && Date.now() < PFINZTAL_REGISTRATION_OPEN_AT) {
+    return res.status(403).json({
+      error: "Die Anmeldung für den Musikkurs Pfinztal ist erst ab dem 01.01.2027 offen.",
+    });
+  }
   const kurszeit = sanitizeText(req.body?.["Kurszeit"], 100);
   const kVorname = sanitizeText(req.body?.["Kursteilnehmer Vorname"], 120);
   const kNachname = sanitizeText(req.body?.["Kursteilnehmer Nachname"], 120);
