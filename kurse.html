@@ -432,7 +432,11 @@
                     entdecken!
                   </p>
                   <ul class="actions">
-                    <li><a class="button primary" href="kursanmeldung.html">Details &amp; Anmeldung</a></li>
+                    <li>
+                      <a class="button primary" href="kursanmeldung.html" id="pfinztalCourseBtn">
+                        Details (Anmeldung ab 01.01.)
+                      </a>
+                    </li>
                   </ul>
                 </div>
               </div>
@@ -532,5 +536,11 @@
     <script defer="" src="assets/js/util.js?v=20261127"></script>
     <script defer="" src="assets/js/main.js?v=20261127"></script>
     <script defer="" src="assets/js/cookie-consent.js?v=20261127"></script>
+    <script>
+      if (Date.now() >= new Date("2027-01-01T00:00:00+01:00").getTime()) {
+        const btn = document.getElementById("pfinztalCourseBtn");
+        if (btn) btn.textContent = "Details & Anmeldung";
+      }
+    </script>
   </body>
 </html>
