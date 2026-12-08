@@ -462,8 +462,12 @@
                   </p>
                   <ul class="actions">
                     <li>
-                      <a class="button primary" href="kursanmeldung-les-petits-amis.html">
-                        Details &amp; Anmeldung
+                      <a
+                        class="button primary"
+                        href="kursanmeldung-les-petits-amis.html"
+                        id="lesPetitsAmisCourseBtn"
+                      >
+                        Details (Anmeldung ab 01.01.)
                       </a>
                     </li>
                   </ul>
@@ -586,7 +590,7 @@
     <script defer="" src="assets/js/cookie-consent.js?v=20261127"></script>
     <script>
       if (Date.now() >= new Date("2027-01-01T00:00:00+01:00").getTime()) {
-        ["pfinztalCourseBtn", "drachenhoehleCourseBtn"].forEach((id) => {
+        ["pfinztalCourseBtn", "lesPetitsAmisCourseBtn", "drachenhoehleCourseBtn"].forEach((id) => {
           const btn = document.getElementById(id);
           if (btn) btn.textContent = "Details & Anmeldung";
         });

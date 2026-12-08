@@ -56,7 +56,10 @@ async function handleCourseRegistration(req, res) {
   const kurs = sanitizeText(req.body?.["Kursanmeldung"], 200) || "Musikkurs";
 
   if (
-    (kurs.includes("Pfinztal") || kurs.includes("Drachenhöhle") || kurs.includes("Drachenhoehle")) &&
+    (kurs.includes("Pfinztal") ||
+      kurs.includes("Les Petits Amis") ||
+      kurs.includes("Drachenhöhle") ||
+      kurs.includes("Drachenhoehle")) &&
     Date.now() < COURSE_REGISTRATION_OPEN_AT
   ) {
     return res.status(403).json({

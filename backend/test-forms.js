@@ -1,5 +1,5 @@
 const BASE_URL = "https://noreply-email.onrender.com";
-const TEST_EMAIL = "alexfloeter@gmail.com";
+const TEST_EMAIL = "alex@kleine-musikschule.de";
 
 async function testNormalContactForm() {
   console.log("Testing Normal Contact Form (/api/contact)...");
