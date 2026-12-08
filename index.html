@@ -113,7 +113,7 @@
     <meta name="theme-color" content="#ff9f43" />
     <link rel="manifest" href="/manifest.json" />
     <link rel="stylesheet" href="assets/css/main.min.css?v=20261127" />
-    <link rel="stylesheet" id="responsive-overrides" href="assets/css/responsive-overrides.css?v=20261208" />
+    <link rel="stylesheet" id="responsive-overrides" href="assets/css/responsive-overrides.css?v=20261208-7" />
     <noscript><link rel="stylesheet" href="assets/css/noscript.css?v=20261127" /></noscript>
   </head>
   <body class="is-preload">
@@ -193,7 +193,7 @@
       <div id="main">
         <!-- One -->
         <section id="one" class="tiles">
-          <article class="tile-about" style="width: 33.3333%">
+          <article class="tile-about">
             <video
               class="tile-video"
               muted
@@ -216,7 +216,7 @@
               <p>Lerne mich kennen und erfahre mehr über meine Lernweise.</p>
             </header>
           </article>
-          <article class="tile-instruments" style="width: 33.3333%">
+          <article class="tile-instruments">
             <video
               class="tile-video"
               muted
@@ -239,14 +239,14 @@
               <p>Alle Instrumente, die du bei mir lernen kannst.</p>
             </header>
           </article>
-          <article class="tile-kurse" style="width: 33.3333%">
+          <article class="tile-kurse">
             <img class="tile-image" src="images/pexels-kseniachernaya-8535234.jpg" alt="Musikkurse für Kinder" />
             <header class="major">
               <h3><a href="kurse.html" class="link">Musikkurse für Kinder</a></h3>
               <p>Gemeinsam singen und tanzen.</p>
             </header>
           </article>
-          <article class="tile-prices" style="width: 33.3333%">
+          <article class="tile-prices">
             <video
               class="tile-video"
               muted
@@ -267,7 +267,7 @@
               <p>Transparente und faire Preise für alle.</p>
             </header>
           </article>
-          <article class="tile-faq" style="width: 33.3333%">
+          <article class="tile-faq">
             <video
               class="tile-video"
               muted
@@ -288,7 +288,7 @@
               <p>Antworten auf alle wichtigen Fragen.</p>
             </header>
           </article>
-          <article class="tile-contact" style="width: 33.3333%">
+          <article class="tile-contact">
             <video
               class="tile-video"
               muted
@@ -523,7 +523,7 @@
     <script src="assets/js/browser.min.js?v=20261127" defer></script>
     <script src="assets/js/breakpoints.min.js?v=20261127" defer></script>
     <script src="assets/js/util.js?v=20261127" defer></script>
-    <script src="assets/js/main.js?v=20261127" defer></script>
+    <script src="assets/js/main.js?v=20261208-7" defer></script>
     <script src="assets/js/cookie-consent.js?v=20261127" defer></script>
 
     <script>
@@ -614,6 +614,13 @@
       @media (max-width: 980px) {
         #banner.major {
           min-height: 35vh !important;
+        }
+      }
+
+      /* 3-column tiles on desktop, cleanly responsive on tablets & phones */
+      @media (min-width: 981px) {
+        #one.tiles article {
+          width: 33.3333%;
         }
       }
 
@@ -729,6 +736,9 @@
         }
         .feature-card {
           padding: 1.25rem;
+        }
+        #three .features-grid > div {
+          padding: 1.35rem !important;
         }
       }
     </style>

@@ -233,12 +233,13 @@
       /* Fretboard Display */
       .fretboard-container {
         width: 100%;
+        max-width: min(100%, 1400px);
         box-sizing: border-box;
+        overflow: hidden;
         background: #ffffff;
         padding: 2.5em 1.5em;
         border-radius: 14px;
         margin: 2.5em auto;
-        max-width: 1400px;
         box-shadow: 0 8px 35px rgba(0, 0, 0, 0.3);
         border: 1px solid rgba(0,0,0,0.05);
       }
@@ -321,10 +322,13 @@
 
       .fretboard {
         position: relative;
+        max-width: 100%;
+        box-sizing: border-box;
         background: #fdfaf6;
         border-radius: 12px;
         padding: 1.5em 2em;
         overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
         box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
         border: 1px solid rgba(26, 26, 26, 0.1);
       }
@@ -567,6 +571,11 @@
       }
 
       @media screen and (max-width: 736px) {
+        .root-note-tabs {
+          width: 100%;
+          box-sizing: border-box;
+        }
+
         .fretboard-container {
           padding: 1.25em 0.75em;
           margin: 1.5em auto;
