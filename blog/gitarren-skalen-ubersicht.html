@@ -51,11 +51,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="index, follow" />
     <link rel="stylesheet" href="../assets/css/main.min.css?v=20261127" />
-    <link rel="stylesheet" id="responsive-overrides" href="../assets/css/responsive-overrides.css?v=20261208-7" />
+    <link rel="stylesheet" id="responsive-overrides" href="../assets/css/responsive-overrides.css?v=20261208-16" />
     <link rel="icon" href="../images/logo_small.png" />
     <noscript><link rel="stylesheet" href="../assets/css/noscript.css?v=20261127" /></noscript>
     
-    <script src="../assets/js/guitar-scales.js?v=20261208-2"></script>
+    <script src="../assets/js/guitar-scales.js?v=20261208-17"></script>
     <link rel="stylesheet" href="../assets/css/fretboard.css?v=20261208-6" />
     <style>
       /* Hover-Tooltips deaktivieren, da die Noten bei den Skalen direkt auf den Punkten stehen */
@@ -98,6 +98,28 @@
 
       .scale-meta-grid span strong {
         color: #e07a5f;
+      }
+
+      .scale-system-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .scale-system-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.4rem 0.9rem;
+        border-radius: 999px;
+        background: rgba(255, 159, 67, 0.12);
+        border: 1px solid rgba(255, 159, 67, 0.35);
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #1f1f1f;
       }
 
       .scale-color-legend {
@@ -167,14 +189,7 @@
         <ul class="links">
           <li><a href="../überuns.html">Über mich &amp; Lernweise</a></li>
           <li><a href="../instrumente.html">Instrumente</a></li>
-          <li>
-            <a href="../kurse.html">Kurse</a>
-            <ul class="menu-sublinks">
-              <li><a href="../kursanmeldung.html">Pfinztal</a></li>
-              <li><a href="../kursanmeldung-les-petits-amis.html">Les Petits Amis</a></li>
-              <li><a href="../kursanmeldung-kita-drachenhoehle.html">Kita Drachenhöhle</a></li>
-            </ul>
-          </li>
+          <li><a href="../kurse.html">Kurse</a></li>
           <li><a href="../preise.html">Preise</a></li>
           <li><a href="../blog.html">Blog</a></li>
           <li><a href="../faq.html">FAQ</a></li>
@@ -206,39 +221,11 @@
               <div class="chord-display-info" id="scaleDisplayInfo">
                 Klicke unten auf einen Grundton und eine Skala, um die Töne auf dem Griffbrett zu sehen
               </div>
-              <div class="scale-color-legend" id="scaleColorLegend" aria-label="Farblegende der Lagen">
-                <span class="scale-legend-pill" data-highlight="box-1">
-                  <span class="scale-legend-swatch" style="background: #3b82f6"></span>
-                  Lage 1 (Blau)
-                </span>
-                <span class="scale-legend-pill" data-highlight="box-2">
-                  <span class="scale-legend-swatch" style="background: #10b981"></span>
-                  Lage 2 (Grün)
-                </span>
-                <span class="scale-legend-pill" data-highlight="box-3">
-                  <span class="scale-legend-swatch" style="background: #f59e0b"></span>
-                  Lage 3 (Gelb)
-                </span>
-                <span class="scale-legend-pill" data-highlight="box-4">
-                  <span class="scale-legend-swatch" style="background: #8b5cf6"></span>
-                  Lage 4 (Lila)
-                </span>
-                <span class="scale-legend-pill" data-highlight="box-5">
-                  <span class="scale-legend-swatch" style="background: #ec4899"></span>
-                  Lage 5 (Pink)
-                </span>
-                <span class="scale-legend-pill" data-highlight="overlap">
-                  <span class="scale-legend-swatch" style="background: linear-gradient(90deg, #3b82f6 50%, #10b981 50%)"></span>
-                  Übergang (Zweifarbig)
-                </span>
-                <span class="scale-legend-pill" data-highlight="root">
-                  <span class="scale-legend-swatch" style="background: #3b82f6; border: 2.5px solid #ef4444"></span>
-                  Grundton (Roter Rand)
-                </span>
-              </div>
+              <div class="scale-system-bar" id="scaleSystemBar" aria-label="Griffmuster-Auswahl"></div>
+              <div class="scale-color-legend" id="scaleColorLegend" aria-label="Farblegende der Lagen"></div>
 
               <div class="fretboard">
-                <div class="fretboard-grid" id="scaleFretboard">
+                <div class="fretboard-grid" id="scaleFretboard" style="--fret-count: 15">
                   <!-- Fretboard wird dynamisch generiert -->
                 </div>
               </div>
@@ -294,6 +281,10 @@
                 <li>
                   <span class="legend-icon strings-icon">E</span>
                   <span><strong>Saiten:</strong> Von oben nach unten gelesen: E, B, G, D, A, E (von der dünnsten zur dicksten Saite)</span>
+                </li>
+                <li>
+                  <span class="legend-icon" style="background: #ff9f43; color: #fff; font-size: 0.75em">2/3</span>
+                  <span><strong>Töne pro Saite:</strong> Pentatoniken spielst du klassisch mit <strong>2 Tönen pro Saite</strong> (5 kompakte Boxen). Bei 6-, 7- und 8-Ton-Skalen sind die 5 CAGED-Lagen <strong>gemischt (2–3 Töne pro Saite)</strong> aufgebaut.</span>
                 </li>
               </ul>
             </div>
@@ -376,13 +367,21 @@
     <script src="../assets/js/browser.min.js?v=20261127"></script>
     <script src="../assets/js/breakpoints.min.js?v=20261127"></script>
     <script src="../assets/js/util.js?v=20261127"></script>
-    <script src="../assets/js/main.js?v=20261208-7"></script>
+    <script src="../assets/js/main.js?v=20261208-16"></script>
     <script src="../assets/js/cookie-consent.js?v=20261127"></script>
 
     <script>
+      const FRET_COUNT = 15;
       let currentRoot = "C";
       let currentScale = "minor-pentatonic";
       let lockedHighlight = null;
+
+      function getScaleFingeringLabel(scaleData) {
+        if (scaleData.intervals.length === 5) {
+          return "2 Töne pro Saite (5 Lagen)";
+        }
+        return "Gemischt · 2–3 Töne pro Saite (5 CAGED-Lagen)";
+      }
 
       function generateScaleFretboard() {
         const grid = document.getElementById("scaleFretboard");
@@ -392,7 +391,7 @@
         const corner = document.createElement("div");
         corner.className = "string-label";
         grid.appendChild(corner);
-        for (let fret = 1; fret <= 15; fret++) {
+        for (let fret = 1; fret <= FRET_COUNT; fret++) {
           const numDiv = document.createElement("div");
           numDiv.className = "fret-number";
           numDiv.textContent = fret;
@@ -411,7 +410,7 @@
           label.appendChild(noteSpan);
           grid.appendChild(label);
 
-          for (let fret = 1; fret <= 15; fret++) {
+          for (let fret = 1; fret <= FRET_COUNT; fret++) {
             const fretDiv = document.createElement("div");
             fretDiv.className = "fret";
             fretDiv.dataset.string = strNum;
@@ -432,17 +431,61 @@
         });
       }
 
+      function renderColorLegend() {
+        const legend = document.getElementById("scaleColorLegend");
+        if (!legend) return;
+
+        legend.innerHTML = `
+          <span class="scale-legend-pill" data-highlight="box-1">
+            <span class="scale-legend-swatch" style="background: #3b82f6"></span>
+            Lage 1 (Blau)
+          </span>
+          <span class="scale-legend-pill" data-highlight="box-2">
+            <span class="scale-legend-swatch" style="background: #10b981"></span>
+            Lage 2 (Grün)
+          </span>
+          <span class="scale-legend-pill" data-highlight="box-3">
+            <span class="scale-legend-swatch" style="background: #f59e0b"></span>
+            Lage 3 (Orange)
+          </span>
+          <span class="scale-legend-pill" data-highlight="box-4">
+            <span class="scale-legend-swatch" style="background: #8b5cf6"></span>
+            Lage 4 (Lila)
+          </span>
+          <span class="scale-legend-pill" data-highlight="box-5">
+            <span class="scale-legend-swatch" style="background: #ec4899"></span>
+            Lage 5 (Pink)
+          </span>
+          <span class="scale-legend-pill" data-highlight="overlap">
+            <span class="scale-legend-swatch" style="background: linear-gradient(90deg, #3b82f6 50%, #10b981 50%)"></span>
+            Übergang (Zweifarbig)
+          </span>
+          <span class="scale-legend-pill" data-highlight="root">
+            <span class="scale-legend-swatch" style="background: #3b82f6; border: 2.5px solid #ef4444"></span>
+            Grundton (Roter Rand)
+          </span>
+        `;
+
+        setupColorLegendInteractions();
+      }
+
       function displayScale() {
         document.querySelectorAll(".finger-dot").forEach((el) => el.remove());
 
         const scaleData = guitarScalesDB.scales.find((s) => s.id === currentScale);
         const nameEl = document.getElementById("scaleDisplayName");
         const infoEl = document.getElementById("scaleDisplayInfo");
+        const barEl = document.getElementById("scaleSystemBar");
 
         const sharpMap = { Eb: "D#", Ab: "G#", Bb: "A#" };
         const displayRoot = sharpMap[currentRoot] || currentRoot;
 
         if (!scaleData) return;
+
+        const fingeringLabel = getScaleFingeringLabel(scaleData);
+        if (barEl) {
+          barEl.innerHTML = `<span class="scale-system-badge">🎸 ${fingeringLabel}</span>`;
+        }
 
         nameEl.textContent = displayRoot + " " + scaleData.label;
         infoEl.textContent = "Alle Lagen auf einen Blick – fahre über eine Farbe, um eine Lage hervorzuheben.";
@@ -462,6 +505,7 @@
           expTitle.textContent = `${scaleData.label} (${displayRoot})`;
           expText.textContent = scaleData.description || "";
           expMeta.innerHTML = `
+            <span><strong>Griffmuster:</strong> ${fingeringLabel}</span>
             <span><strong>Klang:</strong> ${scaleData.character || "-"}</span>
             <span><strong>Typisch für:</strong> ${scaleData.genres || "-"}</span>
             <span><strong>Intervall-Formel:</strong> ${scaleData.formula || "-"}</span>
@@ -478,33 +522,113 @@
           }
         }
 
-        // Exact 5 CAGED positions across the 12-fret octave (0..11)
-        // Each adjacent pair overlaps cleanly at a single boundary fret (left box -> right box):
-        // 0: 5->1 | 1-2: 1 | 3: 1->2 | 4: 2 | 5: 2->3 | 6-7: 3 | 8: 3->4 | 9: 4 | 10: 4->5 | 11: 5
-        const boxMembership = [
-          [5, 1], // 0 (Root)
-          [1],    // 1
-          [1],    // 2
-          [1, 2], // 3
-          [2],    // 4
-          [2, 3], // 5
-          [3],    // 6
-          [3],    // 7
-          [3, 4], // 8
-          [4],    // 9
-          [4, 5], // 10
-          [5],    // 11
+        // Exact per-string 5-position CAGED partition across the 12-fret octave (0..11).
+        // On each string, adjacent boxes share exactly ONE boundary note (two-colored);
+        // every interior note belonging strictly to one box is rendered in a single pure color.
+        const majorFamilyScales = new Set([
+          "major-pentatonic",
+          "major-natural",
+          "lydian",
+          "mixolydian",
+          "phrygian-dominant",
+          "whole-tone",
+        ]);
+
+        // [leftBox, rightBox, primaryDelta, secondaryDelta]
+        const minorBoundaries = [
+          [5, 1, 0, 11],
+          [1, 2, 3, 2],
+          [2, 3, 5, 4],
+          [3, 4, 7, 8],
+          [4, 5, 10, 9],
         ];
+
+        const majorBoundaries = [
+          [5, 1, 0, 11],
+          [1, 2, 2, 1],
+          [2, 3, 4, 5],
+          [3, 4, 7, 6],
+          [4, 5, 9, 8],
+        ];
+
+        const boundaries = majorFamilyScales.has(currentScale)
+          ? majorBoundaries
+          : minorBoundaries;
+
+        function computeStringBoxMap(openNote) {
+          const present = [];
+          const presentSet = new Set();
+          for (let d = 0; d < 12; d++) {
+            const noteIdx = (openNote + rootFretOnLowE + d) % 12;
+            if (scaleNoteIndices.includes(noteIdx)) {
+              present.push(d);
+              presentSet.add(d);
+            }
+          }
+
+          // Pick exactly ONE boundary fret per adjacent box pair on this string
+          const boundaryDelta = {};
+          boundaries.forEach(([bL, bR, prim, sec]) => {
+            let chosen;
+            if (presentSet.has(prim)) {
+              chosen = prim;
+            } else if (presentSet.has(sec)) {
+              chosen = sec;
+            } else {
+              chosen = present.reduce((best, d) => {
+                const distBest = Math.min((best - prim + 12) % 12, (prim - best + 12) % 12);
+                const distD = Math.min((d - prim + 12) % 12, (prim - d + 12) % 12);
+                return distD < distBest ? d : best;
+              }, present[0]);
+            }
+            boundaryDelta[`${bL}-${bR}`] = chosen;
+          });
+
+          const boxMap = {};
+          present.forEach((d) => {
+            boxMap[d] = [];
+          });
+
+          // Assign each box k (1..5) from its left boundary clockwise to its right boundary (inclusive)
+          for (let k = 1; k <= 5; k++) {
+            const prevK = k === 1 ? 5 : k - 1;
+            const nextK = k === 5 ? 1 : k + 1;
+            const startD = boundaryDelta[`${prevK}-${k}`];
+            const endD = boundaryDelta[`${k}-${nextK}`];
+            let d = startD;
+            for (let step = 0; step < 12; step++) {
+              if (presentSet.has(d) && !boxMap[d].includes(k)) {
+                boxMap[d].push(k);
+              }
+              if (d === endD) break;
+              d = (d + 1) % 12;
+            }
+          }
+
+          // Order boundary pairs left-to-right visually ([5,1], [1,2], [2,3], [3,4], [4,5])
+          Object.keys(boxMap).forEach((d) => {
+            const bs = boxMap[d];
+            if (bs.length === 2 && bs.includes(1) && bs.includes(5)) {
+              boxMap[d] = [5, 1];
+            } else {
+              bs.sort((a, b) => a - b);
+            }
+          });
+
+          return boxMap;
+        }
 
         for (let stringIndex = 0; stringIndex < 6; stringIndex++) {
           let strNum = stringIndex + 1;
-          for (let actualFret = 1; actualFret <= 15; actualFret++) {
+          const stringBoxMap = computeStringBoxMap(stringStartNotes[stringIndex]);
+
+          for (let actualFret = 1; actualFret <= FRET_COUNT; actualFret++) {
             let noteIndex = (stringStartNotes[stringIndex] + actualFret) % 12;
 
             if (scaleNoteIndices.includes(noteIndex)) {
               let isRoot = noteIndex === rootNoteIndex;
               let deltaMod = (((actualFret - rootFretOnLowE) % 12) + 12) % 12;
-              let boxes = boxMembership[deltaMod];
+              let boxes = stringBoxMap[deltaMod] || [1];
 
               const fretEl = document.querySelector(`[data-string="${strNum}"][data-fret="${actualFret}"]`);
               if (fretEl) {
@@ -567,6 +691,7 @@
         const pills = document.querySelectorAll("#scaleColorLegend .scale-legend-pill");
         pills.forEach((pill) => {
           const target = pill.dataset.highlight;
+          if (!target) return;
           pill.addEventListener("mouseenter", () => {
             if (!lockedHighlight) applyHighlight(target);
           });
@@ -617,9 +742,9 @@
       }
 
       generateScaleFretboard();
+      renderColorLegend();
       generateRootTabs();
       generateScaleButtons();
-      setupColorLegendInteractions();
       displayScale();
     </script>
   </body>

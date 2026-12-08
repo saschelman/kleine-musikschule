@@ -22,7 +22,7 @@
     <meta name="theme-color" content="#ff9f43" />
     <link rel="manifest" href="/manifest.json" />
     <link rel="stylesheet" href="assets/css/main.min.css?v=20261127" />
-    <link rel="stylesheet" id="responsive-overrides" href="assets/css/responsive-overrides.css?v=20261208-7" />
+    <link rel="stylesheet" id="responsive-overrides" href="assets/css/responsive-overrides.css?v=20261208-16" />
     <noscript><link rel="stylesheet" href="assets/css/noscript.css?v=20261127" /></noscript>
   </head>
   <body class="is-preload">
@@ -47,14 +47,7 @@
         <ul class="links" role="menubar" aria-label="Seitennavigation">
           <li><a href="überuns.html">Über mich & Lernweise</a></li>
           <li><a href="instrumente.html">Instrumente</a></li>
-          <li>
-            <a href="kurse.html">Kurse</a>
-            <ul class="menu-sublinks">
-              <li><a href="kursanmeldung.html">Pfinztal</a></li>
-              <li><a href="kursanmeldung-les-petits-amis.html">Les Petits Amis</a></li>
-              <li><a href="kursanmeldung-kita-drachenhoehle.html">Kita Drachenhöhle</a></li>
-            </ul>
-          </li>
+          <li><a href="kurse.html">Kurse</a></li>
           <li><a href="preise.html">Preise</a></li>
           <li><a href="blog.html">Blog</a></li>
           <li><a href="faq.html">FAQ</a></li>
@@ -62,7 +55,7 @@
         </ul>
       </nav>
 
-      <section id="banner" class="style2" style="background: linear-gradient(135deg, #ff9f43 0%, #ff9f43 100%)">
+      <section id="banner" class="style2">
         <div class="inner">
           <header class="major">
             <h1>Blog</h1>
@@ -118,11 +111,17 @@
                 transform: translateY(-5px);
                 box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
               }
+              .blog-card > a {
+                display: block;
+                border-bottom: 0 !important;
+                line-height: 0;
+              }
               .blog-card-img {
+                display: block;
                 width: 100%;
                 height: 200px;
                 object-fit: cover;
-                border-bottom: 1px solid rgba(26, 26, 26, 0.1);
+                border-bottom: 0;
               }
               .blog-card-content {
                 padding: 1.5rem;
@@ -146,14 +145,13 @@
               }
               .blog-card .button {
                 align-self: flex-start;
-                font-size: 0.8em;
-                padding: 0 1.5em;
-                background: rgba(255, 255, 255, 0.5);
+                background: rgba(255, 255, 255, 0.78);
                 color: #1a1a1a !important;
-                border: 1px solid rgba(26, 26, 26, 0.5);
+                border: 1.5px solid rgba(26, 26, 26, 0.16);
               }
               .blog-card .button:hover {
-                background: rgba(255, 255, 255, 0.8);
+                background: #ffffff;
+                border-color: #1a1a1a;
                 color: #1a1a1a !important;
               }
               @media (max-width: 980px) {
@@ -401,7 +399,7 @@
     <script src="assets/js/browser.min.js?v=20261127" defer></script>
     <script src="assets/js/breakpoints.min.js?v=20261127" defer></script>
     <script src="assets/js/util.js?v=20261127" defer></script>
-    <script src="assets/js/main.js?v=20261208-7" defer></script>
+    <script src="assets/js/main.js?v=20261208-16" defer></script>
     <script src="assets/js/cookie-consent.js?v=20261127" defer></script>
   </body>
 </html>
