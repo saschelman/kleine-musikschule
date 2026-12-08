@@ -346,51 +346,73 @@ header.major > p {
 /* Course registration map & dates layout (balanced proportions on wide screens) */
 .course-location-dates {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 2rem;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 2.25rem;
   align-items: start;
-  padding-top: 0.95rem;
+  padding-top: 0.75rem;
   margin-top: 0.2rem;
 }
 
 .course-location-dates > .course-info-section {
-  padding-top: 0;
-  margin-top: 0;
-  border-top: 0;
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+  border-top: 0 !important;
+}
+
+.course-location-dates > .course-info-section + .course-info-section {
+  border-top: 0 !important;
+  border-left: 1px solid rgba(26, 26, 26, 0.08);
+  padding-left: 2.25rem;
 }
 
 .course-location-dates + .course-info-section {
-  border-top: 1px solid rgba(26, 26, 26, 0.12);
-  margin-top: 1.25rem;
+  border-top: 1px solid rgba(26, 26, 26, 0.1);
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+}
+
+.course-location-dates p {
+  -webkit-hyphens: none !important;
+  -ms-hyphens: none !important;
+  hyphens: none !important;
 }
 
 .course-map-wrap {
-  border-radius: 10px;
+  border-radius: 12px;
   overflow: hidden;
   width: 100%;
-  border: 1px solid rgba(26, 26, 26, 0.16);
+  border: 1px solid rgba(26, 26, 26, 0.1);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
   display: block;
 }
 
 .course-map-wrap iframe {
   width: 100%;
-  height: 300px;
+  height: 320px;
   border: 0;
   display: block;
 }
 
 .course-dates-list {
-  font-size: 0.92em;
-  opacity: 0.92;
-  margin-bottom: 0.5rem;
-  padding-left: 1.2em;
+  list-style: none !important;
+  font-size: 0.9em;
+  margin: 0 0 0.75rem 0 !important;
+  padding-left: 0 !important;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.25rem 1.25rem;
-  max-width: 420px;
+  gap: 0.45rem;
+  max-width: 400px;
 }
 
 .course-dates-list li {
+  margin: 0 !important;
+  padding: 0.4rem 0.7rem;
+  border-radius: 8px;
+  background: rgba(255, 159, 67, 0.08);
+  border: 1px solid rgba(255, 159, 67, 0.2);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
   -webkit-hyphens: none !important;
   -ms-hyphens: none !important;
   hyphens: none !important;
@@ -400,18 +422,26 @@ header.major > p {
 .course-dates-list li.course-date-backup {
   grid-column: 1 / -1;
   white-space: normal;
-  margin-top: 0.35rem;
+  background: rgba(255, 159, 67, 0.14);
+  border: 1px dashed rgba(255, 159, 67, 0.55);
+  margin-top: 0.15rem !important;
 }
 
 @media (max-width: 820px) {
   .course-location-dates {
     grid-template-columns: 1fr;
-    gap: 1.25rem;
+    gap: 1.5rem;
   }
 
   .course-location-dates > .course-info-section + .course-info-section {
-    padding-top: 1.15rem;
-    border-top: 1px solid rgba(26, 26, 26, 0.12);
+    border-left: 0;
+    padding-left: 0;
+    padding-top: 1.25rem !important;
+    border-top: 1px solid rgba(26, 26, 26, 0.1) !important;
+  }
+
+  .course-dates-list {
+    max-width: 100%;
   }
 
   .course-map-wrap iframe {
@@ -419,7 +449,7 @@ header.major > p {
   }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 360px) {
   .course-dates-list {
     grid-template-columns: 1fr;
   }
