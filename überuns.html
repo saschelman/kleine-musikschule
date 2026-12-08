@@ -66,89 +66,238 @@
     <meta name="theme-color" content="#ff9f43" />
     <link rel="manifest" href="/manifest.json" />
     <link rel="stylesheet" href="assets/css/main.min.css?v=20261127" />
-    <link rel="stylesheet" id="responsive-overrides" href="assets/css/responsive-overrides.css?v=20261208-16" />
+    <link rel="stylesheet" id="responsive-overrides" href="assets/css/responsive-overrides.css?v=20261208-17" />
     <style>
-      .usp-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.25rem;
-        margin: 2.25rem 0 2.75rem;
-      }
-
-      .usp-card {
-        border-radius: 14px;
-        padding: 1.8rem 1.6rem;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-      }
-      .usp-card:nth-child(1) { background: rgba(255, 159, 67, 0.85); }
-      .usp-card:nth-child(2) { background: rgba(141, 130, 196, 0.85); }
-      .usp-card:nth-child(3) { background: rgba(236, 141, 129, 0.85); }
-      .usp-card:nth-child(4) { background: rgba(255, 209, 102, 0.85); }
-
-      .usp-card h4 {
-        margin: 0 0 0.75rem 0;
-        color: #1a1a1a;
-        display: flex;
-        align-items: center;
-        gap: 0.55rem;
-        font-weight: 700;
-      }
-
-      .usp-icon {
-        width: 1.5rem;
-        height: 1.5rem;
-        border-radius: 999px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 0.85rem;
-        line-height: 1;
-        color: rgba(26, 26, 26, 0.9);
-        background: rgba(255, 255, 255, 0.5);
-        border: 1px solid rgba(26, 26, 26, 0.3);
-      }
-
-      .usp-card p {
-        margin: 0;
-        line-height: 1.7;
-        color: rgba(26, 26, 26, 0.9);
-      }
-
       .about-hero {
         display: grid;
-        grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
-        gap: 1.5rem;
+        grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+        gap: 2rem;
         align-items: center;
         margin: 0 0 2.75rem;
+        background: #ffffff;
+        border-radius: 22px;
+        padding: 2rem;
+        border: 1px solid rgba(26, 26, 26, 0.08);
+        box-shadow: 0 8px 28px rgba(26, 26, 26, 0.055);
       }
 
       .about-hero-image {
         width: 100%;
-        max-width: 280px;
+        max-width: 260px;
         border-radius: 16px;
         display: block;
         object-fit: cover;
-        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+        box-shadow: 0 10px 26px rgba(26, 26, 26, 0.12);
         justify-self: start;
+      }
+
+      .about-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.3rem 0.85rem;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        background: rgba(255, 159, 67, 0.14);
+        color: #b85d19;
+        margin-bottom: 0.7rem;
+      }
+
+      .about-hero-text h2 {
+        margin: 0 0 0.75rem;
+        font-size: clamp(1.45rem, 1.25rem + 0.8vw, 1.9rem);
+        font-weight: 700;
+        color: #1a1a1a;
+        letter-spacing: -0.015em;
+      }
+
+      .about-hero-text p {
+        color: rgba(26, 26, 26, 0.82);
+        line-height: 1.7;
+        margin-bottom: 0.9rem;
       }
 
       .about-hero-text p:last-child {
         margin-bottom: 0;
       }
 
+      .about-lead {
+        max-width: 68ch;
+        color: rgba(26, 26, 26, 0.82);
+        line-height: 1.72;
+      }
+
+      .usp-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.4rem;
+        margin: 1.75rem 0 3rem;
+      }
+
+      .usp-card {
+        position: relative;
+        overflow: hidden;
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 1.75rem 1.8rem;
+        border: 1px solid rgba(26, 26, 26, 0.08);
+        box-shadow: 0 8px 26px rgba(26, 26, 26, 0.055);
+        transition:
+          transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 0.28s ease,
+          border-color 0.28s ease;
+      }
+
+      .usp-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #ff9f43, #f2a65a);
+      }
+
+      .usp-card:nth-child(2)::before {
+        background: linear-gradient(90deg, #8d82c4, #a99fe0);
+      }
+
+      .usp-card:nth-child(3)::before {
+        background: linear-gradient(90deg, #e07a5f, #f28482);
+      }
+
+      .usp-card:nth-child(4)::before {
+        background: linear-gradient(90deg, #6bc5b6, #87c5a4);
+      }
+
+      .usp-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 36px rgba(26, 26, 26, 0.095);
+        border-color: rgba(255, 159, 67, 0.32);
+      }
+
+      .usp-card h4 {
+        margin: 0 0 0.65rem 0;
+        color: #1a1a1a;
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        font-size: 1.12rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+
+      .usp-icon {
+        width: 1.75rem;
+        height: 1.75rem;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.82rem;
+        font-weight: 700;
+        line-height: 1;
+        flex-shrink: 0;
+        color: #c8621a;
+        background: rgba(255, 159, 67, 0.16);
+      }
+
+      .usp-card:nth-child(2) .usp-icon {
+        color: #5b4fa0;
+        background: rgba(141, 130, 196, 0.16);
+      }
+
+      .usp-card:nth-child(3) .usp-icon {
+        color: #b54d33;
+        background: rgba(224, 122, 95, 0.16);
+      }
+
+      .usp-card:nth-child(4) .usp-icon {
+        color: #217366;
+        background: rgba(107, 197, 182, 0.18);
+      }
+
+      .usp-card p {
+        margin: 0;
+        line-height: 1.65;
+        font-size: 0.95rem;
+        color: rgba(26, 26, 26, 0.78);
+      }
+
+      .about-audience-card {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 1.65rem 1.85rem;
+        border: 1px solid rgba(26, 26, 26, 0.08);
+        box-shadow: 0 8px 26px rgba(26, 26, 26, 0.05);
+        margin: 0 0 2.75rem;
+      }
+
+      .about-audience-card h3 {
+        margin: 0 0 0.65rem;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #1a1a1a;
+        letter-spacing: -0.015em;
+      }
+
+      .about-audience-card p {
+        margin: 0;
+        color: rgba(26, 26, 26, 0.82);
+        line-height: 1.7;
+      }
+
+      .next-steps-list {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 1.6rem;
+        display: grid;
+        gap: 0.7rem;
+      }
+
+      .next-steps-list li {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        background: rgba(255, 255, 255, 0.8);
+        border: 1px solid rgba(26, 26, 26, 0.07);
+        border-radius: 14px;
+        padding: 0.85rem 1.1rem;
+        color: rgba(26, 26, 26, 0.86);
+        line-height: 1.5;
+        margin: 0;
+      }
+
+      .step-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: rgba(255, 159, 67, 0.15);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        flex-shrink: 0;
+      }
+
       @media screen and (max-width: 736px) {
         .usp-grid {
           grid-template-columns: 1fr;
-          gap: 1rem;
+          gap: 1.05rem;
         }
 
-        .usp-card {
+        .usp-card,
+        .about-audience-card {
           padding: 1.35rem 1.2rem;
+          border-radius: 18px;
         }
 
         .about-hero {
           grid-template-columns: 1fr;
-          gap: 1rem;
+          gap: 1.25rem;
+          padding: 1.35rem 1.2rem;
+          border-radius: 18px;
           margin-bottom: 2rem;
         }
 
@@ -220,9 +369,8 @@
                 loading="lazy"
               />
               <div class="about-hero-text">
-                <header class="major">
-                  <h2>Über mich</h2>
-                </header>
+                <span class="about-badge">Persönlich &amp; mobil in Karlsruhe</span>
+                <h2>Über mich</h2>
                 <p>
                   Ich bin Alex, 28 Jahre alt, und Musik begleitet mich seit meinem ganzen Leben. Seit über 5 Jahren
                   unterrichte ich Kinder, Jugendliche, Erwachsene und Rentner.
@@ -236,12 +384,9 @@
             <header class="major">
               <h2>Meine Lernweise 🎵</h2>
             </header>
-            <p>
-              Mit
-              <strong>mehr als 50 Schülern</strong>
-              in Karlsruhe habe ich eine einfache Mission:
-              <strong>Musik soll Freude bereiten, nicht Stress</strong>
-              . Ich bin eine
+            <p class="about-lead">
+              Mit <strong>mehr als 50 Schülern</strong> in Karlsruhe habe ich eine einfache Mission:
+              <strong>Musik soll Freude bereiten, nicht Stress</strong>. Ich bin eine
               <strong>mobile Musikschule, die zu dir nach Hause kommt</strong>
               – oder du lernst bei mir vor Ort. Keine langen Anfahrten, keine starren Zeiten, die nicht passen.
               <strong>Dein Leben, deine Musik, dein Tempo.</strong>
@@ -249,7 +394,7 @@
             <header class="major">
               <h3>Was mir wichtig ist</h3>
             </header>
-            <p>
+            <p class="about-lead">
               Viele Musikschulen sind zu starr, zu formal und vergessen, dass Musik
               <strong>Lust und Leidenschaft</strong>
               ist. Deshalb mache ich es anders: Der Unterricht wird an dich angepasst, damit du in deinem eigenen Tempo
@@ -289,8 +434,7 @@
                 </h4>
                 <p>
                   Montagmorgen stressig? Urlaub geplant? Verschiebe einfach.
-                  <strong>Du bestimmst deine Lernzeiten</strong>
-                  , nicht wir.
+                  <strong>Du bestimmst deine Lernzeiten</strong>, nicht wir.
                 </p>
               </article>
 
@@ -302,51 +446,38 @@
                 <p>Ich unterrichte mit viel Erfahrung aus der Praxis und hole dich genau da ab, wo du gerade stehst.</p>
               </article>
             </div>
-            <header class="major">
+            <div class="about-audience-card">
               <h3>Für wen ich da bin</h3>
-            </header>
-            <p>
-              <strong>Kinder</strong>
-              ,
-              <strong>Jugendliche</strong>
-              ,
-              <strong>Erwachsene</strong>
-              und
-              <strong>Rentner</strong>
-              :
-              <strong>Anfänger ohne jede Erfahrung</strong>
-              und
-              <strong>Fortgeschrittene, die weiter wachsen wollen</strong>
-              . Egal ob
-              <strong>Gitarre, Ukulele oder Bass</strong>
-              – bei mir ist jeder willkommen. 🎶
-            </p>
-            <header class="major">
+              <p>
+                <strong>Kinder</strong>, <strong>Jugendliche</strong>, <strong>Erwachsene</strong> und
+                <strong>Rentner</strong>: <strong>Anfänger ohne jede Erfahrung</strong> und
+                <strong>Fortgeschrittene, die weiter wachsen wollen</strong>. Egal ob
+                <strong>Gitarre, Ukulele oder Bass</strong> – bei mir ist jeder willkommen. 🎶
+              </p>
+            </div>
+            <div class="site-cta-card">
               <h3>Die nächsten Schritte</h3>
-            </header>
-            <p>Bereit, deine musikalische Reise zu starten? Kein Problem:</p>
-            <ul style="list-style: none; padding-left: 0">
-              <li>
-                📞
-                <strong>Ruf an oder schreib eine Nachricht</strong>
-                – unkompliziert und persönlich
-              </li>
-              <li>
-                🎵
-                <strong>Kostenlose Probestunde ausmachen</strong>
-                – 30 Minuten, keine Verpflichtung
-              </li>
-              <li>
-                🚀
-                <strong>Los geht's!</strong>
-                – Dein erstes Lied wartet schon
-              </li>
-            </ul>
-            <ul class="actions">
-              <li>
-                <a href="kontakt.html" class="button">Kontaktiere mich jetzt</a>
-              </li>
-            </ul>
+              <p>Bereit, deine musikalische Reise zu starten? Kein Problem:</p>
+              <ul class="next-steps-list">
+                <li>
+                  <span class="step-icon" aria-hidden="true">📞</span>
+                  <span><strong>Ruf an oder schreib eine Nachricht</strong> – unkompliziert und persönlich</span>
+                </li>
+                <li>
+                  <span class="step-icon" aria-hidden="true">🎵</span>
+                  <span><strong>Kostenlose Probestunde ausmachen</strong> – 30 Minuten, keine Verpflichtung</span>
+                </li>
+                <li>
+                  <span class="step-icon" aria-hidden="true">🚀</span>
+                  <span><strong>Los geht's!</strong> – Dein erstes Lied wartet schon</span>
+                </li>
+              </ul>
+              <ul class="actions">
+                <li>
+                  <a href="kontakt.html" class="button primary">Kontaktiere mich jetzt</a>
+                </li>
+              </ul>
+            </div>
           </div>
         </section>
       </div>
