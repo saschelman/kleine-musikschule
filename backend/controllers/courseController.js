@@ -10,18 +10,21 @@ const {
   getInternalCourseRegistrationHtml,
 } = require("../emails/templates");
 
-async function sendKursanmeldungConfirmationEmail(kVorname, vVorname, email, courseName, kurszeit) {
+async function sendKursanmeldungConfirmationEmail(kVorname, kNachname, vVorname, email, courseName, kurszeit) {
   let htmlContent;
   let icsAttachment = null;
+  let subject = `Bestätigung deiner Anmeldung: ${courseName}`;
 
   if (courseName && courseName.includes("Les Petits Amis")) {
-    htmlContent = getLesPetitsAmisRegistrationAutoReplyHtml(kVorname, vVorname, courseName);
+    htmlContent = getLesPetitsAmisRegistrationAutoReplyHtml(kVorname, vVorname, courseName, kNachname);
     icsAttachment = getIcsAttachment("assets/downloads/les-petits-amis-termine.ics", "Les-Petits-Amis-Termine.ics");
+    subject = `Anmeldebestätigung & Zahlungsaufforderung: ${courseName}`;
   } else if (courseName && (courseName.includes("Drachenhöhle") || courseName.includes("Drachenhoehle"))) {
-    htmlContent = getKitaDrachenhoehleRegistrationAutoReplyHtml(kVorname, vVorname, courseName);
+    htmlContent = getKitaDrachenhoehleRegistrationAutoReplyHtml(kVorname, vVorname, courseName, kNachname);
     icsAttachment = getIcsAttachment("assets/downloads/kita-drachenhoehle-termine.ics", "Kita-Drachenhoehle-Termine.ics");
+    subject = `Anmeldebestätigung & Zahlungsaufforderung: ${courseName}`;
   } else if (courseName && courseName.includes("Pfinztal")) {
-    htmlContent = getPfinztalRegistrationAutoReplyHtml(kVorname, vVorname, courseName, kurszeit);
+    htmlContent = getPfinztalRegistrationAutoReplyHtml(kVorname, vVorname, courseName, kurszeit, kNachname);
     let icsFile = "assets/downloads/pfinztal-termine-2.ics";
     if (kurszeit && kurszeit.includes("15:10")) {
       icsFile = "assets/downloads/pfinztal-termine-1.ics";
@@ -29,13 +32,14 @@ async function sendKursanmeldungConfirmationEmail(kVorname, vVorname, email, cou
       icsFile = "assets/downloads/pfinztal-termine-3.ics";
     }
     icsAttachment = getIcsAttachment(icsFile, "Pfinztal-Termine.ics");
+    subject = `Anmeldebestätigung & Zahlungsaufforderung: ${courseName}`;
   } else {
     htmlContent = getCourseRegistrationAutoReplyHtml(vVorname, courseName, kurszeit);
   }
 
   const mailOptions = {
     to: email,
-    subject: `Bestätigung deiner Anmeldung: ${courseName}`,
+    subject,
     html: htmlContent,
   };
 
@@ -46,14 +50,17 @@ async function sendKursanmeldungConfirmationEmail(kVorname, vVorname, email, cou
   await sendEmailViaResend(mailOptions);
 }
 
-const PFINZTAL_REGISTRATION_OPEN_AT = new Date("2027-01-01T00:00:00+01:00").getTime();
+const COURSE_REGISTRATION_OPEN_AT = new Date("2027-01-01T00:00:00+01:00").getTime();
 
 async function handleCourseRegistration(req, res) {
   const kurs = sanitizeText(req.body?.["Kursanmeldung"], 200) || "Musikkurs";
 
-  if (kurs.includes("Pfinztal") && Date.now() < PFINZTAL_REGISTRATION_OPEN_AT) {
+  if (
+    (kurs.includes("Pfinztal") || kurs.includes("Drachenhöhle") || kurs.includes("Drachenhoehle")) &&
+    Date.now() < COURSE_REGISTRATION_OPEN_AT
+  ) {
     return res.status(403).json({
-      error: "Die Anmeldung für den Musikkurs Pfinztal ist erst ab dem 01.01.2027 offen.",
+      error: `Die Anmeldung für ${kurs} ist erst ab dem 01.01.2027 offen.`,
     });
   }
   const kurszeit = sanitizeText(req.body?.["Kurszeit"], 100);
@@ -154,7 +161,14 @@ async function handleCourseRegistration(req, res) {
       html: internalHtml,
     });
 
-    const emailToCustomer = sendKursanmeldungConfirmationEmail(kVorname, vVorname, email, kurs, kurszeit).catch(
+    const emailToCustomer = sendKursanmeldungConfirmationEmail(
+      kVorname,
+      kNachname,
+      vVorname,
+      email,
+      kurs,
+      kurszeit,
+    ).catch(
       (confirmError) => {
         console.warn(
           "[kursanmeldung] Auto-Reply an Kunden fehlgeschlagen. Resend Sandbox Limit?",

@@ -79,6 +79,33 @@ input[type="button"],
   hyphens: none !important;
 }
 
+/* Menu course sub-links */
+#menu ul.links ul.menu-sublinks {
+  list-style: none;
+  margin: -0.5em 0 0.75em 0;
+  padding: 0;
+}
+
+#menu ul.links ul.menu-sublinks li {
+  padding: 0;
+}
+
+#menu ul.links ul.menu-sublinks a {
+  border-top: 0 !important;
+  display: block;
+  font-size: 0.7em;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 2.3em;
+  text-transform: uppercase;
+  opacity: 0.8;
+  text-decoration: none;
+}
+
+#menu ul.links ul.menu-sublinks a:hover {
+  opacity: 1;
+}
+
 /* Header logo alignment on narrow mobile screens */
 #header .logo {
   display: inline-flex;

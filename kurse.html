@@ -20,7 +20,7 @@
     <link href="images/logo_small.png" rel="icon" />
     <link href="/manifest.json" rel="manifest" />
     <link rel="stylesheet" href="assets/css/main.min.css?v=20261127" />
-    <link rel="stylesheet" id="responsive-overrides" href="assets/css/responsive-overrides.css?v=20261127" />
+    <link rel="stylesheet" id="responsive-overrides" href="assets/css/responsive-overrides.css?v=20261208" />
     <style>
       #contact {
         border-bottom: 0 !important;
@@ -112,6 +112,9 @@
       }
       .course-info-box:nth-child(3) {
         background: rgba(236, 141, 129, 0.85);
+      }
+      .course-info-box:nth-child(4) {
+        background: rgba(255, 209, 102, 0.85);
       }
 
       .course-info-head {
@@ -390,7 +393,14 @@
         <ul aria-label="Seitennavigation" class="links" role="menubar">
           <li><a href="überuns.html">Über mich &amp; Lernweise</a></li>
           <li><a href="instrumente.html">Instrumente</a></li>
-          <li><a href="kurse.html">Kurse</a></li>
+          <li>
+            <a href="kurse.html">Kurse</a>
+            <ul class="menu-sublinks">
+              <li><a href="kursanmeldung.html">Pfinztal</a></li>
+              <li><a href="kursanmeldung-les-petits-amis.html">Les Petits Amis</a></li>
+              <li><a href="kursanmeldung-kita-drachenhoehle.html">Kita Drachenhöhle</a></li>
+            </ul>
+          </li>
           <li><a href="preise.html">Preise</a></li>
           <li><a href="blog.html">Blog</a></li>
           <li><a href="faq.html">FAQ</a></li>
@@ -434,6 +444,44 @@
                   <ul class="actions">
                     <li>
                       <a class="button primary" href="kursanmeldung.html" id="pfinztalCourseBtn">
+                        Details (Anmeldung ab 01.01.)
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="course-info-box">
+                <div class="course-info-head">
+                  <span class="course-info-kicker">Kita-Musikkurs</span>
+                  <h3>Les Petits Amis (Karlsruhe)</h3>
+                </div>
+                <div class="course-info-section">
+                  <p>
+                    10-wöchiger Musikkurs für Kinder (montags um 09:30 Uhr) mit spielerischem Kennenlernen von Klängen
+                    und Instrumenten.
+                  </p>
+                  <ul class="actions">
+                    <li>
+                      <a class="button primary" href="kursanmeldung-les-petits-amis.html">
+                        Details &amp; Anmeldung
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="course-info-box">
+                <div class="course-info-head">
+                  <span class="course-info-kicker">Kita-Musikkurs</span>
+                  <h3>Kita Drachenhöhle (Karlsruhe)</h3>
+                </div>
+                <div class="course-info-section">
+                  <p>
+                    10-wöchiger Musikkurs für Kinder (mittwochs um 09:30 Uhr) mit spielerischem Kennenlernen von Klängen
+                    und Instrumenten.
+                  </p>
+                  <ul class="actions">
+                    <li>
+                      <a class="button primary" href="kursanmeldung-kita-drachenhoehle.html" id="drachenhoehleCourseBtn">
                         Details (Anmeldung ab 01.01.)
                       </a>
                     </li>
@@ -538,8 +586,10 @@
     <script defer="" src="assets/js/cookie-consent.js?v=20261127"></script>
     <script>
       if (Date.now() >= new Date("2027-01-01T00:00:00+01:00").getTime()) {
-        const btn = document.getElementById("pfinztalCourseBtn");
-        if (btn) btn.textContent = "Details & Anmeldung";
+        ["pfinztalCourseBtn", "drachenhoehleCourseBtn"].forEach((id) => {
+          const btn = document.getElementById(id);
+          if (btn) btn.textContent = "Details & Anmeldung";
+        });
       }
     </script>
   </body>
