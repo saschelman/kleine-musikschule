@@ -26,9 +26,9 @@ async function sendKursanmeldungConfirmationEmail(kVorname, kNachname, vVorname,
   } else if (courseName && courseName.includes("Pfinztal")) {
     htmlContent = getPfinztalRegistrationAutoReplyHtml(kVorname, vVorname, courseName, kurszeit, kNachname);
     let icsFile = "assets/downloads/pfinztal-termine-2.ics";
-    if (kurszeit && kurszeit.includes("15:10")) {
+    if (kurszeit && (kurszeit.includes("15:05") || kurszeit.includes("Kurs 1"))) {
       icsFile = "assets/downloads/pfinztal-termine-1.ics";
-    } else if (kurszeit && kurszeit.includes("14:30")) {
+    } else if (kurszeit && (kurszeit.includes("14:10") || kurszeit.includes("Kurs 3"))) {
       icsFile = "assets/downloads/pfinztal-termine-3.ics";
     }
     icsAttachment = getIcsAttachment(icsFile, "Pfinztal-Termine.ics");

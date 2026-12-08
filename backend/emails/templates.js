@@ -229,6 +229,7 @@ function getLesPetitsAmisRegistrationAutoReplyHtml(kVorname, vVorname, courseNam
         <li>08.03.2027</li>
         <li>15.03.2027</li>
         <li>22.03.2027</li>
+        <li><strong>05.04.2027</strong> <em>(Ersatztermin, falls ein Termin ausfällt – 29.03. ist Ostermontag)</em></li>
       </ul>
       <p style="margin-top: 15px; font-size: 14px; color: ${STYLE.colors.lightText};">
         📅 <em>Die Termine findest du auch als iCal-Datei im Anhang dieser E-Mail – einfach öffnen und im Kalender speichern!</em>
@@ -261,6 +262,7 @@ function getKitaDrachenhoehleRegistrationAutoReplyHtml(kVorname, vVorname, cours
         <li>10.03.2027</li>
         <li>17.03.2027</li>
         <li>24.03.2027</li>
+        <li><strong>31.03.2027</strong> <em>(Ersatztermin, falls ein Termin ausfällt)</em></li>
       </ul>
       <p style="margin-top: 15px; font-size: 14px; color: ${STYLE.colors.lightText};">
         📅 <em>Die Termine findest du auch als iCal-Datei im Anhang dieser E-Mail – einfach öffnen und im Kalender speichern!</em>
@@ -284,7 +286,7 @@ function getPfinztalRegistrationAutoReplyHtml(kVorname, vVorname, courseName, ku
       ich habe eure Anmeldung für den <strong>Musikkurs für Kinder (Pfinztal)</strong> erhalten. Ich freue mich wirklich sehr über das Interesse!
     </p>
     ${kurszeitHtml}
-    ${coursePaymentBox("99 €", kVorname, kNachname)}
+    ${coursePaymentBox("119 €", kVorname, kNachname)}
     ${externalInfoBox(
       `
       <ul style="margin: 10px 0; padding-left: 20px; font-size: 15px; line-height: 1.5; color: ${STYLE.colors.text};">
@@ -298,6 +300,7 @@ function getPfinztalRegistrationAutoReplyHtml(kVorname, vVorname, courseName, ku
         <li>08.03.2027</li>
         <li>15.03.2027</li>
         <li>22.03.2027</li>
+        <li><strong>05.04.2027</strong> <em>(Ersatztermin, falls ein Termin ausfällt – 29.03. ist Ostermontag)</em></li>
       </ul>
       <p style="margin-top: 15px; font-size: 14px; color: ${STYLE.colors.lightText};">
         📅 <em>Die Termine findest du auch als iCal-Datei im Anhang dieser E-Mail – einfach öffnen und im Kalender speichern!</em>
