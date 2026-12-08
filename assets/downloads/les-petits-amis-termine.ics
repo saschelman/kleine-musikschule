@@ -71,4 +71,11 @@ DTEND;TZID=Europe/Berlin:20270322T100000
 LOCATION:Welfenstraße 30a, 76137 Karlsruhe
 DESCRIPTION:Kleine Musikschule Karlsruhe - Les Petits Amis
 END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Musikkurs - Les Petits Amis (Ersatztermin)
+DTSTART;TZID=Europe/Berlin:20270405T093000
+DTEND;TZID=Europe/Berlin:20270405T100000
+LOCATION:Welfenstraße 30a, 76137 Karlsruhe
+DESCRIPTION:Ersatztermin (nur falls ein regulärer Kurstermin ausfallen sollte) - Kleine Musikschule Karlsruhe
+END:VEVENT
 END:VCALENDAR
