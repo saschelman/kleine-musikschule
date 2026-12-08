@@ -17,9 +17,20 @@ function getResendClient() {
   return _resendClient;
 }
 
-const MAIL_TO = process.env.MAIL_TO;
+const DEFAULT_SCHOOL_EMAIL = "alex@kleine-musikschule.de";
+
+function normalizeSchoolEmail(value) {
+  if (!value) return DEFAULT_SCHOOL_EMAIL;
+  const trimmed = value.trim();
+  if (/^alexfloeter@(googlemail|gmail)\.com$/i.test(trimmed)) {
+    return DEFAULT_SCHOOL_EMAIL;
+  }
+  return trimmed;
+}
+
+const MAIL_TO = normalizeSchoolEmail(process.env.MAIL_TO);
 const MAIL_FROM = process.env.MAIL_FROM || "Kleine Musikschule <onboarding@resend.dev>";
-const MAIL_REPLY_TO = process.env.MAIL_REPLY_TO || MAIL_TO;
+const MAIL_REPLY_TO = normalizeSchoolEmail(process.env.MAIL_REPLY_TO || MAIL_TO);
 
 if (!MAIL_TO) {
   console.warn("[warn] MAIL_TO is not set. Contact emails cannot be delivered.");
