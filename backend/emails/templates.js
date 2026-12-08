@@ -284,7 +284,7 @@ function getPfinztalRegistrationAutoReplyHtml(kVorname, vVorname, courseName, ku
       ich habe eure Anmeldung für den <strong>Musikkurs für Kinder (Pfinztal)</strong> erhalten. Ich freue mich wirklich sehr über das Interesse!
     </p>
     ${kurszeitHtml}
-    ${coursePaymentBox("100 €", kVorname, kNachname)}
+    ${coursePaymentBox("99 €", kVorname, kNachname)}
     ${externalInfoBox(
       `
       <ul style="margin: 10px 0; padding-left: 20px; font-size: 15px; line-height: 1.5; color: ${STYLE.colors.text};">
