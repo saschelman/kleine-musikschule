@@ -20,7 +20,7 @@
     <link href="images/logo_small.png" rel="icon" />
     <link href="/manifest.json" rel="manifest" />
     <link rel="stylesheet" href="assets/css/main.min.css?v=20261127" />
-    <link rel="stylesheet" id="responsive-overrides" href="assets/css/responsive-overrides.css?v=20261208-16" />
+    <link rel="stylesheet" id="responsive-overrides" href="assets/css/responsive-overrides.css?v=20261208-17" />
     <style>
       #contact {
         border-bottom: 0 !important;
@@ -97,128 +97,91 @@
         font-size: 0.95em;
       }
 
-      .course-info-box {
-        border-radius: 12px;
-        padding: 1.5rem;
-        margin-top: 1rem;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-        color: rgba(26, 26, 26, 0.9);
-      }
-      .course-info-box:nth-child(1) {
-        background: rgba(255, 159, 67, 0.85);
-      }
-      .course-info-box:nth-child(2) {
-        background: rgba(141, 130, 196, 0.85);
-      }
-      .course-info-box:nth-child(3) {
-        background: rgba(236, 141, 129, 0.85);
-      }
-      .course-info-box:nth-child(4) {
-        background: rgba(255, 209, 102, 0.85);
-      }
-
-      .course-info-head {
-        padding-bottom: 0.9rem;
-        border-bottom: 1px solid rgba(26, 26, 26, 0.15);
-        margin-bottom: 0.95rem;
-      }
-
-      .course-info-kicker {
-        display: inline-block;
-        font-size: 0.74rem;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        margin-bottom: 0.35rem;
-        color: rgba(26, 26, 26, 0.8);
-      }
-
-      .course-info-box h3 {
-        margin: 0;
-        font-size: 1.45rem;
-        letter-spacing: 0.02em;
-        text-transform: none;
-        color: #1a1a1a;
-        font-weight: 700;
-      }
-
-      .course-info-subline {
-        margin: 0.45rem 0 0 0;
-        opacity: 0.9;
-        font-size: 1rem;
-      }
-
-      .course-info-section {
-        padding-top: 0.95rem;
-        margin-top: 0.2rem;
-      }
-
-      .course-info-section + .course-info-section {
-        border-top: 1px solid rgba(26, 26, 26, 0.12);
-      }
-
-      .course-info-section h4 {
-        margin: 0 0 0.55rem 0;
-        font-size: 0.9rem;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: #1a1a1a;
-        font-weight: 700;
-      }
-
-      .course-info-box p,
-      .course-info-box ul {
-        margin: 0;
-      }
-
-      .course-info-box ul {
-        padding-left: 1.1rem;
-        margin-bottom: 0.65rem;
-      }
-
-      .course-info-box ul.actions {
-        padding-left: 0;
-        margin-top: 1.25rem;
-      }
-
-      .course-info-box li {
-        margin: 0.32rem 0;
-        line-height: 1.5;
-      }
-
-      .pause-highlight {
-        color: #ff6b6b;
-        font-weight: 700;
-      }
-
-      .concert-highlight {
-        font-weight: 700;
-        background: linear-gradient(90deg, #ff9f43, #ffd166, #ff6b6b);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-      }
-
-      .rainbow-text {
-        font-weight: 700;
-        background: linear-gradient(
-          90deg,
-          #ff4d4d 0%,
-          #ff9f1c 18%,
-          #ffd60a 36%,
-          #2ec4b6 54%,
-          #3a86ff 72%,
-          #8338ec 88%,
-          #ff006e 100%
-        );
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-      }
-
       .course-overview {
-        margin-top: 1rem;
+        margin-top: 2rem;
         display: grid;
-        gap: 1rem;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+        align-items: stretch;
+      }
+
+      .course-overview .course-info-box {
+        display: flex;
+        flex-direction: column;
+        margin-top: 0;
+      }
+
+      .course-overview .course-info-box:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 38px rgba(26, 26, 26, 0.095) !important;
+        border-color: rgba(255, 159, 67, 0.32) !important;
+      }
+
+      .course-overview .course-info-box:nth-child(1)::before {
+        background: linear-gradient(90deg, #ff9f43, #f2a65a);
+      }
+
+      .course-overview .course-info-box:nth-child(2)::before {
+        background: linear-gradient(90deg, #8d82c4, #a99fe0);
+      }
+
+      .course-overview .course-info-box:nth-child(2) .course-info-kicker {
+        background: rgba(141, 130, 196, 0.15);
+        color: #5b4fa0 !important;
+      }
+
+      .course-overview .course-info-box:nth-child(3)::before {
+        background: linear-gradient(90deg, #6bc5b6, #87c5a4);
+      }
+
+      .course-overview .course-info-box:nth-child(3) .course-info-kicker {
+        background: rgba(107, 197, 182, 0.18);
+        color: #217366 !important;
+      }
+
+      .course-overview .course-info-box:nth-child(4) {
+        opacity: 0.84;
+      }
+
+      .course-overview .course-info-box:nth-child(4)::before {
+        background: linear-gradient(90deg, #bdbdbd, #d6d6d6);
+      }
+
+      .course-overview .course-info-box:nth-child(4) .course-info-kicker {
+        background: rgba(26, 26, 26, 0.07);
+        color: rgba(26, 26, 26, 0.58) !important;
+      }
+
+      .course-overview .course-info-section {
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+        padding-top: 0;
+        margin-top: 0;
+      }
+
+      .course-overview .course-info-section p {
+        color: rgba(26, 26, 26, 0.78);
+        line-height: 1.65;
+        flex-grow: 1;
+      }
+
+      .course-overview .course-info-box ul.actions {
+        margin-top: 1.5rem;
+        margin-bottom: 0;
+      }
+
+      .kurse-intro {
+        max-width: 66ch;
+        color: rgba(26, 26, 26, 0.78);
+        line-height: 1.7;
+      }
+
+      @media (max-width: 860px) {
+        .course-overview {
+          grid-template-columns: 1fr;
+          gap: 1.25rem;
+        }
       }
 
       .course-detail-grid {
@@ -416,7 +379,7 @@
             <header class="major">
               <h2>Aktuelle Kurse</h2>
             </header>
-            <p>
+            <p class="kurse-intro">
               In meinen Kursen entdecken wir gemeinsam die wunderbare Welt der Musik. Egal ob für die ganz Kleinen oder
               für größere Kinder – hier wird gesungen, getanzt, bewegt und gelacht. Wir lernen spielerisch neue Klänge
               und Instrumente kennen und erleben zusammen tolle musikalische Abenteuer!
@@ -513,17 +476,16 @@
                 </div>
               </div>
             </div>
-            <hr style="margin: 4em 0" />
-            <header class="major">
+            <div class="site-cta-card">
               <h2>Kurse vor Ort gesucht?</h2>
-            </header>
-            <p>
-              Du suchst noch einen Kursleiter für musikalische Früherziehung in deiner Stadt? Oder in deiner Kita? Melde
-              dich gerne bei mir, und wir besprechen gemeinsam die Möglichkeiten!
-            </p>
-            <ul class="actions">
-              <li><a class="button" href="kontakt.html">Jetzt anfragen</a></li>
-            </ul>
+              <p>
+                Du suchst noch einen Kursleiter für musikalische Früherziehung in deiner Stadt? Oder in deiner Kita?
+                Melde dich gerne bei mir, und wir besprechen gemeinsam die Möglichkeiten!
+              </p>
+              <ul class="actions">
+                <li><a class="button primary" href="kontakt.html">Jetzt anfragen</a></li>
+              </ul>
+            </div>
           </div>
         </section>
       </div>

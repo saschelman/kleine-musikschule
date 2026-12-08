@@ -74,7 +74,7 @@
     <meta name="theme-color" content="#ff9f43" />
     <link rel="manifest" href="/manifest.json" />
     <link rel="stylesheet" href="assets/css/main.min.css?v=20261127" />
-    <link rel="stylesheet" id="responsive-overrides" href="assets/css/responsive-overrides.css?v=20261208-16" />
+    <link rel="stylesheet" id="responsive-overrides" href="assets/css/responsive-overrides.css?v=20261208-17" />
     <style>
       /* Kontakt einspaltig (Formular über Impressum) */
       #contact {
@@ -110,25 +110,38 @@
         min-height: 10em;
       }
 
-      /* Standort Panel – einfach & clean */
+      /* Standort Panel – saubere weiche Karte */
       .location-panel {
-        background: transparent;
-        border: none;
-        border-radius: 0;
-        padding: 0;
+        background: #fdfaf6;
+        border: 1px solid rgba(26, 26, 26, 0.08);
+        border-radius: 16px;
+        padding: 1rem;
         box-shadow: none;
         display: flex;
         flex-direction: column;
-        gap: 0.8em;
+        gap: 0.65rem;
         min-height: auto;
         justify-content: flex-start;
       }
 
       .location-panel input[type="text"] {
         margin: 0;
+        background: #ffffff;
+        cursor: default;
       }
 
       .location-panel small {
+        margin-bottom: 0;
+      }
+
+      #one > .inner {
+        padding-bottom: 0.75rem !important;
+      }
+
+      .contact-intro {
+        max-width: 62ch;
+        color: rgba(26, 26, 26, 0.78);
+        line-height: 1.7;
         margin-bottom: 0;
       }
 
@@ -262,7 +275,7 @@
             <header class="major">
               <h2>Vereinbare deine kostenlose Probestunde</h2>
             </header>
-            <p>
+            <p class="contact-intro">
               Schreib mir einfach eine kurze Nachricht – ich melde mich innerhalb von 24 Stunden zurück und finde einen
               Termin, der zu dir passt.
             </p>
@@ -297,7 +310,6 @@
                       id="location"
                       placeholder="Dein Standort wird hier angezeigt"
                       readonly
-                      style="background: rgba(255, 255, 255, 0.05); cursor: default"
                     />
                     <input type="hidden" name="coordinates" id="coordinates" />
                     <button
@@ -305,7 +317,7 @@
                       id="locationButton"
                       class="button"
                       onclick="shareLocation()"
-                      style="margin-top: 0.65em; width: 100%; gap: 0.45em"
+                      style="width: 100%; gap: 0.45em"
                     >
                       📍 Standort teilen (optional)
                     </button>
