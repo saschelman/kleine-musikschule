@@ -23,7 +23,7 @@
   <link href="images/logo_small.png" rel="icon" />
   <link href="/manifest.json" rel="manifest" />
   <link rel="stylesheet" href="assets/css/main.min.css?v=20261127" />
-  <link rel="stylesheet" id="responsive-overrides" href="assets/css/responsive-overrides.css?v=20261208" />
+  <link rel="stylesheet" id="responsive-overrides" href="assets/css/responsive-overrides.css?v=20261208-2" />
   <style>
     #contact {
       border-bottom: 0 !important;
@@ -509,55 +509,43 @@
                 <span class="course-info-kicker">Termine, Ort &amp; Details</span>
                 <h3>Wann und wo findet der Kurs statt?</h3>
               </div>
-              <div class="course-info-section">
-                <h4>Ort</h4>
-                <p style="margin-bottom: 1rem; line-height: 1.6; font-size: 1.1em">
-                  <strong>Dieselstrasse 1, 76327 Pfinztal / Berghausen</strong>
-                </p>
-                <div style="
-                      border-radius: 8px;
-                      overflow: hidden;
-                      width: 100%;
-                      border: 1px solid rgba(26, 26, 26, 0.16);
-                      display: flex;
-                    ">
-                  <iframe allowfullscreen="" height="250" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-                    src="https://maps.google.com/maps?q=Dieselstrasse%201%2C%2076327%20Pfinztal&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
-                    style="border: 0; display: block" width="100%"></iframe>
+              <div class="course-location-dates">
+                <div class="course-info-section">
+                  <h4>Ort</h4>
+                  <p style="margin-bottom: 1rem; line-height: 1.6; font-size: 1.05em">
+                    <strong>Dieselstrasse 1, 76327 Pfinztal / Berghausen</strong>
+                  </p>
+                  <div class="course-map-wrap">
+                    <iframe allowfullscreen="" height="300" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                      src="https://maps.google.com/maps?q=Dieselstrasse%201%2C%2076327%20Pfinztal&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+                      width="100%"></iframe>
+                  </div>
                 </div>
-              </div>
-              <div class="course-info-section">
-                <h4>Termine &amp; Uhrzeit</h4>
-                <p style="line-height: 1.5; margin-bottom: 0.75rem">
-                  Kurs 1 &amp; 2:
-                  <strong>montags um 15:05 - 15:50 Uhr und 16:00 - 16:45 Uhr</strong><br />
-                  Kurs 3: <strong>montags um 14:10 - 14:55 Uhr (noch nicht freigegeben)</strong>
-                </p>
-                <ul style="
-                      font-size: 0.9em;
-                      opacity: 0.9;
-                      margin-bottom: 0.5rem;
-                      padding-left: 1.2em;
-                      display: grid;
-                      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-                      gap: 0.25rem 1.5rem;
-                    ">
-                  <li>18.01.2027</li>
-                  <li>25.01.2027</li>
-                  <li>01.02.2027</li>
-                  <li>08.02.2027</li>
-                  <li>15.02.2027</li>
-                  <li>22.02.2027</li>
-                  <li>01.03.2027</li>
-                  <li>08.03.2027</li>
-                  <li>15.03.2027</li>
-                  <li>22.03.2027</li>
-                  <li><strong>05.04.2027</strong> <em>(Ersatztermin)</em></li>
-                </ul>
-                <p style="font-size: 0.85em; opacity: 0.85; margin-top: 0.35rem; line-height: 1.45">
-                  <em>Hinweis: Der 05.04.2027 ist als Ersatztermin eingeplant (da der 29.03. Ostermontag ist), falls ein
-                    regulärer Termin ausfallen sollte.</em>
-                </p>
+                <div class="course-info-section">
+                  <h4>Termine &amp; Uhrzeit</h4>
+                  <p style="line-height: 1.5; margin-bottom: 0.75rem">
+                    Kurs 1 &amp; 2:
+                    <strong>montags um 15:05 - 15:50 Uhr und 16:00 - 16:45 Uhr</strong><br />
+                    Kurs 3: <strong>montags um 14:10 - 14:55 Uhr (noch nicht freigegeben)</strong>
+                  </p>
+                  <ul class="course-dates-list">
+                    <li>18.01.2027</li>
+                    <li>25.01.2027</li>
+                    <li>01.02.2027</li>
+                    <li>08.02.2027</li>
+                    <li>15.02.2027</li>
+                    <li>22.02.2027</li>
+                    <li>01.03.2027</li>
+                    <li>08.03.2027</li>
+                    <li>15.03.2027</li>
+                    <li>22.03.2027</li>
+                    <li class="course-date-backup"><strong>05.04.2027</strong> <em>(Ersatztermin)</em></li>
+                  </ul>
+                  <p style="font-size: 0.85em; opacity: 0.85; margin-top: 0.35rem; line-height: 1.45">
+                    <em>Hinweis: Der 05.04.2027 ist als Ersatztermin eingeplant (da der 29.03. Ostermontag ist), falls ein
+                      regulärer Termin ausfallen sollte.</em>
+                  </p>
+                </div>
               </div>
               <div class="course-info-section">
                 <h4>Gruppengröße &amp; Dauer</h4>

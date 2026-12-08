@@ -23,7 +23,7 @@
     <link href="images/logo_small.png" rel="icon" />
     <link href="/manifest.json" rel="manifest" />
     <link rel="stylesheet" href="assets/css/main.min.css?v=20261127" />
-    <link rel="stylesheet" id="responsive-overrides" href="assets/css/responsive-overrides.css?v=20261208" />
+    <link rel="stylesheet" id="responsive-overrides" href="assets/css/responsive-overrides.css?v=20261208-2" />
     <style>
       #contact {
         border-bottom: 0 !important;
@@ -516,71 +516,54 @@
                   <span class="course-info-kicker">Termine, Ort &amp; Details</span>
                   <h3>Wann und wo findet der Kurs statt?</h3>
                 </div>
-                <div class="course-info-section">
-                  <h4>Ort</h4>
-                  <p style="margin-bottom: 1rem; line-height: 1.6; font-size: 1.1em">
-                    <strong>Steinhäuserstraße 2, 76135 Karlsruhe</strong>
-                  </p>
-                  <div
-                    style="
-                      border-radius: 8px;
-                      overflow: hidden;
-                      width: 100%;
-                      border: 1px solid rgba(26, 26, 26, 0.16);
-                      display: flex;
-                    "
-                  >
-                    <iframe
-                      allowfullscreen=""
-                      height="250"
-                      loading="lazy"
-                      referrerpolicy="no-referrer-when-downgrade"
-                      src="https://maps.google.com/maps?q=Steinh%C3%A4userstra%C3%9Fe%202%2C%2076135%20Karlsruhe&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
-                      style="border: 0; display: block"
-                      width="100%"
-                    ></iframe>
+                <div class="course-location-dates">
+                  <div class="course-info-section">
+                    <h4>Ort</h4>
+                    <p style="margin-bottom: 1rem; line-height: 1.6; font-size: 1.05em">
+                      <strong>Steinhäuserstraße 2, 76135 Karlsruhe</strong>
+                    </p>
+                    <div class="course-map-wrap">
+                      <iframe
+                        allowfullscreen=""
+                        height="300"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        src="https://maps.google.com/maps?q=Steinh%C3%A4userstra%C3%9Fe%202%2C%2076135%20Karlsruhe&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+                        width="100%"
+                      ></iframe>
+                    </div>
                   </div>
-                </div>
-                <div class="course-info-section">
-                  <h4>Termine &amp; Uhrzeit</h4>
-                  <p style="line-height: 1.5; margin-bottom: 0.75rem">
-                    Immer
-                    <strong>mittwochs um 09:30 Uhr</strong>
-                  </p>
-                  <ul
-                    style="
-                      font-size: 0.9em;
-                      opacity: 0.9;
-                      margin-bottom: 0.5rem;
-                      padding-left: 1.2em;
-                      display: grid;
-                      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-                      gap: 0.25rem 1.5rem;
-                    "
-                  >
-                    <li>20.01.2027</li>
-                    <li>27.01.2027</li>
-                    <li>03.02.2027</li>
-                    <li>10.02.2027</li>
-                    <li>17.02.2027</li>
-                    <li>24.02.2027</li>
-                    <li>03.03.2027</li>
-                    <li>10.03.2027</li>
-                    <li>17.03.2027</li>
-                    <li>24.03.2027</li>
-                    <li><strong>31.03.2027</strong> <em>(Ersatztermin)</em></li>
-                  </ul>
-                  <p style="font-size: 0.85em; opacity: 0.85; margin-top: 0.35rem; line-height: 1.45">
-                    <em>Hinweis: Der 31.03.2027 ist als Ersatztermin eingeplant, falls ein regulärer Termin ausfallen sollte.</em>
-                  </p>
-                  <a
-                    class="course-cta"
-                    href="assets/downloads/kita-drachenhoehle-termine.ics"
-                    style="padding: 0.6em 1em; font-size: 0.85em; margin-top: 0.6rem"
-                  >
-                    <span class="icon solid fa-calendar-alt"></span>
-                    <span>Termine im Kalender speichern (iCal)</span>
-                  </a>
+                  <div class="course-info-section">
+                    <h4>Termine &amp; Uhrzeit</h4>
+                    <p style="line-height: 1.5; margin-bottom: 0.75rem">
+                      Immer
+                      <strong>mittwochs um 09:30 Uhr</strong>
+                    </p>
+                    <ul class="course-dates-list">
+                      <li>20.01.2027</li>
+                      <li>27.01.2027</li>
+                      <li>03.02.2027</li>
+                      <li>10.02.2027</li>
+                      <li>17.02.2027</li>
+                      <li>24.02.2027</li>
+                      <li>03.03.2027</li>
+                      <li>10.03.2027</li>
+                      <li>17.03.2027</li>
+                      <li>24.03.2027</li>
+                      <li class="course-date-backup"><strong>31.03.2027</strong> <em>(Ersatztermin)</em></li>
+                    </ul>
+                    <p style="font-size: 0.85em; opacity: 0.85; margin-top: 0.35rem; line-height: 1.45">
+                      <em>Hinweis: Der 31.03.2027 ist als Ersatztermin eingeplant, falls ein regulärer Termin ausfallen sollte.</em>
+                    </p>
+                    <a
+                      class="course-cta"
+                      href="assets/downloads/kita-drachenhoehle-termine.ics"
+                      style="padding: 0.6em 1em; font-size: 0.85em; margin-top: 0.6rem"
+                    >
+                      <span class="icon solid fa-calendar-alt"></span>
+                      <span>Termine im Kalender speichern (iCal)</span>
+                    </a>
+                  </div>
                 </div>
                 <div class="course-info-section">
                   <h4>Gruppengröße &amp; Dauer</h4>
