@@ -27,7 +27,7 @@
         prefix = src.substring(0, idx);
       }
     }
-    responsiveLink.href = prefix + "assets/css/responsive-overrides.css?v=20261127";
+    responsiveLink.href = prefix + "assets/css/responsive-overrides.css?v=20261208-7";
     document.head.appendChild(responsiveLink);
   }
 
@@ -232,7 +232,23 @@
 
   $menu.wrapInner('<div class="inner"></div>');
   $menuInner = $menu.children(".inner");
+  $menuInner.prepend(
+    '<div class="menu-header"><span class="menu-title">Navigation</span><a class="close" href="#menu" aria-label="Menü schließen">Close</a></div>',
+  );
   $menu._locked = false;
+
+  // Highlight active link in menu
+  try {
+    var currentPath = decodeURIComponent(window.location.pathname).replace(/\/$/, "") || "/index.html";
+    $menuInner.find("a[href]").each(function () {
+      var rawHref = $(this).attr("href");
+      if (!rawHref || rawHref.charAt(0) === "#") return;
+      var linkPath = decodeURIComponent(new URL(rawHref, window.location.href).pathname).replace(/\/$/, "");
+      if (linkPath === currentPath) {
+        $(this).addClass("is-active");
+      }
+    });
+  } catch (e) {}
 
   $menu._lock = function () {
     if ($menu._locked) return false;
@@ -270,6 +286,13 @@
         return;
       }
 
+      if (href === "#menu") {
+        event.preventDefault();
+        event.stopPropagation();
+        $menu._hide();
+        return;
+      }
+
       event.preventDefault();
       event.stopPropagation();
 
@@ -289,8 +312,7 @@
       event.preventDefault();
 
       $body.removeClass("is-menu-visible");
-    })
-    .append('<a class="close" href="#menu">Close</a>');
+    });
 
   $body
     .on("click", 'a[href="#menu"]', function (event) {
