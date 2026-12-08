@@ -27,7 +27,7 @@
         prefix = src.substring(0, idx);
       }
     }
-    responsiveLink.href = prefix + "assets/css/responsive-overrides.css?v=20261208-7";
+    responsiveLink.href = prefix + "assets/css/responsive-overrides.css?v=20261208-16";
     document.head.appendChild(responsiveLink);
   }
 
@@ -97,11 +97,15 @@
         };
 
   // Play initial animations on page load.
-  $window.on("load", function () {
-    window.setTimeout(function () {
-      $body.removeClass("is-preload");
-    }, 100);
-  });
+  if (document.readyState === "complete") {
+    $body.removeClass("is-preload");
+  } else {
+    $window.on("load", function () {
+      window.setTimeout(function () {
+        $body.removeClass("is-preload");
+      }, 100);
+    });
+  }
 
   // Clear transitioning state on hide (pagehide is sufficient).
   $window.on("pagehide", function () {
@@ -114,71 +118,78 @@
   if (browser.name == "ie" || browser.name == "edge") $body.addClass("is-ie");
 
   // Scrolly.
-  $(".scrolly").scrolly({
-    offset: function () {
-      return $header.height() - 2;
-    },
-  });
-
-  // Tiles.
-  var $tiles = $(".tiles > article");
-
-  $tiles.each(function () {
-    var $this = $(this),
-      $image = $this.find(".image"),
-      $img = $image.find("img"),
-      $link = $this.find(".link"),
-      x;
-
-    // Image.
-
-    // Set image.
-    $this.css("background-image", "url(" + $img.attr("src") + ")");
-
-    // Set position.
-    if ((x = $img.data("position"))) $image.css("background-position", x);
-
-    // Hide original.
-    $image.hide();
-
-    // Link.
-    if ($link.length > 0) {
-      $x = $link.clone().text("").addClass("primary").appendTo($this);
-
-      $link = $link.add($x);
-
-      $link.on("click", function (event) {
-        var href = $link.attr("href");
-
-        // Check if href is valid
-        if (!href || href === "#" || href === "undefined") {
-          return;
-        }
-
-        // Prevent default.
-        event.stopPropagation();
-        event.preventDefault();
-
-        // Target blank?
-        if ($link.attr("target") == "_blank") {
-          // Open in new tab.
-          window.open(href);
-        }
-
-        // Otherwise ...
-        else {
-          // Start transitioning.
-          $this.addClass("is-transitioning");
-          $wrapper.addClass("is-transitioning");
-
-          // Redirect.
-          window.setTimeout(function () {
-            location.href = href;
-          }, 500);
-        }
+  try {
+    if ($.fn.scrolly) {
+      $(".scrolly").scrolly({
+        offset: function () {
+          return $header.height() - 2;
+        },
       });
     }
-  });
+  } catch (e) {}
+
+  // Tiles.
+  try {
+    var $tiles = $(".tiles > article");
+
+    $tiles.each(function () {
+      var $this = $(this),
+        $image = $this.find(".image"),
+        $img = $image.find("img"),
+        $link = $this.find(".link"),
+        $x,
+        x;
+
+      // Image.
+      if ($img.length > 0 && $img.attr("src")) {
+        $this.css("background-image", "url(" + $img.attr("src") + ")");
+      }
+
+      // Set position.
+      if ((x = $img.data("position"))) $image.css("background-position", x);
+
+      // Hide original.
+      $image.hide();
+
+      // Link.
+      if ($link.length > 0) {
+        $x = $link.clone().text("").addClass("primary").appendTo($this);
+
+        $link = $link.add($x);
+
+        $link.on("click", function (event) {
+          var href = $link.attr("href");
+
+          // Check if href is valid
+          if (!href || href === "#" || href === "undefined") {
+            return;
+          }
+
+          // Prevent default.
+          event.stopPropagation();
+          event.preventDefault();
+
+          // Target blank?
+          if ($link.attr("target") == "_blank") {
+            // Open in new tab.
+            window.open(href);
+          }
+
+          // Otherwise ...
+          else {
+            // Start transitioning.
+            $this.addClass("is-transitioning");
+            $wrapper.addClass("is-transitioning");
+
+            // Redirect.
+            window.setTimeout(function () {
+              location.href = href;
+            }, 500);
+          }
+        });
+      }
+    });
+  } catch (e) {}
 
   // Header.
   if ($banner.length > 0 && $header.hasClass("alt")) {
@@ -230,104 +241,109 @@
   var $menu = $("#menu"),
     $menuInner;
 
-  $menu.wrapInner('<div class="inner"></div>');
-  $menuInner = $menu.children(".inner");
-  $menuInner.prepend(
-    '<div class="menu-header"><span class="menu-title">Navigation</span><a class="close" href="#menu" aria-label="Menü schließen">Close</a></div>',
-  );
-  $menu._locked = false;
+  if ($menu.length > 0 && !$menu.data("menu-initialized")) {
+    $menu.data("menu-initialized", true);
+    $menu.wrapInner('<div class="inner"></div>');
+    $menuInner = $menu.children(".inner");
+    $menuInner.prepend(
+      '<div class="menu-header"><span class="menu-title">Navigation</span><a class="close" href="#menu" aria-label="Menü schließen">Close</a></div>',
+    );
+    $menu._locked = false;
 
-  // Highlight active link in menu
-  try {
-    var currentPath = decodeURIComponent(window.location.pathname).replace(/\/$/, "") || "/index.html";
-    $menuInner.find("a[href]").each(function () {
-      var rawHref = $(this).attr("href");
-      if (!rawHref || rawHref.charAt(0) === "#") return;
-      var linkPath = decodeURIComponent(new URL(rawHref, window.location.href).pathname).replace(/\/$/, "");
-      if (linkPath === currentPath) {
-        $(this).addClass("is-active");
-      }
-    });
-  } catch (e) {}
+    // Highlight active link in menu
+    try {
+      var currentPath = decodeURIComponent(window.location.pathname).replace(/\/$/, "") || "/index.html";
+      $menuInner.find("a[href]").each(function () {
+        var rawHref = $(this).attr("href");
+        if (!rawHref || rawHref.charAt(0) === "#") return;
+        var linkPath = decodeURIComponent(new URL(rawHref, window.location.href).pathname).replace(/\/$/, "");
+        if (linkPath === currentPath) {
+          $(this).addClass("is-active");
+        }
+      });
+    } catch (e) {}
 
-  $menu._lock = function () {
-    if ($menu._locked) return false;
+    $menu._lock = function () {
+      if ($menu._locked) return false;
 
-    $menu._locked = true;
+      $menu._locked = true;
 
-    window.setTimeout(function () {
-      $menu._locked = false;
-    }, 350);
+      window.setTimeout(function () {
+        $menu._locked = false;
+      }, 250);
 
-    return true;
-  };
+      return true;
+    };
 
-  $menu._show = function () {
-    if ($menu._lock()) $body.addClass("is-menu-visible");
-  };
+    $menu._show = function () {
+      if ($menu._lock()) $body.addClass("is-menu-visible");
+    };
 
-  $menu._hide = function () {
-    if ($menu._lock()) $body.removeClass("is-menu-visible");
-  };
+    $menu._hide = function () {
+      if (!$body.hasClass("is-menu-visible")) return;
+      if ($menu._lock()) $body.removeClass("is-menu-visible");
+    };
 
-  $menu._toggle = function () {
-    if ($menu._lock()) $body.toggleClass("is-menu-visible");
-  };
+    $menu._toggle = function () {
+      if ($menu._lock()) $body.toggleClass("is-menu-visible");
+    };
 
-  $menuInner
-    .on("click", function (event) {
-      event.stopPropagation();
-    })
-    .on("click", "a", function (event) {
-      var href = $(this).attr("href");
+    $menuInner
+      .on("click", function (event) {
+        event.stopPropagation();
+      })
+      .on("click", "a", function (event) {
+        var href = $(this).attr("href");
 
-      // Check if href is valid
-      if (!href || href === "#" || href === "undefined") {
-        return;
-      }
+        // Check if href is valid
+        if (!href || href === "#" || href === "undefined") {
+          return;
+        }
 
-      if (href === "#menu") {
+        if (href === "#menu") {
+          event.preventDefault();
+          event.stopPropagation();
+          event.stopImmediatePropagation();
+          $menu._hide();
+          return;
+        }
+
         event.preventDefault();
         event.stopPropagation();
+
+        // Hide.
         $menu._hide();
-        return;
-      }
 
-      event.preventDefault();
-      event.stopPropagation();
+        // Redirect.
+        window.setTimeout(function () {
+          window.location.href = href;
+        }, 220);
+      });
 
-      // Hide.
-      $menu._hide();
+    $menu
+      .appendTo($body)
+      .on("click", function (event) {
+        event.stopPropagation();
+        event.preventDefault();
 
-      // Redirect.
-      window.setTimeout(function () {
-        window.location.href = href;
-      }, 250);
-    });
+        $body.removeClass("is-menu-visible");
+      });
 
-  $menu
-    .appendTo($body)
-    .on("click", function (event) {
-      event.stopPropagation();
-      event.preventDefault();
+    $(document)
+      .on("click", 'a[href="#menu"]', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        event.stopImmediatePropagation();
 
-      $body.removeClass("is-menu-visible");
-    });
-
-  $body
-    .on("click", 'a[href="#menu"]', function (event) {
-      event.stopPropagation();
-      event.preventDefault();
-
-      // Toggle.
-      $menu._toggle();
-    })
-    .on("click", function (event) {
-      // Hide.
-      $menu._hide();
-    })
-    .on("keydown", function (event) {
-      // Hide on escape.
-      if (event.keyCode == 27) $menu._hide();
-    });
+        $menu._toggle();
+      })
+      .on("click", function (event) {
+        if ($(event.target).closest('#menu, a[href="#menu"]').length === 0) {
+          $menu._hide();
+        }
+      })
+      .on("keydown", function (event) {
+        if (event.key === "Escape" || event.keyCode == 27) $menu._hide();
+      });
+  }
 })(jQuery);

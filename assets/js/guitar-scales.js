@@ -133,13 +133,13 @@ const guitarScalesDB = {
     },
     {
       id: "hungarian-minor",
-      label: "Zigeuner-Moll",
+      label: "Ungarisches Moll",
       intervals: [0, 2, 3, 6, 7, 8, 11],
       formula: "1 – 2 – b3 – #4 – 5 – b6 – 7",
       character: "Exotisch, dramatisch, feurig & geheimnisvoll",
-      genres: "Gypsy-Jazz, Filmmusik, Metal, Weltmusik",
+      genres: "Jazz Manouche, Filmmusik, Metal, Weltmusik",
       description:
-        "Auch Ungarisches Moll genannt: Durch gleich zwei große Eineinhalbton-Schritte (b3→#4 und b6→7) entsteht ein sehr markanter, dramatischer Klang mit sofortigem Wiedererkennungswert für ausdrucksstarke Melodien."
+        "Entsteht aus harmonischem Moll durch eine erhöhte Quarte (#4). Durch gleich zwei große Eineinhalbton-Schritte (b3→#4 und b6→7) entsteht ein sehr markanter, dramatischer Klang mit sofortigem Wiedererkennungswert für ausdrucksstarke Melodien."
     },
     {
       id: "whole-tone",

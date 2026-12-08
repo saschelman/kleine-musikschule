@@ -6,31 +6,109 @@ document.addEventListener("DOMContentLoaded", function () {
     })
     .filter(Boolean);
 
-  detailsList.forEach(function (details) {
-    const summary = details.querySelector("summary");
+  const reducedMotion =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (!summary) {
+  function openDetails(details) {
+    const summary = details.querySelector("summary");
+    const content = details.querySelector(".faq-content");
+    if (!content) {
+      details.setAttribute("open", "");
+      if (summary) summary.setAttribute("aria-expanded", "true");
       return;
     }
+
+    clearTimeout(details._closeTimer);
+    details.classList.remove("is-closing");
+    details.setAttribute("open", "");
+    if (summary) summary.setAttribute("aria-expanded", "true");
+
+    if (reducedMotion) {
+      content.style.maxHeight = "none";
+      content.style.opacity = "1";
+      content.style.transform = "translateY(0)";
+      return;
+    }
+
+    content.style.maxHeight = "0px";
+    content.style.opacity = "0";
+    content.style.transform = "translateY(-6px)";
+
+    // Force reflow so transition starts cleanly from 0
+    void content.offsetHeight;
+
+    const targetHeight = content.scrollHeight;
+    content.style.maxHeight = targetHeight + "px";
+    content.style.opacity = "1";
+    content.style.transform = "translateY(0)";
+
+    details._openTimer = window.setTimeout(function () {
+      if (details.hasAttribute("open") && !details.classList.contains("is-closing")) {
+        content.style.maxHeight = "none";
+      }
+    }, 340);
+  }
+
+  function closeDetails(details) {
+    if (!details.hasAttribute("open")) return;
+    const summary = details.querySelector("summary");
+    const content = details.querySelector(".faq-content");
+    if (summary) summary.setAttribute("aria-expanded", "false");
+
+    clearTimeout(details._openTimer);
+
+    if (!content || reducedMotion) {
+      details.removeAttribute("open");
+      details.classList.remove("is-closing");
+      if (content) {
+        content.style.maxHeight = "";
+        content.style.opacity = "";
+        content.style.transform = "";
+      }
+      return;
+    }
+
+    details.classList.add("is-closing");
+    content.style.maxHeight = content.scrollHeight + "px";
+    content.style.opacity = "1";
+    content.style.transform = "translateY(0)";
+
+    void content.offsetHeight;
+
+    content.style.maxHeight = "0px";
+    content.style.opacity = "0";
+    content.style.transform = "translateY(-4px)";
+
+    clearTimeout(details._closeTimer);
+    details._closeTimer = window.setTimeout(function () {
+      details.removeAttribute("open");
+      details.classList.remove("is-closing");
+      content.style.maxHeight = "";
+      content.style.opacity = "";
+      content.style.transform = "";
+    }, 250);
+  }
+
+  detailsList.forEach(function (details) {
+    const summary = details.querySelector("summary");
+    if (!summary) return;
 
     summary.setAttribute("aria-expanded", details.hasAttribute("open") ? "true" : "false");
 
     summary.addEventListener("click", function (e) {
       e.preventDefault();
-      const isOpen = details.hasAttribute("open");
+      const isOpen = details.hasAttribute("open") && !details.classList.contains("is-closing");
 
       detailsList.forEach(function (item) {
-        item.removeAttribute("open");
-        const itemSummary = item.querySelector("summary");
-
-        if (itemSummary) {
-          itemSummary.setAttribute("aria-expanded", "false");
+        if (item !== details) {
+          closeDetails(item);
         }
       });
 
-      if (!isOpen) {
-        details.setAttribute("open", "");
-        summary.setAttribute("aria-expanded", "true");
+      if (isOpen) {
+        closeDetails(details);
+      } else {
+        openDetails(details);
       }
     });
   });
@@ -38,9 +116,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const searchInput = document.getElementById("faqSearch");
   const noResults = document.getElementById("faqNoResults");
 
-  if (!searchInput) {
-    return;
-  }
+  if (!searchInput) return;
 
   searchInput.addEventListener("input", function () {
     const query = searchInput.value.toLowerCase().trim();
@@ -67,7 +143,7 @@ document.addEventListener("DOMContentLoaded", function () {
       } else {
         const details = card.querySelector("details");
         if (details) {
-          details.removeAttribute("open");
+          closeDetails(details);
         }
       }
     });

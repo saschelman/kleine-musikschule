@@ -1,4 +1,4 @@
-const CACHE_NAME = "musikschule-v7";
+const CACHE_NAME = "musikschule-v16";
 const urlsToCache = [
   "/assets/css/main.css",
   "/assets/css/main.min.css",
