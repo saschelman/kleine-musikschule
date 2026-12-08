@@ -23,7 +23,7 @@
     <link href="images/logo_small.png" rel="icon" />
     <link href="/manifest.json" rel="manifest" />
     <link rel="stylesheet" href="assets/css/main.min.css?v=20261127" />
-    <link rel="stylesheet" id="responsive-overrides" href="assets/css/responsive-overrides.css?v=20261127" />
+    <link rel="stylesheet" id="responsive-overrides" href="assets/css/responsive-overrides.css?v=20261208" />
     <style>
       #contact {
         border-bottom: 0 !important;
@@ -457,7 +457,14 @@
         <ul aria-label="Seitennavigation" class="links" role="menubar">
           <li><a href="überuns.html">Über mich &amp; Lernweise</a></li>
           <li><a href="instrumente.html">Instrumente</a></li>
-          <li><a href="kurse.html">Kurse</a></li>
+          <li>
+            <a href="kurse.html">Kurse</a>
+            <ul class="menu-sublinks">
+              <li><a href="kursanmeldung.html">Pfinztal</a></li>
+              <li><a href="kursanmeldung-les-petits-amis.html">Les Petits Amis</a></li>
+              <li><a href="kursanmeldung-kita-drachenhoehle.html">Kita Drachenhöhle</a></li>
+            </ul>
+          </li>
           <li><a href="preise.html">Preise</a></li>
           <li><a href="blog.html">Blog</a></li>
           <li><a href="faq.html">FAQ</a></li>
@@ -578,16 +585,10 @@
                     <small><em>Inhaber des Karlsruher Passes erhalten 30% Rabatt auf die Kursgebühr.</em></small>
                   </p>
                   <p style="margin-top: 0.65rem; line-height: 1.5">
-                    Bitte überweisen Sie den Betrag nach der Anmeldung an:
-                    <br />
-                    <strong>Alexander Flöter</strong>
-                    <br />
-                    <strong>IBAN:</strong>
-                    DE28 1203 0000 1200 7970 64
-                    <br />
-                    <strong>Verwendungszweck:</strong>
-                    Vorname Nachname (Kursteilnehmer/in)
-                    <br /><br />
+                    Nach der Anmeldung solltest du automatisch eine Bestätigungs-E-Mail mit allen Kontodaten und
+                    Zahlungsinformationen erhalten. Falls es dabei Probleme geben sollte oder keine E-Mail ankommt,
+                    wende dich einfach per E-Mail an
+                    <a href="mailto:alex@kleine-musikschule.de">alex@kleine-musikschule.de</a>.
                   </p>
                 </div>
               </div>
@@ -904,7 +905,7 @@
           if (response.ok) {
             showFormPopup(
               "Erfolgreich angemeldet!",
-              "Vielen Dank! Die Anmeldung wurde erfolgreich gesendet.",
+              'Vielen Dank! Die Anmeldung wurde erfolgreich gesendet. Du solltest in Kürze eine Bestätigungs-E-Mail mit allen Kontodaten erhalten. Falls es dabei Probleme gibt, wende dich einfach an <a href="mailto:alex@kleine-musikschule.de">alex@kleine-musikschule.de</a>.',
               "success",
             );
             form.reset();

@@ -183,12 +183,39 @@ function getContactAutoReplyHtml(name) {
   return externalEmailLayout("Wir haben deine Nachricht erhalten! 🎵", content);
 }
 
-function getLesPetitsAmisRegistrationAutoReplyHtml(kVorname, vVorname, courseName) {
+/**
+ * Reusable payment request box for course confirmation emails
+ */
+function coursePaymentBox(amount, kVorname, kNachname) {
+  const verwendungszweck =
+    [kVorname, kNachname].filter(Boolean).join(" ").trim() || "Vorname Nachname (Kursteilnehmer/in)";
+
+  return externalInfoBox(
+    `
+      <p style="margin: 0 0 12px 0; font-size: 15px; line-height: 1.5; color: ${STYLE.colors.text};">
+        Diese E-Mail dient zugleich als <strong>Zahlungsaufforderung</strong>. Bitte überweist die Kursgebühr von <strong>${amount}</strong> (für 10 Kurseinheiten) auf folgendes Konto:
+      </p>
+      <p style="margin: 0 0 12px 0; font-size: 15px; line-height: 1.7; color: ${STYLE.colors.text};">
+        <strong>Empfänger:</strong> Alexander Flöter<br>
+        <strong>IBAN:</strong> DE28 1203 0000 1200 7970 64<br>
+        <strong>Betrag:</strong> ${amount}<br>
+        <strong>Verwendungszweck:</strong> ${verwendungszweck}
+      </p>
+      <p style="margin: 0; font-size: 13px; line-height: 1.5; color: ${STYLE.colors.lightText};">
+        <em>Hinweis: Inhaber des Karlsruher Passes erhalten 30 % Rabatt auf die Kursgebühr.</em>
+      </p>
+    `,
+    "Zahlungsaufforderung & Kontodaten 💳",
+  );
+}
+
+function getLesPetitsAmisRegistrationAutoReplyHtml(kVorname, vVorname, courseName, kNachname = "") {
   const content = `
     <p style="font-size: 16px; line-height: 1.6;">Hallo <strong>${kVorname}</strong> und <strong>${vVorname}</strong>,</p>
     <p style="font-size: 16px; line-height: 1.6;">
       ich habe eure Anmeldung für den <strong>Musikkurs für Kinder (Les Petits Amis)</strong> erhalten. Ich freue mich wirklich sehr über das Interesse!
     </p>
+    ${coursePaymentBox("99 €", kVorname, kNachname)}
     ${externalInfoBox(
       `
       <ul style="margin: 10px 0; padding-left: 20px; font-size: 15px; line-height: 1.5; color: ${STYLE.colors.text};">
@@ -211,15 +238,16 @@ function getLesPetitsAmisRegistrationAutoReplyHtml(kVorname, vVorname, courseNam
     )}
   `;
 
-  return externalEmailLayout("Vielen Dank für die Anmeldung! 🎵", content);
+  return externalEmailLayout("Anmeldebestätigung & Zahlungsaufforderung 🎵", content);
 }
 
-function getKitaDrachenhoehleRegistrationAutoReplyHtml(kVorname, vVorname, courseName) {
+function getKitaDrachenhoehleRegistrationAutoReplyHtml(kVorname, vVorname, courseName, kNachname = "") {
   const content = `
     <p style="font-size: 16px; line-height: 1.6;">Hallo <strong>${kVorname}</strong> und <strong>${vVorname}</strong>,</p>
     <p style="font-size: 16px; line-height: 1.6;">
       ich habe eure Anmeldung für den <strong>Musikkurs für Kinder (Kita Drachenhöhle)</strong> erhalten. Ich freue mich wirklich sehr über das Interesse!
     </p>
+    ${coursePaymentBox("99 €", kVorname, kNachname)}
     ${externalInfoBox(
       `
       <ul style="margin: 10px 0; padding-left: 20px; font-size: 15px; line-height: 1.5; color: ${STYLE.colors.text};">
@@ -242,10 +270,10 @@ function getKitaDrachenhoehleRegistrationAutoReplyHtml(kVorname, vVorname, cours
     )}
   `;
 
-  return externalEmailLayout("Vielen Dank für die Anmeldung! 🎵", content);
+  return externalEmailLayout("Anmeldebestätigung & Zahlungsaufforderung 🎵", content);
 }
 
-function getPfinztalRegistrationAutoReplyHtml(kVorname, vVorname, courseName, kurszeit) {
+function getPfinztalRegistrationAutoReplyHtml(kVorname, vVorname, courseName, kurszeit, kNachname = "") {
   const kurszeitHtml = kurszeit
     ? `<p style="font-size: 16px; line-height: 1.6; margin-bottom: 10px;">Ausgewählte Kurszeit: <strong>${kurszeit}</strong></p>`
     : "";
@@ -256,6 +284,7 @@ function getPfinztalRegistrationAutoReplyHtml(kVorname, vVorname, courseName, ku
       ich habe eure Anmeldung für den <strong>Musikkurs für Kinder (Pfinztal)</strong> erhalten. Ich freue mich wirklich sehr über das Interesse!
     </p>
     ${kurszeitHtml}
+    ${coursePaymentBox("100 €", kVorname, kNachname)}
     ${externalInfoBox(
       `
       <ul style="margin: 10px 0; padding-left: 20px; font-size: 15px; line-height: 1.5; color: ${STYLE.colors.text};">
@@ -278,7 +307,7 @@ function getPfinztalRegistrationAutoReplyHtml(kVorname, vVorname, courseName, ku
     )}
   `;
 
-  return externalEmailLayout("Vielen Dank für die Anmeldung! 🎵", content);
+  return externalEmailLayout("Anmeldebestätigung & Zahlungsaufforderung 🎵", content);
 }
 
 function getCourseRegistrationAutoReplyHtml(vorname, courseName, kurszeit) {
