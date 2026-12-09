@@ -1,90 +1,99 @@
-<?xml version="1.0" ?>
+<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.kleine-musikschule.de/kurse.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kleine-musikschule.de/blog.html</loc>
-  </url>
-  <url>
     <loc>https://www.kleine-musikschule.de/</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
-    <loc>https://www.kleine-musikschule.de/überuns.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kleine-musikschule.de/preise.html</loc>
+    <loc>https://www.kleine-musikschule.de/%C3%BCberuns.html</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://www.kleine-musikschule.de/instrumente.html</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
-    <loc>https://www.kleine-musikschule.de/agb-kurs.html</loc>
+    <loc>https://www.kleine-musikschule.de/instrumente/gitarre/</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
-    <loc>https://www.kleine-musikschule.de/impressum.html</loc>
+    <loc>https://www.kleine-musikschule.de/instrumente/ukulele/</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
-    <loc>https://www.kleine-musikschule.de/kursanmeldung.html</loc>
+    <loc>https://www.kleine-musikschule.de/instrumente/bass/</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
-    <loc>https://www.kleine-musikschule.de/medien-einwilligung.html</loc>
+    <loc>https://www.kleine-musikschule.de/kurse.html</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
-    <loc>https://www.kleine-musikschule.de/kursanmeldung-les-petits-amis.html</loc>
+    <loc>https://www.kleine-musikschule.de/preise.html</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
-    <loc>https://www.kleine-musikschule.de/kursanmeldung-kita-drachenhoehle.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kleine-musikschule.de/kontakt.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kleine-musikschule.de/datenschutz.html</loc>
+    <loc>https://www.kleine-musikschule.de/blog.html</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://www.kleine-musikschule.de/faq.html</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
-    <loc>https://www.kleine-musikschule.de/instrumente/gitarre/index.html</loc>
+    <loc>https://www.kleine-musikschule.de/kontakt.html</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
-    <loc>https://www.kleine-musikschule.de/instrumente/bass/index.html</loc>
+    <loc>https://www.kleine-musikschule.de/impressum.html</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
-    <loc>https://www.kleine-musikschule.de/instrumente/ukulele/index.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kleine-musikschule.de/blog/ueben-mit-metronom.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kleine-musikschule.de/blog/10-tipps-zum-dranbleiben.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kleine-musikschule.de/blog/fehler-gitarre-lernen.html</loc>
+    <loc>https://www.kleine-musikschule.de/datenschutz.html</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://www.kleine-musikschule.de/blog/musikalische-frueherziehung-kinder.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kleine-musikschule.de/blog/erste-akkorde-gitarre.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kleine-musikschule.de/blog/gitarren-akkorde-ubersicht.html</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://www.kleine-musikschule.de/blog/gitarrenunterricht-karlsruhe-vorteile.html</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
-    <loc>https://www.kleine-musikschule.de/blog/gitarren-skalen-ubersicht.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kleine-musikschule.de/blog/musiktheorie-grundlagen.html</loc>
+    <loc>https://www.kleine-musikschule.de/blog/10-tipps-zum-dranbleiben.html</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://www.kleine-musikschule.de/blog/quiz-musiker.html</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://www.kleine-musikschule.de/blog/ueben-mit-metronom.html</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://www.kleine-musikschule.de/blog/erste-akkorde-gitarre.html</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://www.kleine-musikschule.de/blog/gitarren-akkorde-ubersicht.html</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://www.kleine-musikschule.de/blog/gitarren-skalen-ubersicht.html</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://www.kleine-musikschule.de/blog/musik-im-alter-lernen.html</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://www.kleine-musikschule.de/blog/musiktheorie-grundlagen.html</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://www.kleine-musikschule.de/blog/fehler-gitarre-lernen.html</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
 </urlset>
