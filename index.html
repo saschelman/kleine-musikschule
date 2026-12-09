@@ -11,13 +11,23 @@
   <script type="application/ld+json">
       {
         "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://www.kleine-musikschule.de/#website",
+        "name": "Kleine Musikschule Karlsruhe",
+        "url": "https://www.kleine-musikschule.de/",
+        "inLanguage": "de-DE"
+      }
+    </script>
+  <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
           {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://www.kleine-musikschule.de/index.html"
+            "item": "https://www.kleine-musikschule.de/"
           }
         ]
       }
@@ -25,20 +35,45 @@
   <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "LocalBusiness",
+        "@type": ["MusicSchool", "LocalBusiness"],
+        "@id": "https://www.kleine-musikschule.de/#organization",
         "name": "Kleine Musikschule Karlsruhe",
         "url": "https://www.kleine-musikschule.de/",
         "logo": "https://www.kleine-musikschule.de/images/logo_small.png",
-        "description": "Mobile Musikschule in Karlsruhe - Gitarrenunterricht, Ukulelenunterricht, Bassunterricht. Professioneller Musikunterricht für Anfänger und Fortgeschrittene.",
+        "image": "https://www.kleine-musikschule.de/images/IMG_2503.jpg",
+        "description": "Mobile Musikschule in Karlsruhe und Umgebung: Gitarrenunterricht, Ukulelenunterricht, E-Bass-Unterricht und musikalische Früherziehung – zuhause, vor Ort oder online. Kostenlose Probestunde.",
+        "founder": {
+          "@type": "Person",
+          "name": "Alexander Flöter",
+          "jobTitle": "Musiklehrer & Gründer",
+          "url": "https://www.kleine-musikschule.de/%C3%BCberuns.html"
+        },
         "address": {
           "@type": "PostalAddress",
+          "streetAddress": "Tullastraße 82",
+          "postalCode": "76131",
           "addressLocality": "Karlsruhe",
           "addressRegion": "Baden-Württemberg",
           "addressCountry": "DE"
         },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 49.0094,
+          "longitude": 8.4044
+        },
+        "areaServed": [
+          { "@type": "City", "name": "Karlsruhe" },
+          { "@type": "AdministrativeArea", "name": "Pfinztal" },
+          { "@type": "City", "name": "Ettlingen" },
+          { "@type": "City", "name": "Rheinstetten" },
+          { "@type": "City", "name": "Stutensee" },
+          { "@type": "AdministrativeArea", "name": "Eggenstein-Leopoldshafen" },
+          { "@type": "AdministrativeArea", "name": "Waldbronn" },
+          { "@type": "AdministrativeArea", "name": "Weingarten (Baden)" }
+        ],
         "telephone": "+49-15208905901",
-        "email": "alex@kleine-musikschule.de",
-        "priceRange": "$$",
+        "email": "info@kleine-musikschule.de",
+        "priceRange": "90€ - 180€ / Monat",
         "sameAs": [
           "https://www.instagram.com/kleine_musikschule_karlsruhe/",
           "https://www.tiktok.com/@kleinemusikschule?lang=de-DE"
@@ -47,36 +82,78 @@
           "@type": "ContactPoint",
           "telephone": "+49-15208905901",
           "contactType": "customer service",
-          "email": "alex@kleine-musikschule.de"
+          "email": "info@kleine-musikschule.de",
+          "availableLanguage": ["de"]
         },
-        "image": "https://www.kleine-musikschule.de/images/IMG_2503.jpg"
-      }
-    </script>
-  <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Service",
-
-        "name": "Gitarrenunterricht Karlsruhe",
-        "description": "Professioneller Gitarrenunterricht in Karlsruhe für Anfänger und Fortgeschrittene. Unterricht zuhause, online oder vor Ort. Akustikgitarre und E-Gitarre.",
-        "provider": {
-          "@type": "LocalBusiness",
-          "name": "Kleine Musikschule Karlsruhe"
-        },
-        "areaServed": {
-          "@type": "City",
-          "name": "Karlsruhe"
-        },
-        "serviceType": "Musikunterricht"
-      }
-    </script>
-  <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "ImageObject",
-        "url": "https://www.kleine-musikschule.de/images/IMG_2503.jpg",
-        "name": "Kleine Musikschule Karlsruhe Unterricht",
-        "description": "Professioneller Musikunterricht für Gitarre, Ukulele und Bass"
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Unterrichtsangebot der Kleinen Musikschule Karlsruhe",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "name": "Kostenlose Probestunde (30 Minuten)",
+              "price": "0",
+              "priceCurrency": "EUR",
+              "url": "https://www.kleine-musikschule.de/kontakt.html"
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Gitarrenunterricht Karlsruhe (Akustik- & E-Gitarre)",
+                "serviceType": "Musikunterricht",
+                "url": "https://www.kleine-musikschule.de/instrumente/gitarre/"
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": "90",
+                "maxPrice": "180",
+                "priceCurrency": "EUR",
+                "unitText": "Monat"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Ukulelenunterricht Karlsruhe",
+                "serviceType": "Musikunterricht",
+                "url": "https://www.kleine-musikschule.de/instrumente/ukulele/"
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": "90",
+                "maxPrice": "180",
+                "priceCurrency": "EUR",
+                "unitText": "Monat"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "E-Bass-Unterricht Karlsruhe",
+                "serviceType": "Musikunterricht",
+                "url": "https://www.kleine-musikschule.de/instrumente/bass/"
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": "90",
+                "maxPrice": "180",
+                "priceCurrency": "EUR",
+                "unitText": "Monat"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Course",
+                "name": "Musikkurse & Musikalische Früherziehung für Kinder (Karlsruhe & Pfinztal)",
+                "url": "https://www.kleine-musikschule.de/kurse.html"
+              }
+            }
+          ]
+        }
       }
     </script>
   <link rel="icon" type="image/svg+xml" href="images/Haus.svg" />
@@ -89,7 +166,7 @@
   <meta property="og:description"
     content="Musikunterricht in Karlsruhe: Gitarre, Ukulele & Bass – zuhause, online oder vor Ort. Für Kinder & Erwachsene. Probestunde gratis." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://www.kleine-musikschule.de/index.html" />
+  <meta property="og:url" content="https://www.kleine-musikschule.de/" />
   <meta property="og:image" content="https://www.kleine-musikschule.de/images/IMG_2503.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
