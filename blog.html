@@ -65,9 +65,124 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#ff9f43" />
     <link rel="manifest" href="/manifest.json" />
-    <link rel="stylesheet" href="assets/css/main.min.css?v=20261127" />
-    <link rel="stylesheet" id="responsive-overrides" href="assets/css/responsive-overrides.css?v=20261208-21" />
+    <link rel="stylesheet" href="assets/css/main.min.css?v=20261209" />
+    <link rel="stylesheet" id="responsive-overrides" href="assets/css/responsive-overrides.css?v=20261209" />
     <noscript><link rel="stylesheet" href="assets/css/noscript.css?v=20261127" /></noscript>
+    <style>
+      .blog-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.65rem;
+        margin-top: 0.5rem;
+      }
+      .blog-card {
+        background: #ffffff;
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid rgba(26, 26, 26, 0.08);
+        box-shadow: 0 8px 26px rgba(26, 26, 26, 0.055);
+        transition:
+          transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 0.28s ease,
+          border-color 0.28s ease;
+        display: flex;
+        flex-direction: column;
+      }
+      .blog-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 38px rgba(26, 26, 26, 0.1);
+        border-color: rgba(255, 159, 67, 0.34);
+      }
+      .blog-card > a {
+        display: block;
+        border-bottom: 0 !important;
+        line-height: 0;
+        overflow: hidden;
+        position: relative;
+      }
+      .blog-card > a::after {
+        content: "";
+        display: block;
+        height: 4px;
+        width: 100%;
+        background: linear-gradient(90deg, #ff9f43, #f2a65a);
+      }
+      .blog-card:nth-child(6n + 2) > a::after {
+        background: linear-gradient(90deg, #8d82c4, #a99fe0);
+      }
+      .blog-card:nth-child(6n + 3) > a::after {
+        background: linear-gradient(90deg, #e07a5f, #f28482);
+      }
+      .blog-card:nth-child(6n + 4) > a::after {
+        background: linear-gradient(90deg, #6bc5b6, #87c5a4);
+      }
+      .blog-card:nth-child(6n + 5) > a::after {
+        background: linear-gradient(90deg, #ffd166, #ff9f43);
+      }
+      .blog-card:nth-child(6n + 6) > a::after {
+        background: linear-gradient(90deg, #e07a5f, #ff9f43);
+      }
+      .blog-card-img {
+        display: block;
+        width: 100%;
+        height: 195px;
+        object-fit: cover;
+        border-bottom: 0;
+        transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .blog-card:hover .blog-card-img {
+        transform: scale(1.04);
+      }
+      .blog-card-content {
+        padding: 1.45rem 1.5rem 1.55rem;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+      }
+      .blog-card-content h3 {
+        margin-top: 0;
+        margin-bottom: 0.55rem;
+        font-size: 1.16rem;
+        line-height: 1.35;
+        letter-spacing: -0.01em;
+        color: #1a1a1a;
+        font-weight: 700;
+      }
+      .blog-card-content h3 a {
+        color: #1a1a1a;
+        transition: color 0.18s ease;
+      }
+      .blog-card:hover .blog-card-content h3 a {
+        color: #c85d19;
+      }
+      .blog-card-content p {
+        font-size: 0.93rem;
+        line-height: 1.6;
+        color: rgba(26, 26, 26, 0.74);
+        flex-grow: 1;
+        margin-bottom: 1.35rem;
+      }
+      .blog-card .button {
+        align-self: flex-start;
+      }
+      @media (max-width: 980px) {
+        .blog-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 736px) {
+        .blog-grid {
+          grid-template-columns: 1fr;
+          gap: 1.25rem;
+        }
+        .blog-card {
+          border-radius: 18px;
+        }
+        .blog-card-content {
+          padding: 1.25rem 1.25rem 1.35rem;
+        }
+      }
+    </style>
   </head>
   <body class="is-preload">
     <div id="wrapper">
@@ -126,123 +241,87 @@
 
         <section id="two" style="border-top: 0">
           <div class="inner" style="padding-top: 1.25rem">
-            <style>
-              .blog-grid {
-                display: grid;
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-                gap: 1.65rem;
-                margin-top: 0.5rem;
-              }
-              .blog-card {
-                background: #ffffff;
-                border-radius: 20px;
-                overflow: hidden;
-                border: 1px solid rgba(26, 26, 26, 0.08);
-                box-shadow: 0 8px 26px rgba(26, 26, 26, 0.055);
-                transition:
-                  transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 0.28s ease,
-                  border-color 0.28s ease;
-                display: flex;
-                flex-direction: column;
-              }
-              .blog-card:hover {
-                transform: translateY(-4px);
-                box-shadow: 0 16px 38px rgba(26, 26, 26, 0.1);
-                border-color: rgba(255, 159, 67, 0.34);
-              }
-              .blog-card > a {
-                display: block;
-                border-bottom: 0 !important;
-                line-height: 0;
-                overflow: hidden;
-                position: relative;
-              }
-              .blog-card > a::after {
-                content: "";
-                display: block;
-                height: 4px;
-                width: 100%;
-                background: linear-gradient(90deg, #ff9f43, #f2a65a);
-              }
-              .blog-card:nth-child(6n + 2) > a::after {
-                background: linear-gradient(90deg, #8d82c4, #a99fe0);
-              }
-              .blog-card:nth-child(6n + 3) > a::after {
-                background: linear-gradient(90deg, #e07a5f, #f28482);
-              }
-              .blog-card:nth-child(6n + 4) > a::after {
-                background: linear-gradient(90deg, #6bc5b6, #87c5a4);
-              }
-              .blog-card:nth-child(6n + 5) > a::after {
-                background: linear-gradient(90deg, #ffd166, #ff9f43);
-              }
-              .blog-card:nth-child(6n + 6) > a::after {
-                background: linear-gradient(90deg, #e07a5f, #ff9f43);
-              }
-              .blog-card-img {
-                display: block;
-                width: 100%;
-                height: 195px;
-                object-fit: cover;
-                border-bottom: 0;
-                transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-              }
-              .blog-card:hover .blog-card-img {
-                transform: scale(1.04);
-              }
-              .blog-card-content {
-                padding: 1.45rem 1.5rem 1.55rem;
-                display: flex;
-                flex-direction: column;
-                flex-grow: 1;
-              }
-              .blog-card-content h3 {
-                margin-top: 0;
-                margin-bottom: 0.55rem;
-                font-size: 1.16rem;
-                line-height: 1.35;
-                letter-spacing: -0.01em;
-                color: #1a1a1a;
-                font-weight: 700;
-              }
-              .blog-card-content h3 a {
-                color: #1a1a1a;
-                transition: color 0.18s ease;
-              }
-              .blog-card:hover .blog-card-content h3 a {
-                color: #c85d19;
-              }
-              .blog-card-content p {
-                font-size: 0.93rem;
-                line-height: 1.6;
-                color: rgba(26, 26, 26, 0.74);
-                flex-grow: 1;
-                margin-bottom: 1.35rem;
-              }
-              .blog-card .button {
-                align-self: flex-start;
-              }
-              @media (max-width: 980px) {
-                .blog-grid {
-                  grid-template-columns: repeat(2, minmax(0, 1fr));
-                }
-              }
-              @media (max-width: 736px) {
-                .blog-grid {
-                  grid-template-columns: 1fr;
-                  gap: 1.25rem;
-                }
-                .blog-card {
-                  border-radius: 18px;
-                }
-                .blog-card-content {
-                  padding: 1.25rem 1.25rem 1.35rem;
-                }
-              }
-            </style>
-
             <div class="blog-grid">
+              <div class="blog-card">
+                <a href="blog/akkord-theorie-einfach-erklaert.html">
+                  <img
+                    src="images/elektrische-gitarre-stillleben.jpg"
+                    alt="Akkord-Theorie einfach erklärt: Aufbau, Dreiklänge und Stufenakkorde"
+                    class="blog-card-img"
+                    loading="lazy"
+                  />
+                </a>
+                <div class="blog-card-content">
+                  <h3>
+                    <a href="blog/akkord-theorie-einfach-erklaert.html" style="border: none">
+                      Akkord-Theorie einfach erklärt
+                    </a>
+                  </h3>
+                  <p>Wie Akkorde aufgebaut sind: Dreiklänge, 7er- und sus-Akkorde, Stufenakkorde und Umkehrungen.</p>
+                  <a href="blog/akkord-theorie-einfach-erklaert.html" class="button small">Weiterlesen</a>
+                </div>
+              </div>
+
+              <div class="blog-card">
+                <a href="blog/quintenzirkel-einfach-erklaert.html">
+                  <img
+                    src="images/IMG_2503.jpg"
+                    alt="Der Quintenzirkel einfach erklärt mit interaktiver Übersicht"
+                    class="blog-card-img"
+                    loading="lazy"
+                  />
+                </a>
+                <div class="blog-card-content">
+                  <h3>
+                    <a href="blog/quintenzirkel-einfach-erklaert.html" style="border: none">
+                      Der Quintenzirkel einfach erklärt (Interaktiv)
+                    </a>
+                  </h3>
+                  <p>Alle Tonarten, Vorzeichen und passenden Akkorde mit interaktivem Quintenzirkel und Merksätzen.</p>
+                  <a href="blog/quintenzirkel-einfach-erklaert.html" class="button small">Zum Quintenzirkel</a>
+                </div>
+              </div>
+
+              <div class="blog-card">
+                <a href="blog/skalen-und-tonleitern-erklaert.html">
+                  <img
+                    src="images/gitarrenverstarker-musikausrustung-foto-der-studioaufnahmesitzung.jpg"
+                    alt="Alle Skalen und Tonleitern in der Musik einfach erklärt"
+                    class="blog-card-img"
+                    loading="lazy"
+                  />
+                </a>
+                <div class="blog-card-content">
+                  <h3>
+                    <a href="blog/skalen-und-tonleitern-erklaert.html" style="border: none">
+                      Alle Skalen &amp; Tonleitern einfach erklärt
+                    </a>
+                  </h3>
+                  <p>Pentatonik, Blues, Dur, Moll, Kirchentonarten, Phrygisch-Dominant und Ungarisches Moll im Überblick.</p>
+                  <a href="blog/skalen-und-tonleitern-erklaert.html" class="button small">Weiterlesen</a>
+                </div>
+              </div>
+
+              <div class="blog-card">
+                <a href="blog/caged-system-gitarre.html">
+                  <img
+                    src="images/rollholzband-griffbrett-studio.jpg"
+                    alt="Das CAGED-System auf dem Gitarren-Griffbrett"
+                    class="blog-card-img"
+                    loading="lazy"
+                  />
+                </a>
+                <div class="blog-card-content">
+                  <h3>
+                    <a href="blog/caged-system-gitarre.html" style="border: none">
+                      Das CAGED-System auf der Gitarre einfach erklärt
+                    </a>
+                  </h3>
+                  <p>Mit nur 5 bekannten Akkordformen (C, A, G, E, D) das gesamte Griffbrett verstehen und sicher spielen.</p>
+                  <a href="blog/caged-system-gitarre.html" class="button small">Weiterlesen</a>
+                </div>
+              </div>
+
               <div class="blog-card">
                 <a href="blog/musikalische-frueherziehung-kinder.html">
                   <img src="images/pexels-kseniachernaya-8535234.jpg" alt="Kind lernt spielerisch Musik" class="blog-card-img" loading="lazy" />
@@ -333,10 +412,10 @@
                 <div class="blog-card-content">
                   <h3>
                     <a href="blog/gitarren-akkorde-ubersicht.html" style="border: none">
-                      Akkord-Übersicht (Interaktiv)
+                      Alle Gitarren-Akkorde (Interaktiv)
                     </a>
                   </h3>
-                  <p>Alle wichtigen Akkorde mit Grifftabellen. Wähle eine Tonart und sieh sofort die Griffweise.</p>
+                  <p>Alle Gitarren-Akkorde mit interaktiver Grifftabelle für Dur, Moll, 7er-, Power- und Barré-Akkorde.</p>
                   <a href="blog/gitarren-akkorde-ubersicht.html" class="button small">Zu den Akkorden</a>
                 </div>
               </div>

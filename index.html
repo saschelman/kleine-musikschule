@@ -105,11 +105,385 @@
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#ff9f43" />
   <link rel="manifest" href="/manifest.json" />
-  <link rel="stylesheet" href="assets/css/main.min.css?v=20261127" />
-  <link rel="stylesheet" id="responsive-overrides" href="assets/css/responsive-overrides.css?v=20261208-21" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="assets/css/main.min.css?v=20261209" />
+  <link rel="stylesheet" id="responsive-overrides" href="assets/css/responsive-overrides.css?v=20261209" />
   <noscript>
     <link rel="stylesheet" href="assets/css/noscript.css?v=20261127" />
   </noscript>
+  <style>
+    #banner:after {
+      background-color: rgba(253, 250, 246, 0.72) !important;
+    }
+
+    body.is-preload #banner:after {
+      background-color: #fdfaf6 !important;
+    }
+
+    /* Styles for videos and images in tiles */
+    .tiles article .tile-video,
+    .tiles article .tile-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
+      opacity: 0.15;
+    }
+
+    /* Balanced, airy height and spacing for the homepage hero banner */
+    #banner.major {
+      height: auto !important;
+      min-height: 52vh !important;
+      padding: 6.5em 0 4.25em 0 !important;
+    }
+
+    @media (max-width: 980px) {
+      #banner.major {
+        min-height: 42vh !important;
+        padding: 5.5em 0 3.5em 0 !important;
+      }
+    }
+
+    /* Reduce height of the tiles */
+    #main .tiles article {
+      min-height: 25vh !important;
+    }
+
+    @media (max-width: 980px) {
+      #main .tiles article {
+        min-height: 22vh !important;
+      }
+    }
+
+    /* Align horizontal lines in tiles by making headings same height */
+    @media (min-width: 737px) {
+      .tiles article header.major h3 {
+        min-height: 3.2em;
+        /* Enough space for 2 lines */
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    /* Clean, modern stacked hero layout on the homepage */
+    #banner.major header.major {
+      margin-bottom: 1.05rem;
+      width: 100%;
+    }
+
+    #banner.major header.major> :first-child {
+      margin-bottom: 0;
+      color: #1a1a1a;
+      font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3.45rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      -webkit-hyphens: none !important;
+      hyphens: none !important;
+    }
+
+    #banner.major header.major> :first-child:after {
+      display: none !important;
+      content: none !important;
+    }
+
+    #banner.major>.inner .content {
+      display: flex !important;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.85rem;
+      margin: 0 !important;
+    }
+
+    #banner.major>.inner .content>* {
+      margin: 0 !important;
+    }
+
+    #banner.major .content p,
+    #banner.major .content p strong {
+      text-transform: none !important;
+      font-size: clamp(1.05rem, 0.96rem + 0.45vw, 1.25rem) !important;
+      font-weight: 400;
+      letter-spacing: 0.005em !important;
+      line-height: 1.6;
+      color: rgba(26, 26, 26, 0.85);
+      text-shadow: none;
+      max-width: 50ch;
+      -webkit-hyphens: none !important;
+      -ms-hyphens: none !important;
+      hyphens: none !important;
+    }
+
+    #banner.major .actions {
+      margin: 0 !important;
+      padding: 0 !important;
+      gap: 0.9rem 1.1rem;
+    }
+
+    #banner.major .actions li {
+      padding: 0 !important;
+    }
+
+    #banner.major .actions .button {
+      font-size: 1.04rem;
+      font-weight: 600;
+      min-height: 3.45em;
+      padding: 0.95em 3.9em 0.95em 2em !important;
+    }
+
+    #banner.major .actions .button.next:before,
+    #banner.major .actions .button.next:after {
+      right: 1.45em !important;
+    }
+
+    #banner.major .actions .button.hero-cta-primary {
+      background: linear-gradient(135deg, #ff9f43 0%, #f08932 100%);
+      border-color: transparent;
+      color: #1a1a1a !important;
+      box-shadow: 0 10px 26px rgba(255, 159, 67, 0.34) !important;
+    }
+
+    #banner.major .actions .button.hero-cta-primary:hover {
+      background: linear-gradient(135deg, #ffab59 0%, #f3933f 100%);
+      color: #111111 !important;
+      box-shadow: 0 14px 32px rgba(255, 159, 67, 0.45) !important;
+      transform: translateY(-2px);
+    }
+
+    #banner.major .actions .button.hero-cta-secondary {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(26, 26, 26, 0.14);
+      color: #1a1a1a !important;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08) !important;
+    }
+
+    #banner.major .actions .button.hero-cta-secondary:hover {
+      background: #ffffff;
+      border-color: #ff9f43;
+      color: #d96b4e !important;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.12) !important;
+    }
+
+    @media (max-width: 640px) {
+      #banner.major {
+        min-height: 0 !important;
+        padding: 4.5em 0 2.75em 0 !important;
+      }
+
+      #banner.major>.inner .content {
+        gap: 1.35rem;
+      }
+
+      #banner.major .actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+      }
+
+      #banner.major .actions li {
+        width: 100%;
+      }
+
+      #banner.major .actions .button {
+        width: 100%;
+        font-size: 1rem;
+        padding: 0.9em 3.6em 0.9em 1.5em !important;
+      }
+    }
+
+    /* Smooth Cards for Features & Blog Preview on Homepage (matching preise.html) */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .feature-card,
+    .home-blog-card {
+      position: relative;
+      overflow: hidden;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 1.75rem 1.85rem;
+      border: 1px solid rgba(26, 26, 26, 0.08);
+      box-shadow: 0 8px 28px rgba(26, 26, 26, 0.055);
+      transition:
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.28s ease,
+        border-color 0.28s ease;
+    }
+
+    .feature-card::before,
+    .home-blog-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #ff9f43, #f2a65a);
+    }
+
+    .feature-card:nth-child(2)::before,
+    .home-blog-card:nth-child(1)::before {
+      background: linear-gradient(90deg, #8d82c4, #a99fe0);
+    }
+
+    .feature-card:nth-child(3)::before,
+    .home-blog-card:nth-child(2)::before {
+      background: linear-gradient(90deg, #e07a5f, #f28482);
+    }
+
+    .feature-card:nth-child(4)::before,
+    .home-blog-card:nth-child(3)::before {
+      background: linear-gradient(90deg, #6bc5b6, #87c5a4);
+    }
+
+    .home-blog-card:nth-child(4)::before {
+      background: linear-gradient(90deg, #ff9f43, #ffd166);
+    }
+
+    .feature-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.2rem;
+      text-align: left;
+    }
+
+    .feature-card:hover,
+    .home-blog-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 38px rgba(26, 26, 26, 0.095);
+      border-color: rgba(255, 159, 67, 0.32);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(255, 159, 67, 0.14);
+      color: #c8621a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      flex-shrink: 0;
+      margin: 0;
+    }
+
+    .feature-icon svg {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+
+    .feature-card:nth-child(2) .feature-icon {
+      background: rgba(141, 130, 196, 0.15);
+      color: #5b4fa0;
+    }
+
+    .feature-card:nth-child(3) .feature-icon {
+      background: rgba(236, 141, 129, 0.16);
+      color: #b54d33;
+    }
+
+    .feature-card:nth-child(4) .feature-icon {
+      background: rgba(107, 197, 182, 0.16);
+      color: #217366;
+    }
+
+    .feature-card-content {
+      flex-grow: 1;
+    }
+
+    .feature-card h3,
+    .home-blog-card h3 {
+      color: #1a1a1a;
+      font-size: 1.2rem;
+      margin: 0 0 0.45rem;
+      letter-spacing: -0.015em;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .feature-card p,
+    .home-blog-card p {
+      margin: 0;
+      line-height: 1.62;
+      font-size: 0.95rem;
+      color: rgba(26, 26, 26, 0.78);
+    }
+
+    .home-blog-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .home-card-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.26rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.7rem;
+      background: rgba(141, 130, 196, 0.15);
+      color: #5b4fa0;
+    }
+
+    .home-blog-card:nth-child(2) .home-card-badge {
+      background: rgba(224, 122, 95, 0.14);
+      color: #a84730;
+    }
+
+    .home-blog-card:nth-child(3) .home-card-badge {
+      background: rgba(107, 197, 182, 0.16);
+      color: #217366;
+    }
+
+    .home-blog-card:nth-child(4) .home-card-badge {
+      background: rgba(255, 159, 67, 0.16);
+      color: #b85d19;
+    }
+
+    .home-blog-card p {
+      flex-grow: 1;
+    }
+
+    .home-blog-card .actions {
+      margin: 1.35rem 0 0;
+    }
+
+    @media (max-width: 736px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+        gap: 1.1rem;
+      }
+
+      .feature-card,
+      .home-blog-card {
+        padding: 1.35rem 1.25rem;
+        border-radius: 18px;
+      }
+
+      .feature-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        font-size: 1.35rem;
+      }
+    }
+  </style>
 </head>
 
 <body class="is-preload">
@@ -141,15 +515,6 @@
     </nav>
 
     <!-- Banner -->
-    <style>
-      #banner:after {
-        background-color: rgba(253, 250, 246, 0.72) !important;
-      }
-
-      body.is-preload #banner:after {
-        background-color: #fdfaf6 !important;
-      }
-    </style>
     <section id="banner" class="major" style="position: relative; background: #fdfaf6; overflow: hidden;">
       <!-- Hero Background Image focused on the guitars -->
       <div
@@ -226,7 +591,7 @@
           </header>
         </article>
         <article class="tile-kurse">
-          <img class="tile-image" src="images/pexels-kseniachernaya-8535234.jpg" alt="Musikkurse für Kinder" />
+          <img class="tile-image" src="images/pexels-kseniachernaya-8535234.jpg" alt="Musikkurse für Kinder" loading="lazy" />
           <header class="major">
             <h3><a href="kurse.html" class="link">Musikkurse für Kinder</a></h3>
             <p>Gemeinsam singen und tanzen.</p>
@@ -468,7 +833,7 @@
   <script src="assets/js/browser.min.js?v=20261127" defer></script>
   <script src="assets/js/breakpoints.min.js?v=20261127" defer></script>
   <script src="assets/js/util.js?v=20261127" defer></script>
-  <script src="assets/js/main.js?v=20261208-16" defer></script>
+  <script src="assets/js/main.js?v=20261208-17" defer></script>
   <script src="assets/js/cookie-consent.js?v=20261127" defer></script>
 
   <script>
@@ -532,374 +897,6 @@
       }
     });
   </script>
-
-  <style>
-    /* Styles for videos and images in tiles */
-    .tiles article .tile-video,
-    .tiles article .tile-image {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      z-index: 0;
-      opacity: 0.15;
-    }
-
-
-
-    /* Balanced, airy height and spacing for the homepage hero banner */
-    #banner.major {
-      height: auto !important;
-      min-height: 52vh !important;
-      padding: 6.5em 0 4.25em 0 !important;
-    }
-
-    @media (max-width: 980px) {
-      #banner.major {
-        min-height: 42vh !important;
-        padding: 5.5em 0 3.5em 0 !important;
-      }
-    }
-
-    /* Reduce height of the tiles */
-    #main .tiles article {
-      min-height: 25vh !important;
-    }
-
-    @media (max-width: 980px) {
-      #main .tiles article {
-        min-height: 22vh !important;
-      }
-    }
-
-    /* Align horizontal lines in tiles by making headings same height */
-    @media (min-width: 737px) {
-      .tiles article header.major h3 {
-        min-height: 3.2em;
-        /* Enough space for 2 lines */
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-
-    /* Clean, modern stacked hero layout on the homepage */
-    #banner.major header.major {
-      margin-bottom: 1.05rem;
-      width: 100%;
-    }
-
-    #banner.major header.major> :first-child {
-      margin-bottom: 0;
-      color: #1a1a1a;
-      font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3.45rem);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.1;
-      -webkit-hyphens: none !important;
-      hyphens: none !important;
-    }
-
-    #banner.major header.major> :first-child:after {
-      display: none !important;
-      content: none !important;
-    }
-
-    #banner.major>.inner .content {
-      display: flex !important;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 1.85rem;
-      margin: 0 !important;
-    }
-
-    #banner.major>.inner .content>* {
-      margin: 0 !important;
-    }
-
-    #banner.major .content p,
-    #banner.major .content p strong {
-      text-transform: none !important;
-      font-size: clamp(1.05rem, 0.96rem + 0.45vw, 1.25rem) !important;
-      font-weight: 400;
-      letter-spacing: 0.005em !important;
-      line-height: 1.6;
-      color: rgba(26, 26, 26, 0.85);
-      text-shadow: none;
-      max-width: 50ch;
-      -webkit-hyphens: none !important;
-      -ms-hyphens: none !important;
-      hyphens: none !important;
-    }
-
-
-      #banner.major .actions {
-        margin: 0 !important;
-        padding: 0 !important;
-        gap: 0.9rem 1.1rem;
-      }
-
-      #banner.major .actions li {
-        padding: 0 !important;
-      }
-
-      #banner.major .actions .button {
-        font-size: 1.04rem;
-        font-weight: 600;
-        min-height: 3.45em;
-        padding: 0.95em 3.9em 0.95em 2em !important;
-      }
-
-      #banner.major .actions .button.next:before,
-      #banner.major .actions .button.next:after {
-        right: 1.45em !important;
-      }
-
-      #banner.major .actions .button.hero-cta-primary {
-        background: linear-gradient(135deg, #ff9f43 0%, #f08932 100%);
-        border-color: transparent;
-        color: #1a1a1a !important;
-        box-shadow: 0 10px 26px rgba(255, 159, 67, 0.34) !important;
-      }
-
-      #banner.major .actions .button.hero-cta-primary:hover {
-        background: linear-gradient(135deg, #ffab59 0%, #f3933f 100%);
-        color: #111111 !important;
-        box-shadow: 0 14px 32px rgba(255, 159, 67, 0.45) !important;
-        transform: translateY(-2px);
-      }
-
-      #banner.major .actions .button.hero-cta-secondary {
-        background: rgba(255, 255, 255, 0.88);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        border: 1.5px solid rgba(26, 26, 26, 0.14);
-        color: #1a1a1a !important;
-        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08) !important;
-      }
-
-      #banner.major .actions .button.hero-cta-secondary:hover {
-        background: #ffffff;
-        border-color: #ff9f43;
-        color: #d96b4e !important;
-        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.12) !important;
-      }
-
-      @media (max-width: 640px) {
-        #banner.major {
-          min-height: 0 !important;
-          padding: 4.5em 0 2.75em 0 !important;
-        }
-
-        #banner.major>.inner .content {
-          gap: 1.35rem;
-        }
-
-        #banner.major .actions {
-          flex-direction: column;
-          align-items: stretch;
-          gap: 0.75rem;
-        }
-
-        #banner.major .actions li {
-          width: 100%;
-        }
-
-        #banner.major .actions .button {
-          width: 100%;
-          font-size: 1rem;
-          padding: 0.9em 3.6em 0.9em 1.5em !important;
-        }
-      }
-
-      /* Smooth Cards for Features & Blog Preview on Homepage (matching preise.html) */
-      .features-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.5rem;
-      }
-
-      .feature-card,
-      .home-blog-card {
-        position: relative;
-        overflow: hidden;
-        background: #ffffff;
-        border-radius: 22px;
-        padding: 1.75rem 1.85rem;
-        border: 1px solid rgba(26, 26, 26, 0.08);
-        box-shadow: 0 8px 28px rgba(26, 26, 26, 0.055);
-        transition:
-          transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-          box-shadow 0.28s ease,
-          border-color 0.28s ease;
-      }
-
-      .feature-card::before,
-      .home-blog-card::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 4px;
-        background: linear-gradient(90deg, #ff9f43, #f2a65a);
-      }
-
-      .feature-card:nth-child(2)::before,
-      .home-blog-card:nth-child(1)::before {
-        background: linear-gradient(90deg, #8d82c4, #a99fe0);
-      }
-
-      .feature-card:nth-child(3)::before,
-      .home-blog-card:nth-child(2)::before {
-        background: linear-gradient(90deg, #e07a5f, #f28482);
-      }
-
-      .feature-card:nth-child(4)::before,
-      .home-blog-card:nth-child(3)::before {
-        background: linear-gradient(90deg, #6bc5b6, #87c5a4);
-      }
-
-      .home-blog-card:nth-child(4)::before {
-        background: linear-gradient(90deg, #ff9f43, #ffd166);
-      }
-
-      .feature-card {
-        display: flex;
-        align-items: flex-start;
-        gap: 1.2rem;
-        text-align: left;
-      }
-
-      .feature-card:hover,
-      .home-blog-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 16px 38px rgba(26, 26, 26, 0.095);
-        border-color: rgba(255, 159, 67, 0.32);
-      }
-
-      .feature-icon {
-        width: 48px;
-        height: 48px;
-        border-radius: 14px;
-        background: rgba(255, 159, 67, 0.14);
-        color: #c8621a;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        line-height: 1;
-        flex-shrink: 0;
-        margin: 0;
-      }
-
-      .feature-icon svg {
-        width: 22px;
-        height: 22px;
-        display: block;
-      }
-
-      .feature-card:nth-child(2) .feature-icon {
-        background: rgba(141, 130, 196, 0.15);
-        color: #5b4fa0;
-      }
-
-      .feature-card:nth-child(3) .feature-icon {
-        background: rgba(236, 141, 129, 0.16);
-        color: #b54d33;
-      }
-
-      .feature-card:nth-child(4) .feature-icon {
-        background: rgba(107, 197, 182, 0.16);
-        color: #217366;
-      }
-
-      .feature-card-content {
-        flex-grow: 1;
-      }
-
-      .feature-card h3,
-      .home-blog-card h3 {
-        color: #1a1a1a;
-        font-size: 1.2rem;
-        margin: 0 0 0.45rem;
-        letter-spacing: -0.015em;
-        font-weight: 700;
-        line-height: 1.3;
-      }
-
-      .feature-card p,
-      .home-blog-card p {
-        margin: 0;
-        line-height: 1.62;
-        font-size: 0.95rem;
-        color: rgba(26, 26, 26, 0.78);
-      }
-
-      .home-blog-card {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .home-card-badge {
-        display: inline-flex;
-        align-items: center;
-        padding: 0.26rem 0.78rem;
-        border-radius: 999px;
-        font-size: 0.76rem;
-        font-weight: 700;
-        letter-spacing: 0.02em;
-        margin-bottom: 0.7rem;
-        background: rgba(141, 130, 196, 0.15);
-        color: #5b4fa0;
-      }
-
-      .home-blog-card:nth-child(2) .home-card-badge {
-        background: rgba(224, 122, 95, 0.14);
-        color: #a84730;
-      }
-
-      .home-blog-card:nth-child(3) .home-card-badge {
-        background: rgba(107, 197, 182, 0.16);
-        color: #217366;
-      }
-
-      .home-blog-card:nth-child(4) .home-card-badge {
-        background: rgba(255, 159, 67, 0.16);
-        color: #b85d19;
-      }
-
-      .home-blog-card p {
-        flex-grow: 1;
-      }
-
-      .home-blog-card .actions {
-        margin: 1.35rem 0 0;
-      }
-
-      @media (max-width: 736px) {
-        .features-grid {
-          grid-template-columns: 1fr;
-          gap: 1.1rem;
-        }
-
-        .feature-card,
-        .home-blog-card {
-          padding: 1.35rem 1.25rem;
-          border-radius: 18px;
-        }
-
-        .feature-icon {
-          width: 44px;
-          height: 44px;
-          border-radius: 12px;
-          font-size: 1.35rem;
-        }
-      }
-  </style>
 </body>
 
 </html>
