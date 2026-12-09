@@ -1,11 +1,11 @@
-const CACHE_NAME = "musikschule-v18";
+const CACHE_NAME = "musikschule-v35";
 const urlsToCache = [
   "/assets/css/main.css",
   "/assets/css/main.min.css",
   "/assets/css/responsive-overrides.css",
   "/assets/js/main.js",
-  "/images/logo_small.png",
-  "/images/logo.png",
+  "/images/Asset-1.svg",
+  "/images/Haus.svg",
 ];
 
 // Install service worker and cache resources

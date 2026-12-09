@@ -1,7 +1,7 @@
 const prisma = require("../services/db");
 
 const { sendEmailViaResend, getIcsAttachment, MAIL_TO } = require("../services/emailService");
-const { sanitizeText, isValidEmail } = require("../utils/validation");
+const { sanitizeText, sanitizeSingleLine, isValidEmail } = require("../utils/validation");
 const {
   getCourseRegistrationAutoReplyHtml,
   getLesPetitsAmisRegistrationAutoReplyHtml,
@@ -53,7 +53,7 @@ async function sendKursanmeldungConfirmationEmail(kVorname, kNachname, vVorname,
 const COURSE_REGISTRATION_OPEN_AT = new Date("2027-01-01T00:00:00+01:00").getTime();
 
 async function handleCourseRegistration(req, res) {
-  const kurs = sanitizeText(req.body?.["Kursanmeldung"], 200) || "Musikkurs";
+  const kurs = sanitizeSingleLine(req.body?.["Kursanmeldung"], 200) || "Musikkurs";
 
   if (
     (kurs.includes("Pfinztal") ||
@@ -66,15 +66,15 @@ async function handleCourseRegistration(req, res) {
       error: `Die Anmeldung für ${kurs} ist erst ab dem 01.01.2027 offen.`,
     });
   }
-  const kurszeit = sanitizeText(req.body?.["Kurszeit"], 100);
-  const kVorname = sanitizeText(req.body?.["Kursteilnehmer Vorname"], 120);
-  const kNachname = sanitizeText(req.body?.["Kursteilnehmer Nachname"], 120);
-  const alter = sanitizeText(req.body?.["Alter"], 50);
-  const vVorname = sanitizeText(req.body?.["Vertreter Vorname"], 120);
-  const vNachname = sanitizeText(req.body?.["Vertreter Nachname"], 120);
-  const adresse = sanitizeText(req.body?.["Adresse"], 300);
-  const email = sanitizeText(req.body?.["Email"], 180);
-  const telefon = sanitizeText(req.body?.["Telefonnummer"], 100);
+  const kurszeit = sanitizeSingleLine(req.body?.["Kurszeit"], 100);
+  const kVorname = sanitizeSingleLine(req.body?.["Kursteilnehmer Vorname"], 120);
+  const kNachname = sanitizeSingleLine(req.body?.["Kursteilnehmer Nachname"], 120);
+  const alter = sanitizeSingleLine(req.body?.["Alter"], 50);
+  const vVorname = sanitizeSingleLine(req.body?.["Vertreter Vorname"], 120);
+  const vNachname = sanitizeSingleLine(req.body?.["Vertreter Nachname"], 120);
+  const adresse = sanitizeSingleLine(req.body?.["Adresse"], 300);
+  const email = sanitizeSingleLine(req.body?.["Email"], 180);
+  const telefon = sanitizeSingleLine(req.body?.["Telefonnummer"], 100);
   const nachricht = sanitizeText(req.body?.["Nachricht"], 4000);
 
   const agb = Boolean(req.body?.["AGB akzeptiert"]);

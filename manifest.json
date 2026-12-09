@@ -4,10 +4,16 @@
   "description": "Professioneller Musikunterricht für Gitarre, Ukulele und E-Bass in Karlsruhe. Für Kinder, Jugendliche und Erwachsene.",
   "start_url": "/index.html",
   "display": "standalone",
-  "background_color": "#242943",
-  "theme_color": "#9bf1ff",
+  "background_color": "#fdfaf6",
+  "theme_color": "#ff9f43",
   "orientation": "portrait-primary",
   "icons": [
+    {
+      "src": "/images/Haus.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
     {
       "src": "/images/logo_small.png",
       "sizes": "192x192",
