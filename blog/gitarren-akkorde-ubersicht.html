@@ -135,6 +135,7 @@
     
     <script src="../assets/js/guitar-chords.js?v=20261127"></script>
     <link rel="stylesheet" href="../assets/css/fretboard.css?v=20261208-6" />
+    <link rel="stylesheet" href="../assets/css/chord-diagrams.css?v=20261209" />
     <style>
       .chords-seo-section {
         margin-top: 2.75rem;
@@ -422,9 +423,30 @@
             <section class="chords-seo-section" aria-labelledby="wichtigste-akkorde">
               <h2 id="wichtigste-akkorde">Schnell-Grifftabelle: Die wichtigsten Gitarren-Akkorde</h2>
               <p class="chords-seo-lead">
-                Du suchst schnell die gängigsten Dur-, Moll-, Sept- und Barré-Griffe? Klicke auf einen Akkord in der
-                Tabelle, um ihn direkt oben auf dem interaktiven Griffbrett anzuzeigen.
+                Die gängigsten Dur-, Moll-, Barré- und 7er-Griffe auf einen Blick. Klicke auf ein Akkorddiagramm oder
+                einen Eintrag in der Tabelle, um den Akkord direkt oben mit allen Varianten auf dem Griffbrett
+                anzuzeigen.
               </p>
+
+              <div class="chord-diagram-card-wrap" style="margin-top: 1rem">
+                <div
+                  class="chord-diagram-grid chord-diagram-grid--cols-4"
+                  id="quickChordDiagrams"
+                  aria-label="Die 12 wichtigsten Gitarren-Akkorde als Diagramme"
+                ></div>
+                <div class="chord-diagram-legend" aria-label="Legende der Akkorddiagramme">
+                  <span class="chord-diagram-legend-item">
+                    <span class="chord-diagram-legend-dot chord-diagram-legend-dot--root"></span>
+                    Farbiger Punkt = Grundton (Root)
+                  </span>
+                  <span class="chord-diagram-legend-item">
+                    <span class="chord-diagram-legend-dot chord-diagram-legend-dot--tone"></span>
+                    Dunkler Punkt = Akkordton
+                  </span>
+                  <span class="chord-diagram-legend-item"><strong>O</strong> = Leersaite · <strong>×</strong> = gedämpft · Klick = im Griffbrett öffnen</span>
+                </div>
+              </div>
+
               <div class="chords-ref-table-wrap">
                 <table class="chords-ref-table" aria-label="Schnellübersicht wichtiger Gitarren-Akkorde">
                   <thead>
@@ -666,6 +688,7 @@
     <script src="../assets/js/util.js?v=20261127"></script>
     <script src="../assets/js/main.js?v=20261208-16"></script>
     <script src="../assets/js/cookie-consent.js?v=20261127"></script>
+    <script src="../assets/js/chord-diagrams.js?v=20261209"></script>
 
     <script>
       let currentRoot = "C";
@@ -956,6 +979,28 @@
       generateRootTabs();
       generateTypeButtons();
       displayChord(0);
+
+      if (window.KMSChordDiagrams) {
+        const quickChords = [
+          { badge: "C", title: "C-Dur", subtitle: "x 3 2 0 1 0", color: "#e07a5f", rootLabel: "C", baseFret: 1, frets: [-1, 3, 2, 0, 1, 0], roots: [1, 4], dbRoot: "C", dbSuffix: "major" },
+          { badge: "G", title: "G-Dur", subtitle: "3 2 0 0 0 3", color: "#6bc5b6", rootLabel: "G", baseFret: 1, frets: [3, 2, 0, 0, 0, 3], roots: [0, 3, 5], dbRoot: "G", dbSuffix: "major" },
+          { badge: "D", title: "D-Dur", subtitle: "x x 0 2 3 2", color: "#1c345c", rootLabel: "D", baseFret: 1, frets: [-1, -1, 0, 2, 3, 2], roots: [2, 4], dbRoot: "D", dbSuffix: "major" },
+          { badge: "A", title: "A-Dur", subtitle: "x 0 2 2 2 0", color: "#ff9f43", rootLabel: "A", baseFret: 1, frets: [-1, 0, 2, 2, 2, 0], roots: [1, 3], dbRoot: "A", dbSuffix: "major" },
+          { badge: "E", title: "E-Dur", subtitle: "0 2 2 1 0 0", color: "#8d82c4", rootLabel: "E", baseFret: 1, frets: [0, 2, 2, 1, 0, 0], roots: [0, 2, 5], dbRoot: "E", dbSuffix: "major" },
+          { badge: "Am", title: "A-Moll", subtitle: "x 0 2 2 1 0", color: "#ff9f43", rootLabel: "A", baseFret: 1, frets: [-1, 0, 2, 2, 1, 0], roots: [1, 3], dbRoot: "A", dbSuffix: "minor" },
+          { badge: "Em", title: "E-Moll", subtitle: "0 2 2 0 0 0", color: "#8d82c4", rootLabel: "E", baseFret: 1, frets: [0, 2, 2, 0, 0, 0], roots: [0, 2, 5], dbRoot: "E", dbSuffix: "minor" },
+          { badge: "Dm", title: "D-Moll", subtitle: "x x 0 2 3 1", color: "#1c345c", rootLabel: "D", baseFret: 1, frets: [-1, -1, 0, 2, 3, 1], roots: [2, 4], dbRoot: "D", dbSuffix: "minor" },
+          { badge: "F", title: "F-Dur", subtitle: "1 3 3 2 1 1", color: "#e07a5f", rootLabel: "F", baseFret: 1, frets: [1, 3, 3, 2, 1, 1], roots: [0, 2, 5], barre: { fret: 1, from: 0, to: 5 }, dbRoot: "F", dbSuffix: "major" },
+          { badge: "Hm", title: "H-Moll (Bm)", subtitle: "x 2 4 4 3 2", color: "#6bc5b6", rootLabel: "H", baseFret: 2, frets: [-1, 2, 4, 4, 3, 2], roots: [1, 3], barre: { fret: 2, from: 1, to: 5 }, dbRoot: "B", dbSuffix: "minor" },
+          { badge: "G7", title: "G7", subtitle: "3 2 0 0 0 1", color: "#ff9f43", rootLabel: "G", baseFret: 1, frets: [3, 2, 0, 0, 0, 1], roots: [0, 3], dbRoot: "G", dbSuffix: "7" },
+          { badge: "Cadd9", title: "Cadd9", subtitle: "x 3 2 0 3 0", color: "#e07a5f", rootLabel: "C", baseFret: 1, frets: [-1, 3, 2, 0, 3, 0], roots: [1], dbRoot: "C", dbSuffix: "add9" },
+        ];
+        window.KMSChordDiagrams.renderGrid("quickChordDiagrams", quickChords, {
+          onSelect: function (chord) {
+            selectChordFromTable(chord.dbRoot, chord.dbSuffix);
+          },
+        });
+      }
     </script>
   </body>
 </html>

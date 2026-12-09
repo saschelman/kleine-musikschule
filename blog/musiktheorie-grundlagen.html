@@ -57,7 +57,8 @@
     <link rel="manifest" href="/manifest.json" />
     <link rel="stylesheet" href="../assets/css/main.min.css?v=20261127" />
     <link rel="stylesheet" id="responsive-overrides" href="../assets/css/responsive-overrides.css?v=20261208-21" />
-    <link rel="stylesheet" href="../assets/css/blog-post.css?v=20261208-17" />
+    <link rel="stylesheet" href="../assets/css/blog-post.css?v=20261208-18" />
+    <link rel="stylesheet" href="../assets/css/chord-diagrams.css?v=20261209" />
     <link rel="icon" type="image/svg+xml" href="../images/Haus.svg" />
     <noscript><link rel="stylesheet" href="../assets/css/noscript.css?v=20261127" /></noscript>
   </head>
@@ -92,18 +93,15 @@
           <div class="inner">
             <header class="major">
               <h1>Musiktheorie für Anfänger: Die Grundlagen einfach erklärt</h1>
-              <span class="blog-post-meta">⏱ Lesezeit: 10 Min.</span>
+              <span class="blog-post-meta">Lesezeit: 10 Min. · Musiktheorie Basics</span>
               <p>Noten, Tonleitern, Akkorde – verstehe die Basics der Musiktheorie ohne Kopfschmerzen</p>
             </header>
             <div class="promo-box">
-              <div class="promo-box-icon">🎸</div>
               <div class="promo-box-text">
                 <p>
-                  Mobile Musikschule (Karlsruhe, Neureut, Linkenheim, Pfinztal, Weingarten, Rheinstetten & Umgebung):
-                  <br />
-                  <strong>Gitarrenunterricht, Ukulele & Bass</strong>
-                  –
-                  <a href="../kontakt.html">Jetzt kostenlose Probestunde vereinbaren.</a>
+                  <strong>Mobile Musikschule in Karlsruhe &amp; Umgebung:</strong>
+                  Gitarrenunterricht, Ukulele &amp; Bass direkt bei dir zuhause –
+                  <a href="../kontakt.html">Jetzt kostenlose Probestunde vereinbaren</a>.
                 </p>
               </div>
             </div>
@@ -239,7 +237,30 @@
                 <strong>C-Dur = C – E – G</strong>
                 ,
                 <strong>C-Moll = C – Es – G</strong>
-                (Es ist ein Halbton tiefer als E).
+                (Es ist ein Halbton tiefer als E). Noch deutlicher siehst du es direkt am Griffbrett – bei
+                <strong>E-Dur</strong> vs. <strong>E-Moll</strong> ändert sich buchstäblich nur ein einziger Finger!
+              </p>
+
+              <div
+                class="chord-diagram-grid chord-diagram-grid--cols-4"
+                id="basicsDurMollGrid"
+                aria-label="Dur und Moll im Vergleich: C-Dur, C-Moll, E-Dur und E-Moll"
+                style="margin-top: 1.15rem"
+              ></div>
+              <div class="chord-diagram-legend" aria-label="Legende der Akkorddiagramme">
+                <span class="chord-diagram-legend-item">
+                  <span class="chord-diagram-legend-dot chord-diagram-legend-dot--root"></span>
+                  Farbiger Punkt = Grundton (Root)
+                </span>
+                <span class="chord-diagram-legend-item">
+                  <span class="chord-diagram-legend-dot chord-diagram-legend-dot--tone"></span>
+                  Dunkler Punkt = Akkordton
+                </span>
+                <span class="chord-diagram-legend-item"><strong>O</strong> = Leersaite · <strong>×</strong> = gedämpft</span>
+              </div>
+              <p style="margin-top: 1rem">
+                Mehr zum Aufbau aller Akkorde findest du im ausführlichen Guide
+                <a href="akkord-theorie-einfach-erklaert.html">Akkord-Theorie einfach erklärt</a>.
               </p>
             </div>
 
@@ -415,5 +436,17 @@
     <script src="../assets/js/util.js?v=20261127"></script>
     <script src="../assets/js/main.js?v=20261208-16"></script>
     <script src="../assets/js/cookie-consent.js?v=20261127"></script>
+    <script src="../assets/js/chord-diagrams.js?v=20261209"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        if (!window.KMSChordDiagrams) return;
+        window.KMSChordDiagrams.renderGrid("basicsDurMollGrid", [
+          { badge: "C", title: "C-Dur", subtitle: "C – E – G", color: "#e07a5f", rootLabel: "C", baseFret: 1, frets: [-1, 3, 2, 0, 1, 0], roots: [1, 4] },
+          { badge: "Cm", title: "C-Moll", subtitle: "C – Eb – G", color: "#8d82c4", rootLabel: "C", baseFret: 3, frets: [-1, 3, 5, 5, 4, 3], roots: [1, 3], barre: { fret: 3, from: 1, to: 5 } },
+          { badge: "E", title: "E-Dur", subtitle: "E – G# – H", color: "#ff9f43", rootLabel: "E", baseFret: 1, frets: [0, 2, 2, 1, 0, 0], roots: [0, 2, 5] },
+          { badge: "Em", title: "E-Moll", subtitle: "E – G – H", color: "#6bc5b6", rootLabel: "E", baseFret: 1, frets: [0, 2, 2, 0, 0, 0], roots: [0, 2, 5] },
+        ]);
+      });
+    </script>
   </body>
 </html>
