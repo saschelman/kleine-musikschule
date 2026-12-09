@@ -132,6 +132,7 @@
     <link rel="stylesheet" href="../assets/css/main.min.css?v=20261127" />
     <link rel="stylesheet" id="responsive-overrides" href="../assets/css/responsive-overrides.css?v=20261208-21" />
     <link rel="stylesheet" href="../assets/css/blog-post.css?v=20261208-18" />
+    <link rel="stylesheet" href="../assets/css/chord-diagrams.css?v=20261209" />
     <link rel="icon" type="image/svg+xml" href="../images/Haus.svg" />
     <noscript><link rel="stylesheet" href="../assets/css/noscript.css?v=20261127" /></noscript>
     <style>
@@ -387,6 +388,54 @@
               </table>
             </div>
 
+            <div class="chord-diagram-card-wrap">
+              <h3>Die Akkordtypen direkt als Diagramm am Beispiel C</h3>
+              <p class="chord-diagram-caption" id="theoryChordCaption">
+                Vergleiche, wie sich durch nur einen veränderten Ton der Charakter des Akkords komplett dreht.
+              </p>
+
+              <div class="chord-mode-bar">
+                <div class="chord-mode-switch" role="tablist" aria-label="Akkordtypen-Kategorie">
+                  <button
+                    type="button"
+                    class="chord-mode-btn is-active"
+                    data-theory-tab="core"
+                    role="tab"
+                    aria-selected="true"
+                  >
+                    Grundtypen &amp; 7er
+                  </button>
+                  <button
+                    type="button"
+                    class="chord-mode-btn"
+                    data-theory-tab="colors"
+                    role="tab"
+                    aria-selected="false"
+                  >
+                    Sus, Add9, Dim &amp; Aug
+                  </button>
+                </div>
+              </div>
+
+              <div
+                class="chord-diagram-grid chord-diagram-grid--cols-3"
+                id="theoryChordGrid"
+                aria-label="Akkordtypen-Diagramme am Beispiel C"
+              ></div>
+
+              <div class="chord-diagram-legend" aria-label="Legende der Akkorddiagramme">
+                <span class="chord-diagram-legend-item">
+                  <span class="chord-diagram-legend-dot chord-diagram-legend-dot--root"></span>
+                  Farbiger Punkt = Grundton (Root)
+                </span>
+                <span class="chord-diagram-legend-item">
+                  <span class="chord-diagram-legend-dot chord-diagram-legend-dot--tone"></span>
+                  Dunkler Punkt = Akkordton
+                </span>
+                <span class="chord-diagram-legend-item"><strong>O</strong> = Leersaite · <strong>×</strong> = gedämpft</span>
+              </div>
+            </div>
+
             <div class="content-box">
               <h2>3. Welche Akkorde passen zusammen? (Die Stufenakkorde)</h2>
               <p>
@@ -468,6 +517,29 @@
                 Warum nutzen Songwriter das? Weil dadurch sanfte, fließende Basslinien entstehen (z. B.
                 <strong>G → D/F# → Em</strong> – der Bass wandert einfach Schritt für Schritt abwärts: G – F# – E).
               </p>
+            </div>
+
+            <div class="chord-diagram-card-wrap">
+              <h3>Praxisbeispiel: Absteigende Basslinie mit Slash-Akkord (G → D/F# → Em)</h3>
+              <p class="chord-diagram-caption">
+                Achte auf die tiefe E-Saite ganz links: Der Basston wandert sauber Halbton-/Ganzton-weise abwärts
+                (<strong>3. Bund G → 2. Bund F# → 0. Bund E</strong>).
+              </p>
+              <div
+                class="chord-diagram-grid chord-diagram-grid--cols-3"
+                id="slashChordGrid"
+                aria-label="Akkorddiagramme für G, D/F# und Em"
+              ></div>
+              <div class="chord-diagram-legend" aria-label="Legende der Slash-Akkorddiagramme">
+                <span class="chord-diagram-legend-item">
+                  <span class="chord-diagram-legend-dot chord-diagram-legend-dot--root"></span>
+                  Farbiger Punkt = Grundton / Basston
+                </span>
+                <span class="chord-diagram-legend-item">
+                  <span class="chord-diagram-legend-dot chord-diagram-legend-dot--tone"></span>
+                  Dunkler Punkt = Akkordton
+                </span>
+              </div>
             </div>
 
             <h2>Häufige Fragen zur Akkord-Theorie</h2>
@@ -572,5 +644,53 @@
     <script src="../assets/js/util.js?v=20261127" defer></script>
     <script src="../assets/js/main.js?v=20261208-16" defer></script>
     <script src="../assets/js/cookie-consent.js?v=20261127" defer></script>
+    <script src="../assets/js/chord-diagrams.js?v=20261209" defer></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        if (!window.KMSChordDiagrams) return;
+
+        var THEORY_TABS = {
+          core: [
+            { badge: "C", title: "C-Dur", subtitle: "1 – 3 – 5", color: "#e07a5f", rootLabel: "C", baseFret: 1, frets: [-1, 3, 2, 0, 1, 0], roots: [1, 4] },
+            { badge: "Cm", title: "C-Moll", subtitle: "1 – b3 – 5", color: "#8d82c4", rootLabel: "C", baseFret: 3, frets: [-1, 3, 5, 5, 4, 3], roots: [1, 3], barre: { fret: 3, from: 1, to: 5 } },
+            { badge: "C5", title: "Powerchord", subtitle: "1 – 5", color: "#1c345c", rootLabel: "C", baseFret: 3, frets: [-1, 3, 5, 5, -1, -1], roots: [1, 3] },
+            { badge: "C7", title: "Dominant 7", subtitle: "1 – 3 – 5 – b7", color: "#ff9f43", rootLabel: "C", baseFret: 1, frets: [-1, 3, 2, 3, 1, 0], roots: [1, 4] },
+            { badge: "Cmaj7", title: "Major 7", subtitle: "1 – 3 – 5 – 7", color: "#6bc5b6", rootLabel: "C", baseFret: 1, frets: [-1, 3, 2, 0, 0, 0], roots: [1] },
+            { badge: "Cm7", title: "Moll 7", subtitle: "1 – b3 – 5 – b7", color: "#8d82c4", rootLabel: "C", baseFret: 3, frets: [-1, 3, 5, 3, 4, 3], roots: [1], barre: { fret: 3, from: 1, to: 5 } },
+          ],
+          colors: [
+            { badge: "Csus2", title: "Sus2", subtitle: "1 – 2 – 5", color: "#6bc5b6", rootLabel: "C", baseFret: 3, frets: [-1, 3, 5, 5, 3, 3], roots: [1, 3], barre: { fret: 3, from: 1, to: 5 } },
+            { badge: "Csus4", title: "Sus4", subtitle: "1 – 4 – 5", color: "#ff9f43", rootLabel: "C", baseFret: 1, frets: [-1, 3, 3, 0, 1, -1], roots: [1, 4] },
+            { badge: "Cadd9", title: "Add9", subtitle: "1 – 3 – 5 – 9", color: "#e07a5f", rootLabel: "C", baseFret: 1, frets: [-1, 3, 2, 0, 3, 0], roots: [1] },
+            { badge: "Cdim", title: "Vermindert", subtitle: "1 – b3 – b5", color: "#1c345c", rootLabel: "C", baseFret: 3, frets: [-1, 3, 4, 5, 4, -1], roots: [1, 3] },
+            { badge: "Caug", title: "Übermäßig", subtitle: "1 – 3 – #5", color: "#8d82c4", rootLabel: "C", baseFret: 1, frets: [-1, 3, 2, 1, 1, -1], roots: [1, 4] },
+            { badge: "Dsus4", title: "Dsus4", subtitle: "1 – 4 – 5 (D)", color: "#ff9f43", rootLabel: "D", baseFret: 1, frets: [-1, -1, 0, 2, 3, 3], roots: [2, 4] },
+          ],
+        };
+
+        function renderTheoryTab(tabKey) {
+          window.KMSChordDiagrams.renderGrid("theoryChordGrid", THEORY_TABS[tabKey] || THEORY_TABS.core);
+          document.querySelectorAll("[data-theory-tab]").forEach(function (btn) {
+            var active = btn.getAttribute("data-theory-tab") === tabKey;
+            btn.classList.toggle("is-active", active);
+            btn.setAttribute("aria-selected", active ? "true" : "false");
+          });
+        }
+
+        document.querySelectorAll("[data-theory-tab]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            renderTheoryTab(btn.getAttribute("data-theory-tab"));
+          });
+        });
+
+        renderTheoryTab("core");
+
+        window.KMSChordDiagrams.renderGrid("slashChordGrid", [
+          { badge: "G", title: "G-Dur", subtitle: "Bass: G (3. Bund)", color: "#6bc5b6", rootLabel: "G", baseFret: 1, frets: [3, 2, 0, 0, 0, 3], roots: [0, 3, 5] },
+          { badge: "D/F#", title: "D/F#", subtitle: "Bass: F# (2. Bund)", color: "#ff9f43", rootLabel: "F#", baseFret: 1, frets: [2, 0, 0, 2, 3, 2], roots: [0] },
+          { badge: "Em", title: "E-Moll", subtitle: "Bass: E (Leersaite)", color: "#8d82c4", rootLabel: "E", baseFret: 1, frets: [0, 2, 2, 0, 0, 0], roots: [0, 2, 5] },
+        ]);
+      });
+    </script>
   </body>
 </html>
