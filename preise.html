@@ -2,7 +2,7 @@
 <html lang="de">
   <head>
     <title>Preise - Kleine Musikschule Karlsruhe</title>
-    <link rel="icon" href="images/logo_small.png" />
+    <link rel="icon" type="image/svg+xml" href="images/Haus.svg" />
     <meta
       name="description"
       content="Transparente Preise für Musikunterricht in Karlsruhe – Gitarre, Ukulele & E-Bass. Unterricht zuhause, online oder vor Ort."
@@ -32,7 +32,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="index, follow" />
     <link rel="stylesheet" href="assets/css/main.min.css?v=20261127" />
-    <link rel="stylesheet" id="responsive-overrides" href="assets/css/responsive-overrides.css?v=20261208-16" />
+    <link rel="stylesheet" id="responsive-overrides" href="assets/css/responsive-overrides.css?v=20261208-21" />
     <noscript><link rel="stylesheet" href="assets/css/noscript.css?v=20261127" /></noscript>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css?v=20260911-15" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js?v=20260911-12"></script>
@@ -648,7 +648,7 @@
     <div id="wrapper">
       <header id="header" class="alt style2">
         <a href="index.html" class="logo">
-          <img src="images/logo_small.png" alt="Logo" class="logo-img" loading="lazy" />
+          <img src="images/Asset-1.svg" alt="Logo" class="logo-img" loading="lazy" />
           <strong>kleine</strong>
           <span>
             musikschule
@@ -1141,7 +1141,9 @@
                   `;
                 }
 
-                locationMarker.bindPopup(address).openPopup();
+                var popupNode = document.createElement("span");
+                popupNode.textContent = address;
+                locationMarker.bindPopup(popupNode).openPopup();
               }
 
               function calculateOutsideSurcharge(driveMinutes) {
@@ -1410,7 +1412,7 @@
                     href="https://www.instagram.com/kleine_musikschule_karlsruhe/"
                     class="icon brands alt fa-instagram"
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                   >
                     <span class="label">Instagram</span>
                   </a>

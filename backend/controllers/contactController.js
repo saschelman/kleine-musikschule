@@ -1,7 +1,7 @@
 const prisma = require("../services/db");
 
 const { sendEmailViaResend, MAIL_TO } = require("../services/emailService");
-const { sanitizeText, isValidEmail } = require("../utils/validation");
+const { sanitizeText, sanitizeSingleLine, isValidEmail } = require("../utils/validation");
 const {
   getInternalContactText,
   getInternalContactHtml,
@@ -19,16 +19,16 @@ async function sendCustomerConfirmationEmail(name, email) {
 }
 
 async function handleContact(req, res) {
-  const name = sanitizeText(req.body?.name, 120);
-  const email = sanitizeText(req.body?.email, 180);
+  const name = sanitizeSingleLine(req.body?.name, 120);
+  const email = sanitizeSingleLine(req.body?.email, 180);
   const message = sanitizeText(req.body?.message, 4000);
-  const location = sanitizeText(req.body?.location, 250);
-  const coordinates = sanitizeText(req.body?.coordinates, 120);
+  const location = sanitizeSingleLine(req.body?.location, 250);
+  const coordinates = sanitizeSingleLine(req.body?.coordinates, 120);
   const datenschutz = Boolean(req.body?.datenschutz);
 
   console.log("[contact] request received", {
-    name,
-    email,
+    hasName: Boolean(name),
+    hasEmail: Boolean(email),
     hasMessage: Boolean(message),
     datenschutz,
   });
@@ -86,7 +86,7 @@ async function handleContact(req, res) {
 
     await Promise.all([emailToSchool, emailToCustomer]);
 
-    console.log("[contact] mail sent successfully", { to: MAIL_TO, email });
+    console.log("[contact] mail sent successfully");
 
     return res.status(200).json({ ok: true });
   } catch (error) {
@@ -97,28 +97,6 @@ async function handleContact(req, res) {
   }
 }
 
-async function handleCustomerConfirmation(req, res) {
-  const name = sanitizeText(req.body?.name, 120);
-  const email = sanitizeText(req.body?.email, 180);
-
-  if (!name || !email) {
-    return res.status(400).json({ error: "Bitte Name und E-Mail ausfüllen." });
-  }
-
-  if (!isValidEmail(email)) {
-    return res.status(400).json({ error: "Bitte eine gültige E-Mail-Adresse eingeben." });
-  }
-
-  try {
-    await sendCustomerConfirmationEmail(name, email);
-    return res.status(200).json({ ok: true });
-  } catch (error) {
-    console.error("[confirmation-mail-error]", error);
-    return res.status(500).json({ error: "Bestätigungsmail konnte nicht gesendet werden." });
-  }
-}
-
 module.exports = {
   handleContact,
-  handleCustomerConfirmation,
 };

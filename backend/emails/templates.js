@@ -6,6 +6,8 @@
  * HTML parts for consistent styling and easier maintenance.
  */
 
+const { escapeHtml, sanitizeTelHref } = require("../utils/validation");
+
 // ============================================================================
 // COMMON COMPONENTS & STYLES
 // ============================================================================
@@ -168,8 +170,9 @@ function getContactAutoReplyText(name) {
 }
 
 function getContactAutoReplyHtml(name) {
+  const safeName = escapeHtml(name);
   const content = `
-    <p style="font-size: 16px; line-height: 1.6;">Hallo <strong>${name}</strong>,</p>
+    <p style="font-size: 16px; line-height: 1.6;">Hallo <strong>${safeName}</strong>,</p>
     <p style="font-size: 16px; line-height: 1.6;">
       vielen Dank für deine Nachricht an die kleine Musikschule Karlsruhe.
     </p>
@@ -187,18 +190,20 @@ function getContactAutoReplyHtml(name) {
  * Reusable payment request box for course confirmation emails
  */
 function coursePaymentBox(amount, kVorname, kNachname) {
-  const verwendungszweck =
-    [kVorname, kNachname].filter(Boolean).join(" ").trim() || "Vorname Nachname (Kursteilnehmer/in)";
+  const safeAmount = escapeHtml(amount);
+  const verwendungszweck = escapeHtml(
+    [kVorname, kNachname].filter(Boolean).join(" ").trim() || "Vorname Nachname (Kursteilnehmer/in)",
+  );
 
   return externalInfoBox(
     `
       <p style="margin: 0 0 12px 0; font-size: 15px; line-height: 1.5; color: ${STYLE.colors.text};">
-        Diese E-Mail dient zugleich als <strong>Zahlungsaufforderung</strong>. Bitte überweist die Kursgebühr von <strong>${amount}</strong> (für 10 Kurseinheiten) auf folgendes Konto:
+        Diese E-Mail dient zugleich als <strong>Zahlungsaufforderung</strong>. Bitte überweist die Kursgebühr von <strong>${safeAmount}</strong> (für 10 Kurseinheiten) auf folgendes Konto:
       </p>
       <p style="margin: 0 0 12px 0; font-size: 15px; line-height: 1.7; color: ${STYLE.colors.text};">
         <strong>Empfänger:</strong> Alexander Flöter<br>
         <strong>IBAN:</strong> DE28 1203 0000 1200 7970 64<br>
-        <strong>Betrag:</strong> ${amount}<br>
+        <strong>Betrag:</strong> ${safeAmount}<br>
         <strong>Verwendungszweck:</strong> ${verwendungszweck}
       </p>
       <p style="margin: 0; font-size: 13px; line-height: 1.5; color: ${STYLE.colors.lightText};">
@@ -210,8 +215,10 @@ function coursePaymentBox(amount, kVorname, kNachname) {
 }
 
 function getLesPetitsAmisRegistrationAutoReplyHtml(kVorname, vVorname, courseName, kNachname = "") {
+  const safeKVorname = escapeHtml(kVorname);
+  const safeVVorname = escapeHtml(vVorname);
   const content = `
-    <p style="font-size: 16px; line-height: 1.6;">Hallo <strong>${kVorname}</strong> und <strong>${vVorname}</strong>,</p>
+    <p style="font-size: 16px; line-height: 1.6;">Hallo <strong>${safeKVorname}</strong> und <strong>${safeVVorname}</strong>,</p>
     <p style="font-size: 16px; line-height: 1.6;">
       ich habe eure Anmeldung für den <strong>Musikkurs für Kinder (Les Petits Amis)</strong> erhalten. Ich freue mich wirklich sehr über das Interesse!
     </p>
@@ -243,8 +250,10 @@ function getLesPetitsAmisRegistrationAutoReplyHtml(kVorname, vVorname, courseNam
 }
 
 function getKitaDrachenhoehleRegistrationAutoReplyHtml(kVorname, vVorname, courseName, kNachname = "") {
+  const safeKVorname = escapeHtml(kVorname);
+  const safeVVorname = escapeHtml(vVorname);
   const content = `
-    <p style="font-size: 16px; line-height: 1.6;">Hallo <strong>${kVorname}</strong> und <strong>${vVorname}</strong>,</p>
+    <p style="font-size: 16px; line-height: 1.6;">Hallo <strong>${safeKVorname}</strong> und <strong>${safeVVorname}</strong>,</p>
     <p style="font-size: 16px; line-height: 1.6;">
       ich habe eure Anmeldung für den <strong>Musikkurs für Kinder (Kita Drachenhöhle)</strong> erhalten. Ich freue mich wirklich sehr über das Interesse!
     </p>
@@ -276,12 +285,15 @@ function getKitaDrachenhoehleRegistrationAutoReplyHtml(kVorname, vVorname, cours
 }
 
 function getPfinztalRegistrationAutoReplyHtml(kVorname, vVorname, courseName, kurszeit, kNachname = "") {
+  const safeKVorname = escapeHtml(kVorname);
+  const safeVVorname = escapeHtml(vVorname);
+  const safeKurszeit = escapeHtml(kurszeit);
   const kurszeitHtml = kurszeit
-    ? `<p style="font-size: 16px; line-height: 1.6; margin-bottom: 10px;">Ausgewählte Kurszeit: <strong>${kurszeit}</strong></p>`
+    ? `<p style="font-size: 16px; line-height: 1.6; margin-bottom: 10px;">Ausgewählte Kurszeit: <strong>${safeKurszeit}</strong></p>`
     : "";
 
   const content = `
-    <p style="font-size: 16px; line-height: 1.6;">Hallo <strong>${kVorname}</strong> und <strong>${vVorname}</strong>,</p>
+    <p style="font-size: 16px; line-height: 1.6;">Hallo <strong>${safeKVorname}</strong> und <strong>${safeVVorname}</strong>,</p>
     <p style="font-size: 16px; line-height: 1.6;">
       ich habe eure Anmeldung für den <strong>Musikkurs für Kinder (Pfinztal)</strong> erhalten. Ich freue mich wirklich sehr über das Interesse!
     </p>
@@ -314,14 +326,17 @@ function getPfinztalRegistrationAutoReplyHtml(kVorname, vVorname, courseName, ku
 }
 
 function getCourseRegistrationAutoReplyHtml(vorname, courseName, kurszeit) {
+  const safeVorname = escapeHtml(vorname);
+  const safeCourseName = escapeHtml(courseName);
+  const safeKurszeit = escapeHtml(kurszeit);
   const kurszeitHtml = kurszeit
-    ? `<p style="font-size: 16px; line-height: 1.6;">Dein gewünschtes Zeitfenster: <strong>${kurszeit}</strong></p>`
+    ? `<p style="font-size: 16px; line-height: 1.6;">Dein gewünschtes Zeitfenster: <strong>${safeKurszeit}</strong></p>`
     : "";
 
   const content = `
-    <p style="font-size: 16px; line-height: 1.6;">Hallo <strong>${vorname}</strong>,</p>
+    <p style="font-size: 16px; line-height: 1.6;">Hallo <strong>${safeVorname}</strong>,</p>
     <p style="font-size: 16px; line-height: 1.6;">
-      ich habe deine Anmeldung für <strong>${courseName}</strong> erhalten. Ich freue mich wirklich sehr über dein Interesse!
+      ich habe deine Anmeldung für <strong>${safeCourseName}</strong> erhalten. Ich freue mich wirklich sehr über dein Interesse!
     </p>
     ${kurszeitHtml}
     ${externalInfoBox(
@@ -355,9 +370,21 @@ function getInternalContactText(data) {
 }
 
 function getInternalCourseRegistrationHtml(data) {
+  const safeKurs = escapeHtml(data.kurs);
+  const safeKurszeit = escapeHtml(data.kurszeit);
+  const safeKVorname = escapeHtml(data.kVorname);
+  const safeKNachname = escapeHtml(data.kNachname);
+  const safeAlter = escapeHtml(data.alter || "-");
+  const safeVVorname = escapeHtml(data.vVorname);
+  const safeVNachname = escapeHtml(data.vNachname);
+  const safeAdresse = escapeHtml(data.adresse);
+  const safeEmail = escapeHtml(data.email);
+  const safeTelefon = escapeHtml(data.telefon);
+  const safeTelHref = sanitizeTelHref(data.telefon);
+
   const headerHtml = internalHeader(
     "Neue Kursanmeldung",
-    data.kurs,
+    safeKurs,
     "#0ea5e9 0%, #0284c7 100%", // Blue gradient
     "#38bdf8", // Blue border
     "#e0f2fe", // Subtitle color
@@ -366,31 +393,31 @@ function getInternalCourseRegistrationHtml(data) {
   const kurszeitAlertHtml = data.kurszeit
     ? `
     <div style="background-color: #f0f9ff; border-left: 4px solid #0ea5e9; padding: 15px 20px; margin-bottom: 25px; border-radius: 0 8px 8px 0;">
-      <p style="margin: 0; color: #0369a1; font-size: 15px;"><strong>Gewünschte Kurszeit:</strong> ${data.kurszeit}</p>
+      <p style="margin: 0; color: #0369a1; font-size: 15px;"><strong>Gewünschte Kurszeit:</strong> ${safeKurszeit}</p>
     </div>
   `
     : "";
 
   const childSection = internalTableSection("Kursteilnehmer/in", [
-    { label: "Name", value: `${data.kVorname} ${data.kNachname}` },
-    { label: "Alter", value: data.alter || "-" },
+    { label: "Name", value: `${safeKVorname} ${safeKNachname}` },
+    { label: "Alter", value: safeAlter },
   ]);
 
   const parentSection = internalTableSection("Gesetzliche/r Vertreter/in", [
-    { label: "Name", value: `${data.vVorname} ${data.vNachname}` },
-    { label: "Adresse", value: data.adresse },
+    { label: "Name", value: `${safeVVorname} ${safeVNachname}` },
+    { label: "Adresse", value: safeAdresse },
     {
       label: "E-Mail",
-      value: `<a href="mailto:${data.email}" style="color: #0ea5e9; text-decoration: none; font-weight: 500;">${data.email}</a>`,
+      value: `<a href="mailto:${safeEmail}" style="color: #0ea5e9; text-decoration: none; font-weight: 500;">${safeEmail}</a>`,
     },
     {
       label: "Telefon",
-      value: `<a href="tel:${data.telefon}" style="color: ${STYLE.colors.intVal}; text-decoration: none; font-weight: 500;">${data.telefon}</a>`,
+      value: `<a href="tel:${safeTelHref}" style="color: ${STYLE.colors.intVal}; text-decoration: none; font-weight: 500;">${safeTelefon}</a>`,
     },
   ]);
 
   const msgContent = data.nachricht
-    ? data.nachricht.replace(/\n/g, "<br>")
+    ? escapeHtml(data.nachricht).replace(/\n/g, "<br>")
     : "Keine zusätzliche Nachricht hinterlassen.";
   const moreInfoSection = internalTableSection("Weitere Infos", [
     {
@@ -424,6 +451,11 @@ function getInternalCourseRegistrationHtml(data) {
 }
 
 function getInternalContactHtml(data) {
+  const safeName = escapeHtml(data.name);
+  const safeEmail = escapeHtml(data.email);
+  const safeLocation = data.location ? escapeHtml(data.location) : "";
+  const safeCoordinates = escapeHtml(data.coordinates || "-");
+
   const headerHtml = internalHeader(
     "Neue Kontaktanfrage",
     "kleine-musikschule.de",
@@ -433,22 +465,22 @@ function getInternalContactHtml(data) {
   );
 
   const senderSection = internalTableSection("Absender-Daten", [
-    { label: "Name", value: data.name },
+    { label: "Name", value: safeName },
     {
       label: "E-Mail",
-      value: `<a href="mailto:${data.email}" style="color: #10b981; text-decoration: none; font-weight: 500;">${data.email}</a>`,
+      value: `<a href="mailto:${safeEmail}" style="color: #10b981; text-decoration: none; font-weight: 500;">${safeEmail}</a>`,
     },
   ]);
 
   const locationSection = internalTableSection("Standort (Optional)", [
     {
       label: "Adresse / Ort",
-      value: data.location || '<span style="color:#94a3b8; font-weight:normal;">Nicht angegeben</span>',
+      value: safeLocation || '<span style="color:#94a3b8; font-weight:normal;">Nicht angegeben</span>',
     },
-    { label: "Koordinaten", value: `<span style="font-family: monospace;">${data.coordinates || "-"}</span>` },
+    { label: "Koordinaten", value: `<span style="font-family: monospace;">${safeCoordinates}</span>` },
   ]);
 
-  const msgContent = data.message.replace(/\n/g, "<br>");
+  const msgContent = escapeHtml(data.message).replace(/\n/g, "<br>");
   const msgSection = internalTableSection("Nachricht", [
     {
       fullWidth: true,

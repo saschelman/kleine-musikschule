@@ -9,6 +9,13 @@ Thumbs.db
 # Dependencies
 node_modules/
 
+# Secrets & exported customer data (GDPR)
+.env
+.env.*
+!.env.example
+*.xlsx
+*.csv
+
 # Design source files (keep in external storage)
 *.psd
 *.ai

@@ -7,6 +7,7 @@ const contactRoutes = require("./routes/contactRoutes");
 const courseRoutes = require("./routes/courseRoutes");
 
 const app = express();
+app.disable("x-powered-by");
 app.set("trust proxy", 1);
 
 const PORT = Number(process.env.PORT || 3000);
@@ -34,6 +35,19 @@ app.get("/api/health", (_req, res) => {
 // --- Routes ---
 app.use("/api/contact", contactRoutes);
 app.use("/api/kursanmeldung", courseRoutes);
+
+// --- 404 & Error Handling ---
+app.use((_req, res) => {
+  res.status(404).json({ error: "Endpunkt nicht gefunden." });
+});
+
+app.use((err, _req, res, _next) => {
+  if (err && err.type === "entity.parse.failed") {
+    return res.status(400).json({ error: "Ungültige JSON-Anfrage." });
+  }
+  console.error("[server-error]", err);
+  return res.status(500).json({ error: "Interner Serverfehler." });
+});
 
 // --- Start Server ---
 app.listen(PORT, () => {
