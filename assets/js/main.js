@@ -27,7 +27,7 @@
         prefix = src.substring(0, idx);
       }
     }
-    responsiveLink.href = prefix + "assets/css/responsive-overrides.css?v=20261208-16";
+    responsiveLink.href = prefix + "assets/css/responsive-overrides.css?v=20261208-21";
     document.head.appendChild(responsiveLink);
   }
 
@@ -153,7 +153,17 @@
 
       // Link.
       if ($link.length > 0) {
-        $x = $link.clone().text("").addClass("primary").appendTo($this);
+        var linkLabel = $.trim($link.first().text()) || $.trim($this.find("h3, h2").first().text()) || "Mehr erfahren";
+        $x = $link
+          .clone()
+          .text("")
+          .addClass("primary")
+          .attr({
+            "aria-label": linkLabel,
+            "aria-hidden": "true",
+            tabindex: "-1",
+          })
+          .appendTo($this);
 
         $link = $link.add($x);
 
@@ -172,7 +182,7 @@
           // Target blank?
           if ($link.attr("target") == "_blank") {
             // Open in new tab.
-            window.open(href);
+            window.open(href, "_blank", "noopener,noreferrer");
           }
 
           // Otherwise ...
