@@ -43,7 +43,7 @@
   color: #e07a5f;
 }
 
-.inner {
+#main > section > .inner {
   max-width: 860px;
   margin: 0 auto;
 }
