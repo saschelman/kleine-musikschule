@@ -233,10 +233,10 @@ function getLesPetitsAmisRegistrationAutoReplyHtml(kVorname, vVorname, courseNam
         <li>15.02.2027</li>
         <li>22.02.2027</li>
         <li>01.03.2027</li>
-        <li>08.03.2027</li>
         <li>15.03.2027</li>
         <li>22.03.2027</li>
-        <li><strong>05.04.2027</strong> <em>(Ersatztermin, falls ein Termin ausfällt – 29.03. ist Ostermontag)</em></li>
+        <li>05.04.2027</li>
+        <li><strong>12.04.2027</strong> <em>(Ersatztermin, falls ein Termin ausfällt – am 08.03. und am 29.03. Ostermontag/Osterferien BW findet kein Kurs statt)</em></li>
       </ul>
       <p style="margin-top: 15px; font-size: 14px; color: ${STYLE.colors.lightText};">
         📅 <em>Die Termine findest du auch als iCal-Datei im Anhang dieser E-Mail – einfach öffnen und im Kalender speichern!</em>
@@ -267,11 +267,11 @@ function getKitaDrachenhoehleRegistrationAutoReplyHtml(kVorname, vVorname, cours
         <li>10.02.2027</li>
         <li>17.02.2027</li>
         <li>24.02.2027</li>
-        <li>03.03.2027</li>
         <li>10.03.2027</li>
         <li>17.03.2027</li>
         <li>24.03.2027</li>
-        <li><strong>31.03.2027</strong> <em>(Ersatztermin, falls ein Termin ausfällt)</em></li>
+        <li>07.04.2027</li>
+        <li><strong>14.04.2027</strong> <em>(Ersatztermin, falls ein Termin ausfällt – am 03.03. und am 31.03. Osterferien BW findet kein Kurs statt)</em></li>
       </ul>
       <p style="margin-top: 15px; font-size: 14px; color: ${STYLE.colors.lightText};">
         📅 <em>Die Termine findest du auch als iCal-Datei im Anhang dieser E-Mail – einfach öffnen und im Kalender speichern!</em>
@@ -308,11 +308,11 @@ function getPfinztalRegistrationAutoReplyHtml(kVorname, vVorname, courseName, ku
         <li>08.02.2027</li>
         <li>15.02.2027</li>
         <li>22.02.2027</li>
-        <li>01.03.2027</li>
         <li>08.03.2027</li>
         <li>15.03.2027</li>
         <li>22.03.2027</li>
-        <li><strong>05.04.2027</strong> <em>(Ersatztermin, falls ein Termin ausfällt – 29.03. ist Ostermontag)</em></li>
+        <li>05.04.2027</li>
+        <li><strong>12.04.2027</strong> <em>(Ersatztermin, falls ein Termin ausfällt – am 01.03. und am 29.03. Ostermontag/Osterferien BW findet kein Kurs statt)</em></li>
       </ul>
       <p style="margin-top: 15px; font-size: 14px; color: ${STYLE.colors.lightText};">
         📅 <em>Die Termine findest du auch als iCal-Datei im Anhang dieser E-Mail – einfach öffnen und im Kalender speichern!</em>
