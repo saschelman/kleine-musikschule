@@ -35,27 +35,27 @@
 }
 
 .faq-card {
-  border-radius: 14px;
-  color: rgba(26, 26, 26, 0.88);
+  --card-bg-a: rgba(255, 159, 67, 0.85);
+  border-radius: 16px;
+  color: rgba(26, 26, 26, 0.9);
   position: relative;
   overflow: hidden;
-  background: #ffffff;
-  border: 1px solid rgba(26, 26, 26, 0.09);
-  box-shadow: 0 3px 14px rgba(26, 26, 26, 0.035);
+  background: var(--card-bg-a);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
   transition:
-    box-shadow 0.22s ease,
-    border-color 0.22s ease;
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease;
 }
 
 .faq-card:hover {
-  border-color: rgba(217, 107, 47, 0.32);
-  box-shadow: 0 6px 20px rgba(26, 26, 26, 0.06);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.11);
 }
 
 .faq-card:focus-within {
   box-shadow:
-    0 0 0 2px rgba(217, 107, 47, 0.28),
-    0 6px 20px rgba(26, 26, 26, 0.06);
+    0 0 0 2px rgba(26, 26, 26, 0.28),
+    0 10px 24px rgba(0, 0, 0, 0.11);
 }
 
 .faq-card.is-hidden {
@@ -63,20 +63,20 @@
 }
 
 .faq-card details {
-  padding: 1.15rem 1.25rem 1.1rem;
+  padding: 1.2rem 1.25rem 1.15rem;
   position: relative;
   z-index: 1;
-  transition: background-color 0.22s ease;
+  transition: background-color 0.25s ease;
 }
 
 .faq-card details[open]:not(.is-closing) {
-  background: #faf5ee;
+  background: rgba(255, 255, 255, 0.28);
 }
 
 .faq-card summary {
   cursor: pointer;
   font-weight: 700;
-  font-size: 1.01rem;
+  font-size: 1.02rem;
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -90,28 +90,31 @@
 }
 
 .faq-card summary::before {
-  content: "+";
+  content: "?";
   display: inline-flex;
-  width: 28px;
-  height: 28px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   align-items: center;
   justify-content: center;
-  font-weight: 600;
-  font-size: 1.1rem;
+  font-weight: 700;
+  font-size: 1.05rem;
   line-height: 1;
-  background: #f5efe6;
-  color: #a85525;
+  background: rgba(255, 255, 255, 0.62);
+  color: #1a1a1a;
   flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07);
   transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.22s ease,
+    color 0.22s ease;
 }
 
 .faq-card details[open]:not(.is-closing) summary::before {
-  content: "–";
-  background: #a85525;
-  color: #ffffff;
+  content: "\2713";
+  background: #ffffff;
+  color: #1f7a4c;
+  animation: faqIconPop 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .faq-card .faq-content {
@@ -159,13 +162,40 @@
   display: block;
 }
 
-.faq-card--blue,
-.faq-card--purple,
-.faq-card--salmon,
-.faq-card--sand,
-.faq-card--green,
+@keyframes faqIconPop {
+  0% {
+    transform: scale(0.75) rotate(-12deg);
+  }
+  65% {
+    transform: scale(1.12) rotate(4deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.faq-card--blue {
+  --card-bg-a: rgba(255, 159, 67, 0.85);
+}
+
+.faq-card--purple {
+  --card-bg-a: rgba(141, 130, 196, 0.85);
+}
+
+.faq-card--salmon {
+  --card-bg-a: rgba(236, 141, 129, 0.85);
+}
+
+.faq-card--sand {
+  --card-bg-a: rgba(107, 197, 182, 0.85);
+}
+
+.faq-card--green {
+  --card-bg-a: rgba(135, 197, 164, 0.85);
+}
+
 .faq-card--indigo {
-  background: #ffffff;
+  --card-bg-a: rgba(255, 209, 102, 0.88);
 }
 
 @media screen and (max-width: 736px) {
