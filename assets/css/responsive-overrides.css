@@ -1437,39 +1437,27 @@ textarea:focus {
   position: relative;
   overflow: hidden;
   background: #ffffff !important;
-  border: 1px solid rgba(26, 26, 26, 0.08) !important;
-  border-radius: 22px !important;
+  border: 1px solid rgba(26, 26, 26, 0.09) !important;
+  border-radius: 16px !important;
   padding: 2rem !important;
-  box-shadow: 0 8px 28px rgba(26, 26, 26, 0.055) !important;
+  box-shadow: 0 4px 18px rgba(26, 26, 26, 0.04) !important;
   color: rgba(26, 26, 26, 0.86) !important;
   transition:
-    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.28s ease,
-    border-color 0.28s ease;
-}
-
-.course-info-box::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, #ff9f43 0%, #6bc5b6 100%);
+    box-shadow 0.24s ease,
+    border-color 0.24s ease;
 }
 
 .course-info-kicker {
-  display: inline-flex !important;
-  align-items: center;
-  padding: 0.3rem 0.85rem;
-  border-radius: 999px;
-  background: rgba(255, 159, 67, 0.14);
-  color: #b85d19 !important;
+  display: inline-block !important;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #a85525 !important;
   font-size: 0.78rem !important;
   font-weight: 700 !important;
-  letter-spacing: 0.02em !important;
-  text-transform: none !important;
-  margin-bottom: 0.6rem !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  margin-bottom: 0.45rem !important;
 }
 
 .course-info-head {
@@ -1514,14 +1502,14 @@ textarea:focus {
   color: rgba(26, 26, 26, 0.86) !important;
 }
 
-/* Shared warm CTA card (consistent with preise.html) */
+/* Shared warm CTA card */
 .site-cta-card {
   margin-top: 2.75rem;
-  padding: 2.25rem;
-  border-radius: 22px;
-  background: linear-gradient(135deg, #fffaf3 0%, #fff1e0 100%);
-  border: 1px solid rgba(255, 159, 67, 0.26);
-  box-shadow: 0 10px 30px rgba(255, 159, 67, 0.09);
+  padding: 2.15rem;
+  border-radius: 16px;
+  background: #faf5ee;
+  border: 1px solid rgba(26, 26, 26, 0.09);
+  box-shadow: 0 4px 18px rgba(26, 26, 26, 0.04);
 }
 
 .site-cta-card h2,
@@ -1583,24 +1571,14 @@ textarea:focus {
   row-gap: 0.65rem;
   align-items: start;
   background: #ffffff;
-  border-radius: 20px;
-  border: 1px solid rgba(26, 26, 26, 0.08);
-  box-shadow: 0 8px 26px rgba(26, 26, 26, 0.05);
-  padding: 1.3rem 2rem 1.15rem;
+  border-radius: 16px;
+  border: 1px solid rgba(26, 26, 26, 0.09);
+  box-shadow: 0 4px 18px rgba(26, 26, 26, 0.04);
+  padding: 1.35rem 2rem 1.15rem;
   margin: 0 auto;
   max-width: 65em;
   width: calc(100% - 6em);
   box-sizing: border-box;
-}
-
-#wrapper #footer > .inner::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, #ff9f43 0%, #e07a5f 36%, #8d82c4 68%, #6bc5b6 100%);
 }
 
 #wrapper #footer .footer-columns {

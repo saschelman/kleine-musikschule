@@ -89,35 +89,34 @@
         grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
         gap: 2rem;
         align-items: center;
-        margin: 0 0 2.75rem;
+        margin: 0 0 2.5rem;
         background: #ffffff;
-        border-radius: 22px;
-        padding: 2rem;
-        border: 1px solid rgba(26, 26, 26, 0.08);
-        box-shadow: 0 8px 28px rgba(26, 26, 26, 0.055);
+        border-radius: 16px;
+        padding: 1.85rem;
+        border: 1px solid rgba(26, 26, 26, 0.09);
+        box-shadow: 0 3px 14px rgba(26, 26, 26, 0.035);
       }
 
       .about-hero-image {
         width: 100%;
         max-width: 260px;
-        border-radius: 16px;
+        border-radius: 12px;
         display: block;
         object-fit: cover;
-        box-shadow: 0 10px 26px rgba(26, 26, 26, 0.12);
+        box-shadow: 0 6px 18px rgba(26, 26, 26, 0.1);
         justify-self: start;
       }
 
       .about-badge {
-        display: inline-flex;
-        align-items: center;
-        padding: 0.3rem 0.85rem;
-        border-radius: 999px;
-        font-size: 0.78rem;
+        display: inline-block;
+        padding: 0;
+        font-size: 0.76rem;
         font-weight: 700;
-        letter-spacing: 0.02em;
-        background: rgba(255, 159, 67, 0.14);
-        color: #b85d19;
-        margin-bottom: 0.7rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        background: transparent;
+        color: #a85525;
+        margin-bottom: 0.45rem;
       }
 
       .about-hero-text h2 {
@@ -158,50 +157,16 @@
         display: flex;
         flex-direction: column;
         background: #ffffff;
-        border-radius: 22px;
-        padding: 1.85rem 2rem;
-        border: 1px solid rgba(26, 26, 26, 0.08);
-        box-shadow: 0 8px 28px rgba(26, 26, 26, 0.055);
-        transition:
-          transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-          box-shadow 0.28s ease,
-          border-color 0.28s ease;
-      }
-
-      .about-story-card::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 4px;
-        background: linear-gradient(90deg, #ff9f43 0%, #e07a5f 100%);
-      }
-
-      .about-story-card--values::before {
-        background: linear-gradient(90deg, #8d82c4 0%, #6bc5b6 100%);
-      }
-
-      .about-story-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 16px 38px rgba(26, 26, 26, 0.095);
-        border-color: rgba(255, 159, 67, 0.32);
-      }
-
-      .about-story-card .about-badge {
-        align-self: flex-start;
-        margin-bottom: 0.75rem;
-      }
-
-      .about-story-card--values .about-badge {
-        background: rgba(141, 130, 196, 0.15);
-        color: #5b4fa0;
+        border-radius: 14px;
+        padding: 1.7rem 1.85rem;
+        border: 1px solid rgba(26, 26, 26, 0.09);
+        box-shadow: 0 3px 14px rgba(26, 26, 26, 0.035);
       }
 
       .about-story-card h2,
       .about-story-card h3 {
-        margin: 0 0 0.75rem;
-        font-size: clamp(1.32rem, 1.15rem + 0.6vw, 1.6rem);
+        margin: 0 0 0.7rem;
+        font-size: clamp(1.3rem, 1.15rem + 0.5vw, 1.55rem);
         font-weight: 700;
         color: #1a1a1a;
         letter-spacing: -0.015em;
@@ -216,35 +181,13 @@
         flex-grow: 1;
       }
 
-      .about-story-highlight {
-        margin-top: 1.25rem;
-        padding: 0.72rem 1rem;
-        border-radius: 12px;
-        background: rgba(255, 159, 67, 0.1);
-        color: #b85d19;
-        font-weight: 700;
-        font-size: 0.93rem;
-        line-height: 1.4;
-      }
-
-      .about-story-card--values .about-story-highlight {
-        background: rgba(107, 197, 182, 0.14);
-        color: #217366;
-      }
-
       .about-section-head {
-        margin: 0 0 1.45rem;
-      }
-
-      .about-section-head .about-badge {
-        margin-bottom: 0.55rem;
-        background: rgba(224, 122, 95, 0.14);
-        color: #a84730;
+        margin: 0 0 1.35rem;
       }
 
       .about-section-head h3 {
         margin: 0;
-        font-size: clamp(1.38rem, 1.18rem + 0.8vw, 1.75rem);
+        font-size: clamp(1.35rem, 1.18rem + 0.7vw, 1.7rem);
         font-weight: 700;
         color: #1a1a1a;
         letter-spacing: -0.015em;
@@ -254,91 +197,25 @@
       .usp-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.4rem;
-        margin: 0 0 3rem;
+        gap: 1.35rem;
+        margin: 0 0 2.75rem;
       }
 
       .usp-card {
         position: relative;
-        overflow: hidden;
         background: #ffffff;
-        border-radius: 20px;
-        padding: 1.75rem 1.8rem;
-        border: 1px solid rgba(26, 26, 26, 0.08);
-        box-shadow: 0 8px 26px rgba(26, 26, 26, 0.055);
-        transition:
-          transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-          box-shadow 0.28s ease,
-          border-color 0.28s ease;
-      }
-
-      .usp-card::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 4px;
-        background: linear-gradient(90deg, #ff9f43, #f2a65a);
-      }
-
-      .usp-card:nth-child(2)::before {
-        background: linear-gradient(90deg, #8d82c4, #a99fe0);
-      }
-
-      .usp-card:nth-child(3)::before {
-        background: linear-gradient(90deg, #e07a5f, #f28482);
-      }
-
-      .usp-card:nth-child(4)::before {
-        background: linear-gradient(90deg, #6bc5b6, #87c5a4);
-      }
-
-      .usp-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 16px 36px rgba(26, 26, 26, 0.095);
-        border-color: rgba(255, 159, 67, 0.32);
+        border-radius: 14px;
+        padding: 1.55rem 1.65rem;
+        border: 1px solid rgba(26, 26, 26, 0.09);
+        box-shadow: 0 3px 14px rgba(26, 26, 26, 0.035);
       }
 
       .usp-card h4 {
-        margin: 0 0 0.65rem 0;
+        margin: 0 0 0.55rem 0;
         color: #1a1a1a;
-        display: flex;
-        align-items: center;
-        gap: 0.65rem;
-        font-size: 1.12rem;
+        font-size: 1.1rem;
         font-weight: 700;
         letter-spacing: -0.01em;
-      }
-
-      .usp-icon {
-        width: 1.75rem;
-        height: 1.75rem;
-        border-radius: 999px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 0.82rem;
-        font-weight: 700;
-        line-height: 1;
-        flex-shrink: 0;
-        color: #c8621a;
-        background: rgba(255, 159, 67, 0.16);
-      }
-
-      .usp-card:nth-child(2) .usp-icon {
-        color: #5b4fa0;
-        background: rgba(141, 130, 196, 0.16);
-      }
-
-      .usp-card:nth-child(3) .usp-icon {
-        color: #b54d33;
-        background: rgba(224, 122, 95, 0.16);
-      }
-
-      .usp-card:nth-child(4) .usp-icon {
-        color: #217366;
-        background: rgba(107, 197, 182, 0.18);
       }
 
       .usp-card p {
@@ -350,11 +227,11 @@
 
       .about-audience-card {
         background: #ffffff;
-        border-radius: 20px;
-        padding: 1.65rem 1.85rem;
-        border: 1px solid rgba(26, 26, 26, 0.08);
-        box-shadow: 0 8px 26px rgba(26, 26, 26, 0.05);
-        margin: 0 0 2.75rem;
+        border-radius: 14px;
+        padding: 1.6rem 1.75rem;
+        border: 1px solid rgba(26, 26, 26, 0.09);
+        box-shadow: 0 3px 14px rgba(26, 26, 26, 0.035);
+        margin: 0 0 2.5rem;
       }
 
       .about-audience-card h3 {
@@ -517,105 +394,87 @@
             </div>
             <div class="about-story-grid">
               <article class="about-story-card">
-                <span class="about-badge">Über 50 Schüler in Karlsruhe</span>
                 <h2>Meine Lernweise</h2>
                 <p>
-                  Mit <strong>mehr als 50 Schülern</strong> in Karlsruhe habe ich eine einfache Mission:
-                  <strong>Musik soll Freude bereiten, nicht Stress</strong>. Ich bin eine
-                  <strong>mobile Musikschule, die zu dir nach Hause kommt</strong>
-                  – oder du lernst bei mir vor Ort. Keine langen Anfahrten, keine starren Zeiten, die nicht passen.
+                  Aktuell unterrichte ich über 50 Schülerinnen und Schüler in und um Karlsruhe. Als mobile Musikschule
+                  komme ich direkt zu dir nach Hause – alternativ treffen wir uns bei mir vor Ort oder online. So lässt
+                  sich der Unterricht unkompliziert in den Alltag einbauen.
                 </p>
-                <div class="about-story-highlight">Dein Leben, deine Musik, dein Tempo.</div>
               </article>
 
-              <article class="about-story-card about-story-card--values">
-                <span class="about-badge">Philosophie</span>
+              <article class="about-story-card">
                 <h3>Was mir wichtig ist</h3>
                 <p>
-                  Viele Musikschulen sind zu starr, zu formal und vergessen, dass Musik
-                  <strong>Lust und Leidenschaft</strong>
-                  ist. Deshalb mache ich es anders: Der Unterricht wird an dich angepasst, damit du in deinem eigenen
-                  Tempo und mit echter Motivation lernen kannst.
+                  Musikunterricht muss nicht trocken oder streng sein. Ich passe Inhalte und Aufbau an dich an – egal ob
+                  du einfach deine ersten Lieder begleiten, sicherer im Rhythmus werden oder tiefer in die Musiktheorie
+                  einsteigen möchtest.
                 </p>
-                <div class="about-story-highlight">Der Unterricht kommt zu dir!</div>
               </article>
             </div>
 
             <div class="about-section-head">
-              <span class="about-badge">Auf einen Blick</span>
-              <h3>Was macht den Unterricht besonders?</h3>
+              <h3>Was dich im Unterricht erwartet</h3>
             </div>
             <div class="usp-grid" aria-label="Vorteile der Musikschule">
               <article class="usp-card">
-                <h4>
-                  <span class="usp-icon" aria-hidden="true">&#10003;</span>
-                  Dein Lieblingslied im Fokus
-                </h4>
+                <h4>Songs nach deinem Geschmack</h4>
                 <p>
-                  Statt stundenlang Noten zu pauken: Lerne die Songs, die dir wirklich gefallen. Das macht den
-                  Unterschied zwischen "Ich muss" und "Ich will".
+                  Wir suchen gemeinsam Lieder aus, auf die du wirklich Lust hast. Technik, Rhythmus und Theorie lernen
+                  wir direkt anhand der Stücke.
                 </p>
               </article>
 
               <article class="usp-card">
-                <h4>
-                  <span class="usp-icon" aria-hidden="true">&#10003;</span>
-                  Ohne Druck, mit Spaß
-                </h4>
+                <h4>Entspannte Atmosphäre</h4>
                 <p>
-                  Null Stress und kein Leistungsdruck. Wir feiern jeden Erfolg, egal wie klein, und lernen in einer
-                  entspannten Atmosphäre.
+                  Kein Leistungsdruck und keine Prüfungen. Jeder Fortschritt zählt, und wir nehmen uns für jedes Thema
+                  so viel Zeit, wie du brauchst.
                 </p>
               </article>
 
               <article class="usp-card">
-                <h4>
-                  <span class="usp-icon" aria-hidden="true">&#10003;</span>
-                  100% Flexibilität
-                </h4>
+                <h4>Flexible Terminabsprache</h4>
                 <p>
-                  Montagmorgen stressig? Urlaub geplant? Verschiebe einfach.
-                  <strong>Du bestimmst deine Lernzeiten</strong>, nicht wir.
+                  Wenn mal etwas dazwischenkommt oder ein Urlaub ansteht, verschieben wir den Termin unkompliziert nach
+                  Absprache.
                 </p>
               </article>
 
               <article class="usp-card">
-                <h4>
-                  <span class="usp-icon" aria-hidden="true">&#10003;</span>
-                  Erfahrung aus Unterricht und Praxis
-                </h4>
-                <p>Ich unterrichte mit viel Erfahrung aus der Praxis und hole dich genau da ab, wo du gerade stehst.</p>
+                <h4>Erfahrung aus der Praxis</h4>
+                <p>
+                  Aus über fünf Jahren Unterricht mit allen Altersgruppen weiß ich, worauf es am Anfang ankommt – und
+                  hole dich genau da ab, wo du gerade stehst.
+                </p>
               </article>
             </div>
             <div class="about-audience-card">
-              <h3>Für wen ich da bin</h3>
+              <h3>Für wen der Unterricht gedacht ist</h3>
               <p>
-                <strong>Kinder</strong>, <strong>Jugendliche</strong>, <strong>Erwachsene</strong> und
-                <strong>Rentner</strong>: <strong>Anfänger ohne jede Erfahrung</strong> und
-                <strong>Fortgeschrittene, die weiter wachsen wollen</strong>. Egal ob
-                <strong>Gitarre, Ukulele oder Bass</strong> – bei mir ist jeder willkommen.
+                Kinder, Jugendliche, Erwachsene und Senioren – vom kompletten Neuanfang bis zu Fortgeschrittenen, die
+                gezielt weiterkommen wollen. Egal ob Gitarre, Ukulele oder E-Bass.
               </p>
             </div>
             <div class="site-cta-card">
-              <h3>Die nächsten Schritte</h3>
-              <p>Bereit, deine musikalische Reise zu starten? Kein Problem:</p>
+              <h3>So starten wir</h3>
+              <p>Wenn du den Unterricht einfach mal unverbindlich ausprobieren möchtest:</p>
               <ol class="next-steps-list">
                 <li>
                   <span class="step-number" aria-hidden="true">1</span>
-                  <span><strong>Ruf an oder schreib eine Nachricht</strong> – unkompliziert und persönlich</span>
+                  <span><strong>Kurz melden</strong> – telefonisch oder über das Kontaktformular</span>
                 </li>
                 <li>
                   <span class="step-number" aria-hidden="true">2</span>
-                  <span><strong>Kostenlose Probestunde ausmachen</strong> – 30 Minuten, keine Verpflichtung</span>
+                  <span><strong>Kostenlose Probestunde vereinbaren</strong> – 30 Minuten zum Kennenlernen</span>
                 </li>
                 <li>
                   <span class="step-number" aria-hidden="true">3</span>
-                  <span><strong>Los geht's!</strong> – Dein erstes Lied wartet schon</span>
+                  <span><strong>Gemeinsam loslegen</strong> – wir schauen, was dir Spaß macht und wie es weitergehen kann</span>
                 </li>
               </ol>
               <ul class="actions">
                 <li>
-                  <a href="kontakt.html" class="button primary">Kontaktiere mich jetzt</a>
+                  <a href="kontakt.html" class="button primary">Kontakt aufnehmen</a>
                 </li>
               </ul>
             </div>
