@@ -159,57 +159,35 @@
         display: flex;
         flex-direction: column;
         background: #ffffff;
-        border-radius: 22px;
-        padding: 2rem;
-        border: 1px solid rgba(26, 26, 26, 0.08);
-        box-shadow: 0 8px 28px rgba(26, 26, 26, 0.055);
+        border-radius: 16px;
+        padding: 1.85rem;
+        border: 1px solid rgba(26, 26, 26, 0.09);
+        box-shadow: 0 3px 14px rgba(26, 26, 26, 0.035);
         overflow: hidden;
         transition:
-          transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-          box-shadow 0.28s ease,
-          border-color 0.28s ease;
-      }
-
-      .tariff-card::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 4px;
-        background: linear-gradient(90deg, #ff9f43 0%, #f2a65a 100%);
-      }
-
-      .tariff-card--flex::before {
-        background: linear-gradient(90deg, #e07a5f 0%, #ff9f43 100%);
+          box-shadow 0.22s ease,
+          border-color 0.22s ease;
       }
 
       .tariff-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 16px 38px rgba(26, 26, 26, 0.095);
-        border-color: rgba(255, 159, 67, 0.32);
+        box-shadow: 0 8px 24px rgba(26, 26, 26, 0.07);
+        border-color: rgba(217, 107, 47, 0.28);
       }
 
       .tariff-header {
-        margin-bottom: 1.35rem;
+        margin-bottom: 1.3rem;
       }
 
       .tariff-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.4rem;
-        padding: 0.32rem 0.85rem;
-        border-radius: 999px;
-        font-size: 0.78rem;
+        display: inline-block;
+        padding: 0;
+        border-radius: 0;
+        font-size: 0.76rem;
         font-weight: 700;
-        letter-spacing: 0.02em;
-        background: rgba(255, 159, 67, 0.14);
-        color: #b85d19;
-      }
-
-      .tariff-card--flex .tariff-badge {
-        background: rgba(224, 122, 95, 0.14);
-        color: #a84730;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        background: transparent;
+        color: #a85525;
       }
 
       .tariff-title {
@@ -777,7 +755,7 @@
             <h1>Meine Preise</h1>
           </header>
           <div class="content">
-            <p>Transparent, fair und flexibel – finde das passende Angebot für dich!</p>
+            <p>Transparente und faire Modelle – vom Monatsabo bis zur 10er-Karte</p>
           </div>
         </div>
       </section>
@@ -789,8 +767,8 @@
               <h2>Wähle deinen Unterricht</h2>
             </header>
             <p class="pricing-intro">
-              Ob regelmäßiger Monatsunterricht oder flexible 10er-Karte – bei mir findest du das passende Modell für
-              deine musikalischen Ziele.
+              Ob wöchentlicher Unterricht im Monatsabo oder flexible 10er-Karte – hier findest du alle Preise auf
+              einen Blick.
             </p>
 
             <div class="pricing-grid">
@@ -859,7 +837,7 @@
                 <div class="tariff-header">
                   <span class="tariff-badge">Ohne Bindung · 10 Einheiten</span>
                   <h3 class="tariff-title">10er-Karte</h3>
-                  <p class="tariff-subtitle">Maximale Flexibilität</p>
+                  <p class="tariff-subtitle">Flexibel ohne feste Bindung</p>
                 </div>
 
                 <div class="price-table-wrap">
@@ -932,7 +910,6 @@
                   />
                 </div>
                 <button type="button" onclick="checkLocation()" class="zone-search-btn">
-                  <span aria-hidden="true">📍</span>
                   Meinen Standort prüfen
                 </button>
               </div>
@@ -1119,7 +1096,7 @@
               }).addTo(map);
 
               heimservicePolygon.bindPopup(
-                '<strong style="color: #22c55e;">Sorglos Stadt</strong><br>✓ Standard-Tarif',
+                '<strong style="color: #22c55e;">Sorglos Stadt</strong><br>Standard-Tarif',
               );
 
               // Draw the orange zone
@@ -1148,7 +1125,7 @@
                 }),
               }).addTo(map);
               schoolMarker.bindPopup(
-                "<strong>🎵 Kleine Musikschule Karlsruhe</strong><br>Zentrale Lage<br><small>Tullastraße 82, 76131 Karlsruhe</small>",
+                "<strong>Kleine Musikschule Karlsruhe</strong><br>Zentrale Lage<br><small>Tullastraße 82, 76131 Karlsruhe</small>",
               );
 
               // Location checker function
@@ -1199,7 +1176,7 @@
                   resultDiv.style.background = "rgba(34, 197, 94, 0.11)";
                   resultDiv.style.border = "1px solid rgba(34, 197, 94, 0.35)";
                   resultDiv.innerHTML = `
-                    <strong style="color: #15803d;">✓ Sorglos Stadt</strong>
+                    <strong style="color: #15803d;">Sorglos Stadt</strong>
                     <p style="margin: 0.25rem 0 0;">Dein Standort liegt in <strong>Sorglos Stadt</strong>.</p>
                     ${formatRows("Preise", greenMonthly, greenTen)}
                   `;
@@ -1218,7 +1195,7 @@
                     60: greenTen[60] + 50,
                   };
                   resultDiv.innerHTML = `
-                    <strong style="color: #c2410c;">ℹ️ Sorglos Umgebung</strong>
+                    <strong style="color: #c2410c;">Sorglos Umgebung</strong>
                     <p style="margin: 0.25rem 0 0;">Dein Standort liegt in <strong>Sorglos Umgebung</strong>.</p>
                     ${formatRows("Preise", orangeMonthly, orangeTen, [45, 60])}
                   `;
@@ -1235,7 +1212,7 @@
                     60: Math.round((greenTen[60] + outsideSurcharge * tenCardLessons) * 100) / 100,
                   };
                   resultDiv.innerHTML = `
-                    <strong style="color: #b45309;">ℹ️ Individuelle Zone</strong>
+                    <strong style="color: #b45309;">Individuelle Zone</strong>
                     <p style="margin: 0.25rem 0 0;">Dein Standort liegt <strong>außerhalb von Sorglos Umgebung</strong>. Es sind nur 45 und 60 Minuten buchbar.</p>
                     ${formatRows("Ungefähre Preise", indivMonthly, indivTen, [45, 60])}
                     <p style="margin:0.65rem 0 0; color: rgba(26,26,26,0.72);"><small>Genauer Preis auf Anfrage.</small></p>
@@ -1333,8 +1310,8 @@
                 resultDiv.style.background = "rgba(255, 159, 67, 0.1)";
                 resultDiv.style.border = "1px solid rgba(255, 159, 67, 0.3)";
                 resultDiv.innerHTML = manualAddress
-                  ? "🔍 Prüfe eingegebene Adresse..."
-                  : "🔍 Ermittle deinen Standort...";
+                  ? "Prüfe eingegebene Adresse..."
+                  : "Ermittle deinen Standort...";
 
                 if (manualAddress) {
                   try {
@@ -1348,7 +1325,7 @@
                     if (!Array.isArray(data) || data.length === 0) {
                       resultDiv.style.background = "rgba(239, 68, 68, 0.1)";
                       resultDiv.style.border = "1px solid rgba(239, 68, 68, 0.35)";
-                      resultDiv.innerHTML = "❌ Adresse nicht gefunden. Bitte überprüfe die Eingabe.";
+                      resultDiv.innerHTML = "Adresse nicht gefunden. Bitte überprüfe die Eingabe.";
                       return;
                     }
 
@@ -1360,7 +1337,7 @@
                   } catch (error) {
                     resultDiv.style.background = "rgba(239, 68, 68, 0.1)";
                     resultDiv.style.border = "1px solid rgba(239, 68, 68, 0.35)";
-                    resultDiv.innerHTML = "❌ Fehler bei der Adresssuche. Bitte versuche es erneut.";
+                    resultDiv.innerHTML = "Fehler bei der Adresssuche. Bitte versuche es erneut.";
                     return;
                   }
                 }
@@ -1369,7 +1346,7 @@
                 if (!navigator.geolocation) {
                   resultDiv.style.background = "rgba(239, 68, 68, 0.1)";
                   resultDiv.style.border = "1px solid rgba(239, 68, 68, 0.35)";
-                  resultDiv.innerHTML = "❌ Dein Browser unterstützt keine Standortermittlung.";
+                  resultDiv.innerHTML = "Dein Browser unterstützt keine Standortermittlung.";
                   return;
                 }
 
@@ -1391,7 +1368,7 @@
                     } catch (error) {
                       resultDiv.style.background = "rgba(239, 68, 68, 0.1)";
                       resultDiv.style.border = "1px solid rgba(239, 68, 68, 0.35)";
-                      resultDiv.innerHTML = "❌ Fehler beim Ermitteln der Adresse. Bitte versuche es erneut.";
+                      resultDiv.innerHTML = "Fehler beim Ermitteln der Adresse. Bitte versuche es erneut.";
                     }
                   },
                   function (error) {
@@ -1399,7 +1376,7 @@
                     resultDiv.style.background = "rgba(239, 68, 68, 0.1)";
                     resultDiv.style.border = "1px solid rgba(239, 68, 68, 0.35)";
 
-                    let errorMessage = "❌ ";
+                    let errorMessage = "";
                     switch (error.code) {
                       case error.PERMISSION_DENIED:
                         errorMessage +=

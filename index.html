@@ -191,7 +191,23 @@
   </noscript>
   <style>
     #banner:after {
-      background-color: rgba(253, 250, 246, 0.72) !important;
+      background: linear-gradient(
+        95deg,
+        rgba(253, 250, 246, 0.92) 0%,
+        rgba(253, 250, 246, 0.76) 46%,
+        rgba(253, 250, 246, 0.22) 100%
+      ) !important;
+    }
+
+    @media (max-width: 736px) {
+      #banner:after {
+        background: linear-gradient(
+          180deg,
+          rgba(253, 250, 246, 0.88) 0%,
+          rgba(253, 250, 246, 0.78) 65%,
+          rgba(253, 250, 246, 0.55) 100%
+        ) !important;
+      }
     }
 
     body.is-preload #banner:after {
@@ -376,11 +392,11 @@
       }
     }
 
-    /* Smooth Cards for Features & Blog Preview on Homepage (matching preise.html) */
+    /* Clean cards for Features & Blog Preview on Homepage */
     .features-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.5rem;
+      gap: 1.4rem;
     }
 
     .feature-card,
@@ -388,66 +404,34 @@
       position: relative;
       overflow: hidden;
       background: #ffffff;
-      border-radius: 22px;
-      padding: 1.75rem 1.85rem;
-      border: 1px solid rgba(26, 26, 26, 0.08);
-      box-shadow: 0 8px 28px rgba(26, 26, 26, 0.055);
+      border-radius: 14px;
+      padding: 1.65rem 1.75rem;
+      border: 1px solid rgba(26, 26, 26, 0.09);
+      box-shadow: 0 3px 14px rgba(26, 26, 26, 0.035);
       transition:
-        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.28s ease,
-        border-color 0.28s ease;
-    }
-
-    .feature-card::before,
-    .home-blog-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, #ff9f43, #f2a65a);
-    }
-
-    .feature-card:nth-child(2)::before,
-    .home-blog-card:nth-child(1)::before {
-      background: linear-gradient(90deg, #8d82c4, #a99fe0);
-    }
-
-    .feature-card:nth-child(3)::before,
-    .home-blog-card:nth-child(2)::before {
-      background: linear-gradient(90deg, #e07a5f, #f28482);
-    }
-
-    .feature-card:nth-child(4)::before,
-    .home-blog-card:nth-child(3)::before {
-      background: linear-gradient(90deg, #6bc5b6, #87c5a4);
-    }
-
-    .home-blog-card:nth-child(4)::before {
-      background: linear-gradient(90deg, #ff9f43, #ffd166);
+        box-shadow 0.22s ease,
+        border-color 0.22s ease;
     }
 
     .feature-card {
       display: flex;
       align-items: flex-start;
-      gap: 1.2rem;
+      gap: 1.15rem;
       text-align: left;
     }
 
     .feature-card:hover,
     .home-blog-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 16px 38px rgba(26, 26, 26, 0.095);
-      border-color: rgba(255, 159, 67, 0.32);
+      box-shadow: 0 8px 24px rgba(26, 26, 26, 0.07);
+      border-color: rgba(217, 107, 47, 0.28);
     }
 
     .feature-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: rgba(255, 159, 67, 0.14);
-      color: #c8621a;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: #f6f0e8;
+      color: #a85525;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -457,24 +441,9 @@
     }
 
     .feature-icon svg {
-      width: 22px;
-      height: 22px;
+      width: 21px;
+      height: 21px;
       display: block;
-    }
-
-    .feature-card:nth-child(2) .feature-icon {
-      background: rgba(141, 130, 196, 0.15);
-      color: #5b4fa0;
-    }
-
-    .feature-card:nth-child(3) .feature-icon {
-      background: rgba(236, 141, 129, 0.16);
-      color: #b54d33;
-    }
-
-    .feature-card:nth-child(4) .feature-icon {
-      background: rgba(107, 197, 182, 0.16);
-      color: #217366;
     }
 
     .feature-card-content {
@@ -484,7 +453,7 @@
     .feature-card h3,
     .home-blog-card h3 {
       color: #1a1a1a;
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       margin: 0 0 0.45rem;
       letter-spacing: -0.015em;
       font-weight: 700;
@@ -506,31 +475,15 @@
     }
 
     .home-card-badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.26rem 0.78rem;
-      border-radius: 999px;
-      font-size: 0.76rem;
+      display: inline-block;
+      padding: 0;
+      font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: 0.02em;
-      margin-bottom: 0.7rem;
-      background: rgba(141, 130, 196, 0.15);
-      color: #5b4fa0;
-    }
-
-    .home-blog-card:nth-child(2) .home-card-badge {
-      background: rgba(224, 122, 95, 0.14);
-      color: #a84730;
-    }
-
-    .home-blog-card:nth-child(3) .home-card-badge {
-      background: rgba(107, 197, 182, 0.16);
-      color: #217366;
-    }
-
-    .home-blog-card:nth-child(4) .home-card-badge {
-      background: rgba(255, 159, 67, 0.16);
-      color: #b85d19;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.45rem;
+      background: transparent;
+      color: #a85525;
     }
 
     .home-blog-card p {
@@ -544,20 +497,19 @@
     @media (max-width: 736px) {
       .features-grid {
         grid-template-columns: 1fr;
-        gap: 1.1rem;
+        gap: 1.05rem;
       }
 
       .feature-card,
       .home-blog-card {
         padding: 1.35rem 1.25rem;
-        border-radius: 18px;
+        border-radius: 12px;
       }
 
       .feature-icon {
-        width: 44px;
-        height: 44px;
-        border-radius: 12px;
-        font-size: 1.35rem;
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
       }
     }
   </style>
@@ -598,15 +550,11 @@
         class="hero-bg-image"
         style="
           position: absolute;
-          top: -10px;
-          left: -10px;
-          right: -10px;
-          bottom: -10px;
+          inset: 0;
           background-image: url('images/IMG_2503.jpg');
           background-size: cover;
-          background-position: 62% 82%;
-          filter: blur(3px);
-          opacity: 0.9;
+          background-position: 62% 72%;
+          opacity: 1;
           z-index: 0;
         "
       ></div>
@@ -713,7 +661,7 @@
           </video>
           <header class="major">
             <h3><a href="kontakt.html" class="link">Kontakt</a></h3>
-            <p>Jetzt kostenlose Probestunde sichern.</p>
+            <p>Unverbindlich anfragen und Probestunde vereinbaren.</p>
           </header>
         </article>
       </section>
@@ -723,9 +671,9 @@
         <div class="inner">
           <div class="section-intro">
             <header class="major">
-              <h2>Warum an der Kleinen Musikschule?</h2>
+              <h2>So läuft der Unterricht bei mir</h2>
             </header>
-            <p>Unterricht kommt zu dir · Dein Lieblingslied · Kein Druck · 100 % flexibel</p>
+            <p>Persönlicher Einzelunterricht in Karlsruhe – direkt bei dir zuhause, bei mir vor Ort oder online.</p>
           </div>
 
           <div class="features-grid">
@@ -740,8 +688,8 @@
               <div class="feature-card-content">
                 <h3>Unterricht zuhause</h3>
                 <p>
-                  Der Unterricht findet direkt bei dir zu Hause statt, oder du kommst zu uns. Keine langen
-                  Anfahrtswege, kein Stress.
+                  Ich komme für den Unterricht direkt zu dir nach Hause – oder du kommst zu mir in die Tullastraße. So
+                  sparst du dir den Weg und lernst in vertrauter Umgebung.
                 </p>
               </div>
             </article>
@@ -754,8 +702,11 @@
                 </svg>
               </div>
               <div class="feature-card-content">
-                <h3>Deine Lieblingssongs</h3>
-                <p>Statt starrem Noten-Drill: Wir spielen genau die Lieder, die du wirklich lernen willst!</p>
+                <h3>Songs, die du magst</h3>
+                <p>
+                  Wir arbeiten an Stücken und Musikrichtungen, die dich wirklich interessieren – Technik und Theorie
+                  fließen dabei ganz natürlich mit ein.
+                </p>
               </div>
             </article>
             <article class="feature-card">
@@ -766,8 +717,11 @@
                 </svg>
               </div>
               <div class="feature-card-content">
-                <h3>Dein Tempo</h3>
-                <p>Jeder lernt unterschiedlich. Du bestimmst das Tempo – wir passen uns flexibel an dich an.</p>
+                <h3>In deinem Tempo</h3>
+                <p>
+                  Jeder lernt anders. Ich richte den Unterricht nach deinem Alltag und deinen Zielen aus, ohne festen
+                  Lehrplan-Zwang.
+                </p>
               </div>
             </article>
             <article class="feature-card">
@@ -780,15 +734,18 @@
                 </svg>
               </div>
               <div class="feature-card-content">
-                <h3>Spaß statt Stress</h3>
-                <p>Kein Druck, keine strengen Prüfungen. Hier macht Musik einfach richtig Freude!</p>
+                <h3>Ohne Leistungsdruck</h3>
+                <p>
+                  Es gibt keine Prüfungen und keinen Stress. Wichtig ist, dass du dich wohlfühlst und mit Freude bei
+                  der Sache bleibst.
+                </p>
               </div>
             </article>
           </div>
 
           <ul class="actions" style="margin-top: 2.25rem; justify-content: center">
             <li>
-              <a href="kontakt.html" class="button primary next">Kostenlose Probestunde buchen</a>
+              <a href="kontakt.html" class="button primary next">Kostenlose Probestunde vereinbaren</a>
             </li>
           </ul>
         </div>
@@ -801,16 +758,15 @@
             <header class="major">
               <h2>Neuigkeiten & Tipps</h2>
             </header>
-            <p>Spannende Artikel, hilfreiche Tipps und unterhaltsame Quizzes rund um das Thema Musiklernen.</p>
+            <p>Artikel, Übetipps und kleine Hilfsmittel rund um Gitarre, Ukulele, Bass und Musiktheorie.</p>
           </div>
 
           <div class="features-grid home-blog-grid">
             <article class="home-blog-card">
-              <span class="home-card-badge">Motivation</span>
+              <span class="home-card-badge">Üben</span>
               <h3>10 Tipps zum Dranbleiben</h3>
               <p>
-                Motivationstief? Mit diesen 10 erprobten Tipps bleibst du beim Musiklernen am Ball! Erfahre, wie du
-                mit cleveren Routinen langfristig motiviert bleibst.
+                Zehn praktische Ansätze für mehr Routine und Motivation, wenn beim Üben mal die Luft raus ist.
               </p>
               <ul class="actions">
                 <li><a href="blog/10-tipps-zum-dranbleiben.html" class="button small next">Zum Beitrag</a></li>
@@ -820,8 +776,8 @@
               <span class="home-card-badge">Quiz</span>
               <h3>Welcher Typ von Musiker bin ich?</h3>
               <p>
-                Mach mein Quiz und finde heraus, ob du ein kreativer Improvisator, strukturierter Perfektionist oder
-                vielseitiger Allrounder bist.
+                Ein kurzes Quiz rund um Spielstil und Vorlieben – einfach zum Ausprobieren, egal ob mit Gitarre,
+                Ukulele oder Bass.
               </p>
               <ul class="actions">
                 <li><a href="blog/quiz-musiker.html" class="button small next">Quiz starten</a></li>
@@ -831,8 +787,7 @@
               <span class="home-card-badge">Interaktiv</span>
               <h3>Gitarren-Akkorde Übersicht</h3>
               <p>
-                Finde jeden Gitarren-Akkord sofort. Mit unserem interaktiven Griffbrett siehst du sofort, wo du deine
-                Finger platzieren musst.
+                Die wichtigsten Gitarren-Akkorde auf einem interaktiven Griffbrett zum schnellen Nachschauen und Üben.
               </p>
               <ul class="actions">
                 <li><a href="blog/gitarren-akkorde-ubersicht.html" class="button small next">Zu den Akkorden</a></li>
@@ -842,8 +797,8 @@
               <span class="home-card-badge">Interaktiv</span>
               <h3>Skalen &amp; Tonleitern (Interaktiv)</h3>
               <p>
-                Lerne alle wichtigen Skalen wie die Pentatonik auf dem ganzen Griffbrett. Inklusive farblicher
-                Markierung der Lagen (CAGED-System).
+                Wichtige Tonleitern wie Pentatonik, Dur und Moll auf dem ganzen Griffbrett – inklusive Lagen nach dem
+                CAGED-System.
               </p>
               <ul class="actions">
                 <li><a href="blog/gitarren-skalen-ubersicht.html" class="button small next">Zu den Skalen</a></li>

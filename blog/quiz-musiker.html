@@ -645,7 +645,7 @@
             <div class="quiz-container">
               <!-- Start Screen -->
               <div id="quiz-start" class="quiz-start">
-                <h1>🎵 Was für ein Musiker wäre ich gerne? 🎵</h1>
+                <h1>Was für ein Musiker wäre ich gerne?</h1>
                 <p>Wähle zuerst dein Instrument und beantworte danach 10 kurze Fragen zu deinem Musik‑Charakter.</p>
                 <button class="btn-start" onclick="showInstrumentStep()">Quiz starten</button>
               </div>
@@ -829,7 +829,6 @@
       const instruments = {
         gitarre: {
           name: "Jazz‑Gitarren‑Virtuose",
-          icon: "🎸",
           description:
             "Du hast Gefühl, Technik und musikalische Neugier – perfekte Zutaten für virtuoses Gitarrenspiel. Von geschmackvollen Akkorden bis zu eleganten Läufen: dein Sound erzählt Geschichten.",
           color: "linear-gradient(135deg, #ff9f43 0%, #e07a5f 100%)",
@@ -837,7 +836,6 @@
         },
         ukulele: {
           name: "Ukulele‑Sonnenschein",
-          icon: "🎵",
           description:
             "Locker, leicht und immer positiv: Mit der Ukulele bringst du Wärme und gute Laune. Dein Stil: melodisch, entspannt und immer ein Lächeln.",
           color: "linear-gradient(135deg, #ffb16b 0%, #f39c12 100%)",
@@ -845,7 +843,6 @@
         },
         bass: {
           name: "Bass‑Slap‑König",
-          icon: "🎸",
           description:
             "Groove im Blut und ein knackiger Anschlag: Du liebst es, Linien zu formen und mit Slaps und Ghost Notes den Raum zum Schwingen zu bringen.",
           color: "linear-gradient(135deg, #ffcc80 0%, #e67e22 100%)",
@@ -975,7 +972,6 @@
 
         resultContainer.innerHTML = `
           <div class="result-card" style="background: ${meta.color}">
-            <div class="result-icon">${meta.icon}</div>
             <h2 class="result-title">Dein Musik‑Typ: ${persona.title}</h2>
             <p class="result-description">${persona.desc}</p>
             <div class="result-actions">

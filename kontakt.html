@@ -255,7 +255,7 @@
             <h1>Kontakt & Probestunde</h1>
           </header>
           <div class="content">
-            <p>Unverbindlich anfragen &amp; Probestunde sichern</p>
+            <p>Unverbindlich anfragen &amp; Probestunde vereinbaren</p>
           </div>
         </div>
       </section>
@@ -313,7 +313,7 @@
                       onclick="shareLocation()"
                       style="width: 100%; gap: 0.45em"
                     >
-                      📍 Standort teilen (optional)
+                      Standort teilen (optional)
                     </button>
                     <small
                       id="locationStatus"
@@ -438,12 +438,12 @@
 
           if (response.ok) {
             // Show success popup
-            showPopup("✓ Vielen Dank für deine Nachricht!", "Ich melde mich schnellstmöglich bei dir.", "success");
+            showPopup("Vielen Dank für deine Nachricht!", "Ich melde mich schnellstmöglich bei dir.", "success");
             form.reset();
           } else {
             // Show error popup
             showPopup(
-              "⚠ Fehler beim Senden",
+              "Fehler beim Senden",
               "Bitte versuche es erneut oder kontaktiere mich direkt per E-Mail.",
               "error",
             );
@@ -451,7 +451,7 @@
         } catch (error) {
           // Show error popup
           showPopup(
-            "⚠ Fehler beim Senden",
+            "Fehler beim Senden",
             "Bitte versuche es erneut oder kontaktiere mich direkt per E-Mail.",
             "error",
           );
@@ -552,7 +552,7 @@
         }
 
         const originalText = button.textContent;
-        button.textContent = "⏳ Ermittle Standort...";
+        button.textContent = "Ermittle Standort...";
         button.disabled = true;
         statusDiv.textContent = "";
 
@@ -571,16 +571,16 @@
 
               locationInput.value = address;
               coordinatesInput.value = `${lat},${lon}`;
-              statusDiv.textContent = "✓ Standort erfasst";
+              statusDiv.textContent = "Standort erfasst";
               statusDiv.style.color = "#ff9f43";
-              button.textContent = "✓ Standort erhalten";
+              button.textContent = "Standort erhalten";
               button.disabled = false;
             } catch (error) {
               locationInput.value = `Koordinaten: ${lat.toFixed(6)}, ${lon.toFixed(6)}`;
               coordinatesInput.value = `${lat},${lon}`;
-              statusDiv.textContent = "✓ Koordinaten erfasst";
+              statusDiv.textContent = "Koordinaten erfasst";
               statusDiv.style.color = "#ff9f43";
-              button.textContent = "✓ Standort erhalten";
+              button.textContent = "Standort erhalten";
               button.disabled = false;
             }
           },
