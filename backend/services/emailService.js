@@ -18,6 +18,7 @@ function getResendClient() {
 }
 
 const DEFAULT_SCHOOL_EMAIL = "alex@kleine-musikschule.de";
+const TEST_EMAIL_RECIPIENT = "alexfloeter@gmail.com";
 
 function normalizeSchoolEmail(value) {
   if (!value) return DEFAULT_SCHOOL_EMAIL;
@@ -79,4 +80,5 @@ module.exports = {
   MAIL_TO,
   MAIL_FROM,
   MAIL_REPLY_TO,
+  TEST_EMAIL_RECIPIENT,
 };

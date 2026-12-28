@@ -16,6 +16,10 @@ function isValidEmail(email) {
   return typeof email === "string" && email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
+function isTestEmail(email) {
+  return typeof email === "string" && /@test\.de$/i.test(email.trim());
+}
+
 function escapeHtml(value) {
   return String(value ?? "")
     .replace(/&/g, "&amp;")
@@ -33,6 +37,7 @@ module.exports = {
   sanitizeText,
   sanitizeSingleLine,
   isValidEmail,
+  isTestEmail,
   escapeHtml,
   sanitizeTelHref,
 };

@@ -424,6 +424,126 @@
       background-color: #ffb16b;
       border-color: #ffb16b;
     }
+
+    /* Live participant counter for Pfinztal courses */
+    .course-capacity-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-top: 0.75rem;
+    }
+
+    .course-capacity-card {
+      background: #fdfaf6;
+      border: 1px solid rgba(26, 26, 26, 0.1);
+      border-radius: 12px;
+      padding: 0.95rem 1.05rem;
+    }
+
+    .course-capacity-card.is-full {
+      background: #fef2f2;
+      border-color: rgba(185, 28, 28, 0.25);
+    }
+
+    .course-capacity-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: #1a1a1a;
+      margin-bottom: 0.3rem;
+    }
+
+    .course-capacity-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+      color: rgba(26, 26, 26, 0.78);
+      margin-bottom: 0.5rem;
+    }
+
+    .course-capacity-status {
+      font-weight: 700;
+      color: #166534;
+    }
+
+    .course-capacity-status.is-low {
+      color: #b45309;
+    }
+
+    .course-capacity-status.is-full {
+      color: #b91c1c;
+    }
+
+    .course-capacity-bar {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(26, 26, 26, 0.09);
+      overflow: hidden;
+    }
+
+    .course-capacity-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: #22c55e;
+      transition: width 0.35s ease, background-color 0.25s ease;
+    }
+
+    .course-capacity-bar-fill.is-low {
+      background: #f59e0b;
+    }
+
+    .course-capacity-bar-fill.is-full {
+      background: #dc2626;
+    }
+
+    .course-slot-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-top: 0.5rem;
+    }
+
+    .course-slot-option {
+      background: #ffffff;
+      border: 1px solid rgba(26, 26, 26, 0.12);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+    }
+
+    .course-slot-option.is-full {
+      opacity: 0.65;
+      background: #fafafa;
+    }
+
+    .course-slot-option label {
+      margin-bottom: 0.2rem !important;
+    }
+
+    .course-slot-counter {
+      display: block;
+      margin-left: 2.35em;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: rgba(26, 26, 26, 0.72);
+    }
+
+    .course-slot-counter.is-low {
+      color: #b45309;
+    }
+
+    .course-slot-counter.is-full {
+      color: #b91c1c;
+    }
+
+    @media (max-width: 736px) {
+      .course-capacity-grid,
+      .course-slot-options {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
   <noscript>
     <link href="assets/css/noscript.css?v=20261127" rel="stylesheet" />
@@ -542,11 +662,33 @@
                 <h4>Gruppengröße &amp; Dauer</h4>
                 <p>
                   Der Kurs findet in kleinen, überschaubaren Gruppen von
-                  <strong>5 bis 7 Kindern</strong>
+                  <strong>maximal 7 Kindern pro Kurs</strong>
                   statt. Eine Kurseinheit dauert
                   <strong>ca. 40 Minuten (± 5 Minuten)</strong>
                   .
                 </p>
+                <div class="course-capacity-grid" id="pfinztalCapacityOverview" aria-live="polite">
+                  <div class="course-capacity-card" data-capacity-card="kurs1">
+                    <div class="course-capacity-title">Kurs 1 (15:00 - 15:40 Uhr)</div>
+                    <div class="course-capacity-meta">
+                      <span data-capacity-count="kurs1">Plätze werden geladen...</span>
+                      <span class="course-capacity-status" data-capacity-status="kurs1"></span>
+                    </div>
+                    <div class="course-capacity-bar">
+                      <div class="course-capacity-bar-fill" data-capacity-bar="kurs1"></div>
+                    </div>
+                  </div>
+                  <div class="course-capacity-card" data-capacity-card="kurs2">
+                    <div class="course-capacity-title">Kurs 2 (15:45 - 16:25 Uhr)</div>
+                    <div class="course-capacity-meta">
+                      <span data-capacity-count="kurs2">Plätze werden geladen...</span>
+                      <span class="course-capacity-status" data-capacity-status="kurs2"></span>
+                    </div>
+                    <div class="course-capacity-bar">
+                      <div class="course-capacity-bar-fill" data-capacity-bar="kurs2"></div>
+                    </div>
+                  </div>
+                </div>
               </div>
               <div class="course-info-section">
                 <h4>Kosten</h4>
@@ -623,16 +765,18 @@
               </div>
               <div class="field">
                 <label>Gewünschte Kurszeit *</label>
-                <div style="display: flex; gap: 2rem; flex-wrap: wrap; margin-top: 0.5rem">
-                  <div>
+                <div class="course-slot-options">
+                  <div class="course-slot-option" data-slot-option="kurs1">
                     <input checked="" disabled="" id="kurszeit_1" name="Kurszeit" required="" type="radio"
                       value="Kurs 1 (15:00 - 15:40 Uhr)" />
                     <label for="kurszeit_1">Kurs 1 (15:00 - 15:40 Uhr)</label>
+                    <span class="course-slot-counter" data-slot-counter="kurs1">Plätze werden geladen...</span>
                   </div>
-                  <div>
+                  <div class="course-slot-option" data-slot-option="kurs2">
                     <input disabled="" id="kurszeit_2" name="Kurszeit" required="" type="radio"
                       value="Kurs 2 (15:45 - 16:25 Uhr)" />
                     <label for="kurszeit_2">Kurs 2 (15:45 - 16:25 Uhr)</label>
+                    <span class="course-slot-counter" data-slot-counter="kurs2">Plätze werden geladen...</span>
                   </div>
                 </div>
               </div>
@@ -725,10 +869,8 @@
   <script defer="" src="assets/js/main.js?v=20261208-16"></script>
   <script defer="" src="assets/js/cookie-consent.js?v=20261127"></script>
   <script>
-    // Wake up the backend server (Render Cold Start) as soon as the page loads
-    fetch("https://noreply-email.onrender.com/api/health").catch(() => { });
-  </script>
-  <script>
+    const API_BASE_URL = "https://noreply-email.onrender.com";
+
     function showFormPopup(title, message, type) {
       const overlay = document.createElement("div");
       overlay.className = "form-popup-overlay";
@@ -774,32 +916,183 @@
     }
 
     const registrationForm = document.getElementById("registrationForm");
+    const emailInput = document.getElementById("email");
     const REGISTRATION_OPEN_AT = new Date("2027-01-01T00:00:00+01:00").getTime();
+    const URL_TEST_MODE = new URLSearchParams(window.location.search).get("test") === "1";
 
-    function syncRegistrationAvailability() {
-      const isOpen = Date.now() >= REGISTRATION_OPEN_AT;
-      const notice = document.getElementById("registrationNotice");
-      const submitBtn = registrationForm.querySelector('input[type="submit"]');
+    let latestAvailability = null;
 
-      if (isOpen) {
-        registrationForm.querySelectorAll("input, textarea, select, button").forEach((el) => {
-          if (el.dataset.keepDisabled === "true") return;
-          el.disabled = false;
+    function isTestEmailAddress(value) {
+      return typeof value === "string" && /@test\.de$/i.test(value.trim());
+    }
+
+    function getCourseById(id) {
+      if (!latestAvailability || !Array.isArray(latestAvailability.courses)) return null;
+      return latestAvailability.courses.find((c) => c.id === id) || null;
+    }
+
+    function formatRemainingLabel(course) {
+      if (course.isFull || course.remaining <= 0) {
+        return "Ausgebucht";
+      }
+      if (course.remaining === 1) {
+        return "Noch 1 Platz frei";
+      }
+      return `Noch ${course.remaining} Plätze frei`;
+    }
+
+    function renderPfinztalAvailability(availability) {
+      if (!availability || !Array.isArray(availability.courses)) return;
+      latestAvailability = availability;
+
+      availability.courses.forEach((course) => {
+        const isLow = !course.isFull && course.remaining <= 2;
+        const pct = Math.min(100, Math.round((course.booked / course.max) * 100));
+        const statusText = formatRemainingLabel(course);
+
+        const card = document.querySelector(`[data-capacity-card="${course.id}"]`);
+        const countEl = document.querySelector(`[data-capacity-count="${course.id}"]`);
+        const statusEl = document.querySelector(`[data-capacity-status="${course.id}"]`);
+        const barEl = document.querySelector(`[data-capacity-bar="${course.id}"]`);
+        const slotOption = document.querySelector(`[data-slot-option="${course.id}"]`);
+        const slotCounter = document.querySelector(`[data-slot-counter="${course.id}"]`);
+
+        if (card) card.classList.toggle("is-full", course.isFull);
+        if (countEl) countEl.textContent = `${course.booked} / ${course.max} belegt`;
+        if (statusEl) {
+          statusEl.textContent = statusText;
+          statusEl.classList.toggle("is-low", isLow);
+          statusEl.classList.toggle("is-full", course.isFull);
+        }
+        if (barEl) {
+          barEl.style.width = `${pct}%`;
+          barEl.classList.toggle("is-low", isLow);
+          barEl.classList.toggle("is-full", course.isFull);
+        }
+        if (slotOption) slotOption.classList.toggle("is-full", course.isFull);
+        if (slotCounter) {
+          slotCounter.textContent = `${course.booked} / ${course.max} belegt · ${statusText}`;
+          slotCounter.classList.toggle("is-low", isLow);
+          slotCounter.classList.toggle("is-full", course.isFull);
+        }
+      });
+
+      syncRegistrationAvailability();
+    }
+
+    function renderAvailabilityUnavailable() {
+      ["kurs1", "kurs2"].forEach((id) => {
+        const countEl = document.querySelector(`[data-capacity-count="${id}"]`);
+        const slotCounter = document.querySelector(`[data-slot-counter="${id}"]`);
+        if (countEl) countEl.textContent = "Max. 7 Teilnehmer (Status wird beim Senden geprüft)";
+        if (slotCounter) slotCounter.textContent = "Max. 7 Plätze pro Kurs";
+      });
+    }
+
+    async function loadPfinztalAvailability(retryCount = 0) {
+      try {
+        const response = await fetch(`${API_BASE_URL}/api/kursanmeldung/pfinztal/status`, {
+          cache: "no-store",
         });
-        if (submitBtn) submitBtn.value = "Verbindliche Anmeldung senden";
-        if (notice) {
-          notice.innerHTML =
-            "<strong>Wichtiger Hinweis:</strong> Der Anmeldeschluss für diesen Kurs ist am 11. Januar um 0:00 Uhr.";
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+        if (data && Array.isArray(data.courses)) {
+          renderPfinztalAvailability(data);
+          return;
+        }
+        throw new Error("Ungültige Antwort");
+      } catch (_error) {
+        if (retryCount < 2) {
+          setTimeout(() => loadPfinztalAvailability(retryCount + 1), 3500);
+        } else {
+          renderAvailabilityUnavailable();
         }
       }
     }
 
+    function syncRegistrationAvailability() {
+      const isOpen = Date.now() >= REGISTRATION_OPEN_AT;
+      const canUseForm = isOpen || URL_TEST_MODE;
+      const usingTestEmail = isTestEmailAddress(emailInput ? emailInput.value : "");
+      const notice = document.getElementById("registrationNotice");
+      const submitBtn = registrationForm.querySelector('input[type="submit"]');
+      const radio1 = document.getElementById("kurszeit_1");
+      const radio2 = document.getElementById("kurszeit_2");
+
+      const kurs1 = getCourseById("kurs1");
+      const kurs2 = getCourseById("kurs2");
+      const kurs1Full = Boolean(kurs1 && kurs1.isFull);
+      const kurs2Full = Boolean(kurs2 && kurs2.isFull);
+      const allFull = kurs1Full && kurs2Full;
+
+      if (!canUseForm) {
+        return;
+      }
+
+      registrationForm.querySelectorAll("input, textarea, select, button").forEach((el) => {
+        if (el.dataset.keepDisabled === "true") return;
+        el.disabled = false;
+      });
+
+      if (!usingTestEmail) {
+        if (radio1) radio1.disabled = kurs1Full;
+        if (radio2) radio2.disabled = kurs2Full;
+
+        if (radio1 && radio2) {
+          if (radio1.checked && kurs1Full && !kurs2Full) {
+            radio2.checked = true;
+          } else if (radio2.checked && kurs2Full && !kurs1Full) {
+            radio1.checked = true;
+          }
+        }
+      }
+
+      if (!isOpen && URL_TEST_MODE) {
+        if (submitBtn) submitBtn.value = "Test-Anmeldung senden";
+        if (notice) {
+          notice.innerHTML =
+            "<strong>Testmodus aktiv:</strong> Vor dem 01.01.2027 sind nur Test-Anmeldungen mit einer <strong>@test.de</strong>-E-Mail-Adresse möglich. Die Test-E-Mail geht an alexfloeter@gmail.com und verändert keine Counter.";
+        }
+        return;
+      }
+
+      if (allFull && !usingTestEmail) {
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.value = "Alle Kurse ausgebucht";
+        }
+        if (notice) {
+          notice.innerHTML =
+            '<strong>Hinweis:</strong> Beide Kurse in Pfinztal sind aktuell ausgebucht (je 7 von 7 Plätzen belegt). Bei Fragen oder für die Warteliste schreibe mir gerne an <a href="mailto:alex@kleine-musikschule.de">alex@kleine-musikschule.de</a>.';
+        }
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.value = usingTestEmail ? "Test-E-Mail senden" : "Verbindliche Anmeldung senden";
+      }
+      if (notice) {
+        notice.innerHTML =
+          "<strong>Wichtiger Hinweis:</strong> Der Anmeldeschluss für diesen Kurs ist am 11. Januar um 0:00 Uhr.";
+      }
+    }
+
+    if (emailInput) {
+      emailInput.addEventListener("input", syncRegistrationAvailability);
+    }
+
     syncRegistrationAvailability();
+    loadPfinztalAvailability();
 
     registrationForm.addEventListener("submit", async function (e) {
       e.preventDefault();
 
-      if (Date.now() < REGISTRATION_OPEN_AT) {
+      const form = e.target;
+      const enteredEmail = emailInput ? emailInput.value.trim() : "";
+      const isTest = isTestEmailAddress(enteredEmail);
+
+      if (Date.now() < REGISTRATION_OPEN_AT && !isTest) {
         showFormPopup(
           "Anmeldung noch nicht offen",
           "Die Anmeldung für den Musikkurs in Pfinztal ist erst ab dem 01.01.2027 geöffnet.",
@@ -808,7 +1101,12 @@
         return;
       }
 
-      const form = e.target;
+      const selectedRadio = form.querySelector('input[name="Kurszeit"]:checked');
+      if (!selectedRadio) {
+        showFormPopup("Bitte Kurszeit wählen", "Bitte wähle eine verfügbare Kurszeit aus.", "error");
+        return;
+      }
+
       const submitButton = form.querySelector('input[type="submit"]');
       const originalButtonValue = submitButton.value;
 
@@ -826,7 +1124,7 @@
         data["Datenschutz akzeptiert"] = form.elements["datenschutz"].checked;
 
         // Primary: Send to backend
-        const response = await fetch("https://noreply-email.onrender.com/api/kursanmeldung", {
+        const response = await fetch(`${API_BASE_URL}/api/kursanmeldung`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -835,20 +1133,38 @@
           body: JSON.stringify(data),
         });
 
+        const resData = await response.json().catch(() => ({}));
+
+        if (resData.availability) {
+          renderPfinztalAvailability(resData.availability);
+        }
+
         if (response.ok) {
-          showFormPopup(
-            "Erfolgreich angemeldet!",
-            'Vielen Dank! Die Anmeldung wurde erfolgreich gesendet. Du solltest in Kürze eine Bestätigungs-E-Mail mit allen Kontodaten erhalten. Falls es dabei Probleme gibt, wende dich einfach an <a href="mailto:alex@kleine-musikschule.de">alex@kleine-musikschule.de</a>.',
-            "success",
-          );
-          form.reset();
+          if (resData.testMode) {
+            showFormPopup(
+              "Test-E-Mail versendet",
+              resData.message ||
+                "Eine Test-E-Mail wurde an alexfloeter@gmail.com versendet. Es wurden keine Counter verändert.",
+              "success",
+            );
+          } else {
+            showFormPopup(
+              "Erfolgreich angemeldet!",
+              'Vielen Dank! Die Anmeldung wurde erfolgreich gesendet. Du solltest in Kürze eine Bestätigungs-E-Mail mit allen Kontodaten erhalten. Falls es dabei Probleme gibt, wende dich einfach an <a href="mailto:alex@kleine-musikschule.de">alex@kleine-musikschule.de</a>.',
+              "success",
+            );
+            form.reset();
+            loadPfinztalAvailability();
+          }
         } else {
-          const errData = await response.json().catch(() => ({}));
           showFormPopup(
-            "Senden fehlgeschlagen",
-            errData.error || "Fehler beim Senden. Bitte erneut versuchen.",
+            resData.code === "COURSE_FULL" ? "Kurs bereits ausgebucht" : "Senden fehlgeschlagen",
+            resData.error || "Fehler beim Senden. Bitte erneut versuchen.",
             "error",
           );
+          if (resData.code === "COURSE_FULL") {
+            loadPfinztalAvailability();
+          }
         }
       } catch (error) {
         showFormPopup("Senden fehlgeschlagen", "Fehler beim Senden. Bitte erneut versuchen.", "error");
@@ -856,6 +1172,7 @@
 
       submitButton.disabled = false;
       submitButton.value = originalButtonValue;
+      syncRegistrationAvailability();
     });
   </script>
 </body>

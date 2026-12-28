@@ -1,7 +1,7 @@
 const prisma = require("../services/db");
 
-const { sendEmailViaResend, MAIL_TO } = require("../services/emailService");
-const { sanitizeText, sanitizeSingleLine, isValidEmail } = require("../utils/validation");
+const { sendEmailViaResend, MAIL_TO, TEST_EMAIL_RECIPIENT } = require("../services/emailService");
+const { sanitizeText, sanitizeSingleLine, isValidEmail, isTestEmail } = require("../utils/validation");
 const {
   getInternalContactText,
   getInternalContactHtml,
@@ -55,6 +55,26 @@ async function handleContact(req, res) {
 
   const internalText = getInternalContactText({ name, email, location, coordinates, message });
   const internalHtml = getInternalContactHtml({ name, email, location, coordinates, message });
+
+  if (isTestEmail(email)) {
+    try {
+      await sendEmailViaResend({
+        to: TEST_EMAIL_RECIPIENT,
+        replyTo: TEST_EMAIL_RECIPIENT,
+        subject: "[TEST] Neue Kontaktanfrage | kleine Musikschule",
+        text: `[TEST-E-MAIL ausgelöst über ${email} – nichts gespeichert]\n\n${internalText}`,
+        html: internalHtml,
+      });
+
+      console.log("[contact] test email sent to", TEST_EMAIL_RECIPIENT);
+      return res.status(200).json({ ok: true, testMode: true });
+    } catch (error) {
+      console.error("[mail-error] test contact email failed", error);
+      return res.status(500).json({
+        error: "Test-Versand fehlgeschlagen. Bitte später erneut versuchen.",
+      });
+    }
+  }
 
   try {
     await prisma.contactRequest.create({
