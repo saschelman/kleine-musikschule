@@ -1082,6 +1082,34 @@
       emailInput.addEventListener("input", syncRegistrationAvailability);
     }
 
+    function prefillTestForm() {
+      const defaults = {
+        kursteilnehmer_vorname: "Max",
+        kursteilnehmer_nachname: "Mustermann",
+        kursteilnehmer_alter: "4",
+        vertreter_vorname: "Alex",
+        vertreter_nachname: "Flöter",
+        adresse: "Dieselstraße 1, 76327 Pfinztal",
+        email: "probe@test.de",
+        telefon: "015208905901",
+        nachricht: "Test-Anmeldung im Testmodus (keine Speicherung, keine Counter-Änderung).",
+      };
+
+      Object.entries(defaults).forEach(([id, value]) => {
+        const el = document.getElementById(id);
+        if (el) el.value = value;
+      });
+
+      ["medien_erlaubnis", "agb", "datenschutz"].forEach((id) => {
+        const cb = document.getElementById(id);
+        if (cb) cb.checked = true;
+      });
+    }
+
+    if (URL_TEST_MODE) {
+      prefillTestForm();
+    }
+
     syncRegistrationAvailability();
     loadPfinztalAvailability();
 

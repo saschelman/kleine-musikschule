@@ -759,23 +759,65 @@
     }
 
     const registrationForm = document.getElementById("registrationForm");
+    const emailInput = document.getElementById("email");
     const REGISTRATION_OPEN_AT = new Date("2027-01-01T00:00:00+01:00").getTime();
+    const URL_TEST_MODE = new URLSearchParams(window.location.search).get("test") === "1";
+
+    function isTestEmailAddress(value) {
+      return typeof value === "string" && /@test\.de$/i.test(value.trim());
+    }
+
+    function prefillTestForm() {
+      const defaults = {
+        kursteilnehmer_vorname: "Max",
+        kursteilnehmer_nachname: "Mustermann",
+        kursteilnehmer_alter: "4",
+        vertreter_vorname: "Alex",
+        vertreter_nachname: "Flöter",
+        adresse: "Musterstraße 1, 76131 Karlsruhe",
+        email: "probe@test.de",
+        telefon: "015208905901",
+      };
+
+      Object.entries(defaults).forEach(([id, value]) => {
+        const el = document.getElementById(id);
+        if (el) el.value = value;
+      });
+
+      ["medien_erlaubnis", "agb", "datenschutz"].forEach((id) => {
+        const cb = document.getElementById(id);
+        if (cb) cb.checked = true;
+      });
+    }
 
     function syncRegistrationAvailability() {
       const isOpen = Date.now() >= REGISTRATION_OPEN_AT;
+      const canUseForm = isOpen || URL_TEST_MODE;
       const notice = document.getElementById("registrationNotice");
       const submitBtn = registrationForm.querySelector('input[type="submit"]');
 
-      if (isOpen) {
+      if (canUseForm) {
         registrationForm.querySelectorAll("input, textarea, select, button").forEach((el) => {
           el.disabled = false;
         });
-        if (submitBtn) submitBtn.value = "Verbindliche Anmeldung senden";
-        if (notice) {
-          notice.innerHTML =
-            "<strong>Wichtiger Hinweis:</strong> Der Anmeldeschluss für diesen Kurs ist am 14. Januar um 0:00 Uhr.";
+        if (!isOpen && URL_TEST_MODE) {
+          if (submitBtn) submitBtn.value = "Test-Anmeldung senden";
+          if (notice) {
+            notice.innerHTML =
+              "<strong>Testmodus aktiv:</strong> Vor dem 01.01.2027 sind nur Test-Anmeldungen mit einer <strong>@test.de</strong>-E-Mail-Adresse möglich. Die Test-E-Mail geht an alexfloeter@gmail.com.";
+          }
+        } else {
+          if (submitBtn) submitBtn.value = "Verbindliche Anmeldung senden";
+          if (notice) {
+            notice.innerHTML =
+              "<strong>Wichtiger Hinweis:</strong> Der Anmeldeschluss für diesen Kurs ist am 14. Januar um 0:00 Uhr.";
+          }
         }
       }
+    }
+
+    if (URL_TEST_MODE) {
+      prefillTestForm();
     }
 
     syncRegistrationAvailability();
@@ -783,7 +825,10 @@
     registrationForm.addEventListener("submit", async function (e) {
       e.preventDefault();
 
-      if (Date.now() < REGISTRATION_OPEN_AT) {
+      const enteredEmail = emailInput ? emailInput.value.trim() : "";
+      const isTest = isTestEmailAddress(enteredEmail);
+
+      if (Date.now() < REGISTRATION_OPEN_AT && !isTest) {
         showFormPopup(
           "Anmeldung noch nicht offen",
           "Die Anmeldung für den Musikkurs in der Kita Drachenhöhle ist erst ab dem 01.01.2027 geöffnet.",
@@ -819,18 +864,28 @@
           body: JSON.stringify(data),
         });
 
+        const resData = await response.json().catch(() => ({}));
+
         if (response.ok) {
-          showFormPopup(
-            "Erfolgreich angemeldet!",
-            'Vielen Dank! Die Anmeldung wurde erfolgreich gesendet. Du solltest in Kürze eine Bestätigungs-E-Mail mit allen Kontodaten erhalten. Falls es dabei Probleme gibt, wende dich einfach an <a href="mailto:alex@kleine-musikschule.de">alex@kleine-musikschule.de</a>.',
-            "success",
-          );
-          form.reset();
+          if (resData.testMode) {
+            showFormPopup(
+              "Test-E-Mail versendet",
+              resData.message ||
+                "Eine Test-E-Mail wurde an alexfloeter@gmail.com versendet. Es wurden keine Counter verändert.",
+              "success",
+            );
+          } else {
+            showFormPopup(
+              "Erfolgreich angemeldet!",
+              'Vielen Dank! Die Anmeldung wurde erfolgreich gesendet. Du solltest in Kürze eine Bestätigungs-E-Mail mit allen Kontodaten erhalten. Falls es dabei Probleme gibt, wende dich einfach an <a href="mailto:alex@kleine-musikschule.de">alex@kleine-musikschule.de</a>.',
+              "success",
+            );
+            form.reset();
+          }
         } else {
-          const errData = await response.json().catch(() => ({}));
           showFormPopup(
             "Senden fehlgeschlagen",
-            errData.error || "Fehler beim Senden. Bitte erneut versuchen.",
+            resData.error || "Fehler beim Senden. Bitte erneut versuchen.",
             "error",
           );
         }
