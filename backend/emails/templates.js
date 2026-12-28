@@ -1,9 +1,8 @@
 /**
  * E-Mail Templates for Kleine Musikschule Karlsruhe
  *
- * This file contains templates for automated replies to users and
- * internal notifications. The code is structured to reuse common
- * HTML parts for consistent styling and easier maintenance.
+ * Warm orange theme matching kleine-musikschule.de, with email-safe table layouts
+ * for the logo lockup, payment details, and 2-column course schedule grids.
  */
 
 const { escapeHtml, sanitizeTelHref } = require("../utils/validation");
@@ -13,24 +12,29 @@ const { escapeHtml, sanitizeTelHref } = require("../utils/validation");
 // ============================================================================
 
 const STYLE = {
-  fontExternal: "'Helvetica Neue', Helvetica, Arial, sans-serif",
-  fontInternal: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+  fontExternal: "'Source Sans Pro', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+  fontInternal: "'Source Sans Pro', 'Helvetica Neue', Helvetica, Arial, sans-serif",
   colors: {
-    primary: "#2c3e50",
-    text: "#333",
-    lightText: "#666",
-    muted: "#999",
-    bgBody: "#f4f7f6",
+    primary: "#1c345c",
+    accent: "#ff9f43",
+    accentDark: "#d95b43",
+    accentCoral: "#e07a5f",
+    text: "#2c2c2c",
+    lightText: "#645d56",
+    muted: "#8c837a",
+    bgBody: "#fdfaf6",
     bgCard: "#ffffff",
-    highlight: "#9bf1ff",
-    highlightBg: "#f8fbfa",
+    cardBorder: "#efe6da",
+    highlight: "#ff9f43",
+    highlightBg: "#fff9f2",
+    highlightBorder: "#f6dcc0",
     // Internal styles
-    intText: "#334155",
-    intBgBody: "#f8fafc",
-    intBorder: "#e2e8f0",
-    intLabel: "#64748b",
-    intVal: "#1e293b",
-    intDivider: "#f1f5f9",
+    intText: "#2c2c2c",
+    intBgBody: "#fdfaf6",
+    intBorder: "#efe6da",
+    intLabel: "#786d63",
+    intVal: "#1c345c",
+    intDivider: "#f4ece2",
   },
 };
 
@@ -44,7 +48,7 @@ const emailLogoLockup = (align = "center") => `
         <td valign="middle" style="padding: 0 12px 0 0;">
           <img src="https://www.kleine-musikschule.de/images/logo-email.png" alt="Logo der kleinen Musikschule Karlsruhe" width="102" height="60" style="display: block; width: 102px; height: 60px; border: 0;">
         </td>
-        <td valign="middle" align="left" style="padding: 4px 0 0 0; text-align: left; font-family: 'Source Sans Pro', ${STYLE.fontExternal}; letter-spacing: -0.015em;">
+        <td valign="middle" align="left" style="padding: 4px 0 0 0; text-align: left; font-family: ${STYLE.fontExternal}; letter-spacing: -0.015em;">
           <div style="font-size: 23px; font-weight: 700; line-height: 0.95; color: #d95b43;">kleine</div>
           <div style="font-size: 18px; font-weight: 600; line-height: 1.05; color: #1c345c; margin-top: 1px;">musikschule</div>
         </td>
@@ -58,30 +62,30 @@ const emailLogoLockup = (align = "center") => `
  */
 const externalEmailLayout = (title, contentHtml) => `
   <html>
-    <body style="font-family: ${STYLE.fontExternal}; background-color: ${STYLE.colors.bgBody}; padding: 20px; color: ${STYLE.colors.text};">
-      <div style="max-width: 600px; margin: 0 auto; background: ${STYLE.colors.bgCard}; padding: 40px; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.05);">
+    <body style="font-family: ${STYLE.fontExternal}; background-color: ${STYLE.colors.bgBody}; padding: 24px 16px; color: ${STYLE.colors.text}; margin: 0;">
+      <div style="max-width: 600px; margin: 0 auto; background: ${STYLE.colors.bgCard}; padding: 36px 32px; border-radius: 16px; border: 1px solid ${STYLE.colors.cardBorder}; box-shadow: 0 6px 20px rgba(28, 52, 92, 0.06);">
         
-        <div style="text-align: center; margin-bottom: 30px;">
-          <div style="margin-bottom: 22px;">
+        <div style="text-align: center; padding-bottom: 24px; margin-bottom: 26px; border-bottom: 1px solid ${STYLE.colors.cardBorder};">
+          <div style="margin-bottom: 20px;">
             ${emailLogoLockup("center")}
           </div>
-          <h1 style="color: ${STYLE.colors.primary}; margin: 0; font-size: 24px;">${title}</h1>
+          <h1 style="color: ${STYLE.colors.primary}; margin: 0; font-size: 23px; line-height: 1.3; font-weight: 700;">${title}</h1>
         </div>
         
         ${contentHtml}
         
-        <div style="margin-top: 25px; margin-bottom: 25px; text-align: center;">
-          <p style="font-size: 16px; line-height: 1.5; margin: 0 0 15px 0; color: ${STYLE.colors.text};">
-            Ganz herzliche musikalische Grüße,<br>
+        <div style="margin-top: 28px; margin-bottom: 24px; text-align: center;">
+          <p style="font-size: 15px; line-height: 1.55; margin: 0 0 16px 0; color: ${STYLE.colors.text};">
+            Herzliche musikalische Grüße,<br>
             <strong style="color: ${STYLE.colors.primary};">Alexander Flöter</strong><br>
             <span style="color: ${STYLE.colors.lightText}; font-size: 14px;">Kleine Musikschule Karlsruhe</span>
           </p>
-          <img src="https://kleine-musikschule.de/images/alex-portrait-square.jpg" alt="Alexander Flöter" width="100" height="100" style="width: 100px; height: 100px; border-radius: 50%; border: 3px solid ${STYLE.colors.highlight}; display: inline-block;">
+          <img src="https://www.kleine-musikschule.de/images/alex-portrait-square.jpg" alt="Alexander Flöter" width="96" height="96" style="width: 96px; height: 96px; border-radius: 50%; border: 3px solid ${STYLE.colors.accent}; display: inline-block;">
         </div>
         
-        <hr style="border: none; border-top: 1px solid #eee; margin: 40px 0 20px;">
-        <p style="font-size: 12px; color: ${STYLE.colors.muted}; text-align: center; margin: 0;">
-          Du kannst auf diese E-Mail direkt antworten, falls du noch Fragen hast!
+        <hr style="border: none; border-top: 1px solid ${STYLE.colors.cardBorder}; margin: 32px 0 18px;">
+        <p style="font-size: 12px; color: ${STYLE.colors.muted}; text-align: center; margin: 0; line-height: 1.5;">
+          Du kannst auf diese E-Mail direkt antworten, falls du noch Fragen hast.
         </p>
 
       </div>
@@ -90,31 +94,97 @@ const externalEmailLayout = (title, contentHtml) => `
 `;
 
 /**
- * Reusable info box component for external emails
+ * Reusable warm orange info box component for external emails
  */
 const externalInfoBox = (contentHtml, title = "") => `
-  <div style="background-color: ${STYLE.colors.highlightBg}; border-left: 4px solid ${STYLE.colors.highlight}; padding: 20px; margin: 30px 0; border-radius: 0 8px 8px 0;">
-    ${title ? `<h3 style="margin-top: 0; color: ${STYLE.colors.primary}; font-size: 16px;">${title}</h3>` : ""}
+  <div style="background-color: ${STYLE.colors.highlightBg}; border: 1px solid ${STYLE.colors.highlightBorder}; border-left: 4px solid ${STYLE.colors.highlight}; padding: 20px 22px; margin: 24px 0; border-radius: 10px;">
+    ${title ? `<h3 style="margin: 0 0 12px 0; color: ${STYLE.colors.accentDark}; font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700;">${title}</h3>` : ""}
     ${contentHtml}
   </div>
 `;
+
+/**
+ * Email-safe 2-column course dates grid matching .course-dates-list on the registration pages
+ */
+function courseDatesBox({ scheduleLabel = "", dates = [], backupDate = "", holidayNote = "" }) {
+  const half = Math.ceil(dates.length / 2);
+  const rows = [];
+
+  for (let i = 0; i < half; i++) {
+    const leftNum = i + 1;
+    const leftDate = dates[i] ? escapeHtml(dates[i]) : "";
+    const rightIdx = i + half;
+    const rightNum = rightIdx + 1;
+    const rightDate = dates[rightIdx] ? escapeHtml(dates[rightIdx]) : "";
+
+    const renderCell = (num, dateText) => {
+      if (!dateText) {
+        return `<td width="50%" style="padding: 4px;"></td>`;
+      }
+      return `
+        <td width="50%" style="padding: 4px;">
+          <div style="background-color: #fff3e4; border: 1px solid #f6cfa4; border-radius: 8px; padding: 8px 12px; font-size: 14px; line-height: 1.3; white-space: nowrap;">
+            <span style="color: ${STYLE.colors.accentDark}; font-weight: 700; display: inline-block; min-width: 24px;">${num}.</span>
+            <span style="color: ${STYLE.colors.primary}; font-weight: 600;">${dateText}</span>
+          </div>
+        </td>
+      `;
+    };
+
+    rows.push(`<tr>${renderCell(leftNum, leftDate)}${renderCell(rightNum, rightDate)}</tr>`);
+  }
+
+  const backupRow = backupDate
+    ? `
+      <tr>
+        <td colspan="2" style="padding: 6px 4px 2px 4px;">
+          <div style="background-color: #ffebd2; border: 1px dashed #e5933c; border-radius: 8px; padding: 9px 12px; text-align: center; font-size: 14px; line-height: 1.35; color: ${STYLE.colors.primary};">
+            <strong>${escapeHtml(backupDate)}</strong> <em style="color: ${STYLE.colors.lightText};">(Ersatztermin)</em>
+          </div>
+        </td>
+      </tr>
+    `
+    : "";
+
+  const scheduleHtml = scheduleLabel
+    ? `<p style="margin: 0 0 12px 0; font-size: 14px; line-height: 1.5; color: ${STYLE.colors.text};"><strong>Uhrzeit:</strong> ${escapeHtml(scheduleLabel)}</p>`
+    : "";
+
+  const holidayHtml = holidayNote
+    ? `<p style="margin: 12px 0 0 0; font-size: 13px; line-height: 1.5; color: ${STYLE.colors.lightText};"><em>${escapeHtml(holidayNote)}</em></p>`
+    : "";
+
+  const content = `
+    ${scheduleHtml}
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="width: 100%; border-collapse: collapse; margin: 0 -4px;">
+      ${rows.join("")}
+      ${backupRow}
+    </table>
+    ${holidayHtml}
+    <p style="margin: 12px 0 0 0; font-size: 13px; line-height: 1.5; color: ${STYLE.colors.lightText};">
+      Die Termine hängen dieser E-Mail außerdem als Kalender-Datei (.ics) an – einfach öffnen und direkt im Kalender speichern.
+    </p>
+  `;
+
+  return externalInfoBox(content, "Die Termine im Überblick");
+}
 
 /**
  * Base layout for internal notifications (sent to admin)
  */
 const internalEmailLayout = (headerHtml, contentHtml) => `
   <html>
-    <body style="font-family: ${STYLE.fontInternal}; background-color: ${STYLE.colors.intBgBody}; padding: 20px; color: ${STYLE.colors.intText}; margin: 0;">
-      <div style="max-width: 600px; margin: 0 auto; background: ${STYLE.colors.bgCard}; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); overflow: hidden;">
+    <body style="font-family: ${STYLE.fontInternal}; background-color: ${STYLE.colors.intBgBody}; padding: 24px 16px; color: ${STYLE.colors.intText}; margin: 0;">
+      <div style="max-width: 600px; margin: 0 auto; background: ${STYLE.colors.bgCard}; border-radius: 14px; border: 1px solid ${STYLE.colors.intBorder}; box-shadow: 0 6px 20px rgba(28, 52, 92, 0.06); overflow: hidden;">
         
         ${headerHtml}
 
-        <div style="padding: 30px;">
+        <div style="padding: 28px 30px;">
           ${contentHtml}
         </div>
         
-        <div style="background-color: #f1f5f9; padding: 20px; text-align: center; border-top: 1px solid ${STYLE.colors.intBorder};">
-          <p style="margin: 0; font-size: 12px; color: #94a3b8;">
+        <div style="background-color: #fff9f2; padding: 18px 20px; text-align: center; border-top: 1px solid ${STYLE.colors.intBorder};">
+          <p style="margin: 0; font-size: 12px; color: ${STYLE.colors.muted};">
             Kleine Musikschule Karlsruhe &mdash; Automatisierte Benachrichtigung
           </p>
         </div>
@@ -127,9 +197,9 @@ const internalEmailLayout = (headerHtml, contentHtml) => `
  * Reusable header component for internal emails
  */
 const internalHeader = (title, subtitle, gradientConfig, borderColor, subtitleColor) => `
-  <div style="background: linear-gradient(135deg, ${gradientConfig}); padding: 30px 20px; text-align: center; border-bottom: 4px solid ${borderColor};">
-    <h1 style="color: #ffffff; margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.025em;">${title}</h1>
-    <p style="color: ${subtitleColor}; margin: 10px 0 0 0; font-size: 16px; font-weight: 500;">${subtitle}</p>
+  <div style="background: linear-gradient(135deg, ${gradientConfig}); padding: 28px 20px; text-align: center; border-bottom: 4px solid ${borderColor};">
+    <h1 style="color: #ffffff; margin: 0; font-size: 23px; font-weight: 700; letter-spacing: -0.02em;">${title}</h1>
+    <p style="color: ${subtitleColor}; margin: 8px 0 0 0; font-size: 15px; font-weight: 500;">${subtitle}</p>
   </div>
 `;
 
@@ -143,7 +213,7 @@ const internalTableSection = (title, rowsData) => {
       const borderTop = isFirst ? "" : `border-top: 1px solid ${STYLE.colors.intDivider};`;
 
       if (row.fullWidth) {
-        const padding = row.padding || "20px";
+        const padding = row.padding || "18px";
         return `
         <tr>
           <td colspan="2" style="padding: ${padding}; ${borderTop} ${row.style || ""}">
@@ -155,18 +225,18 @@ const internalTableSection = (title, rowsData) => {
 
       return `
       <tr>
-        <td style="padding: 12px 0; width: 40%; color: ${STYLE.colors.intLabel}; font-size: 14px; ${borderTop}">${row.label}</td>
-        <td style="padding: 12px 0; color: ${STYLE.colors.intVal}; font-weight: 500; ${borderTop}">${row.value}</td>
+        <td style="padding: 11px 0; width: 40%; color: ${STYLE.colors.intLabel}; font-size: 14px; ${borderTop}">${row.label}</td>
+        <td style="padding: 11px 0; color: ${STYLE.colors.intVal}; font-weight: 600; font-size: 14px; ${borderTop}">${row.value}</td>
       </tr>
     `;
     })
     .join("");
 
   return `
-    <table style="width: 100%; border-collapse: collapse; margin-bottom: 25px;">
+    <table role="presentation" style="width: 100%; border-collapse: collapse; margin-bottom: 24px;">
       <tr>
-        <td colspan="2" style="padding: 0 0 10px 0; border-bottom: 2px solid ${STYLE.colors.intBorder};">
-          <h3 style="color: #0f172a; margin: 0; font-size: 16px; text-transform: uppercase; letter-spacing: 0.05em;">${title}</h3>
+        <td colspan="2" style="padding: 0 0 8px 0; border-bottom: 2px solid ${STYLE.colors.highlightBorder};">
+          <h3 style="color: ${STYLE.colors.accentDark}; margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700;">${title}</h3>
         </td>
       </tr>
       ${rowsHtml}
@@ -183,9 +253,10 @@ function getContactAutoReplyText(name) {
     `Hallo ${name},`,
     "",
     "vielen Dank für deine Nachricht an die kleine Musikschule Karlsruhe.",
-    "Wir melden uns so schnell wie möglich bei dir zurück.",
+    "Ich melde mich so schnell wie möglich bei dir zurück.",
     "",
     "Musikalische Grüße",
+    "Alexander Flöter",
     "Kleine Musikschule Karlsruhe",
   ].join("\n");
 }
@@ -193,18 +264,18 @@ function getContactAutoReplyText(name) {
 function getContactAutoReplyHtml(name) {
   const safeName = escapeHtml(name);
   const content = `
-    <p style="font-size: 16px; line-height: 1.6;">Hallo <strong>${safeName}</strong>,</p>
-    <p style="font-size: 16px; line-height: 1.6;">
+    <p style="font-size: 15px; line-height: 1.65; margin: 0 0 14px 0;">Hallo <strong>${safeName}</strong>,</p>
+    <p style="font-size: 15px; line-height: 1.65; margin: 0 0 18px 0;">
       vielen Dank für deine Nachricht an die kleine Musikschule Karlsruhe.
     </p>
     ${externalInfoBox(`
-      <p style="margin: 0; font-size: 15px; line-height: 1.5; color: ${STYLE.colors.text};">
-        Wir werden dein Anliegen so schnell wie möglich bearbeiten und melden uns in Kürze persönlich bei dir zurück.
+      <p style="margin: 0; font-size: 15px; line-height: 1.55; color: ${STYLE.colors.text};">
+        Ich schaue mir dein Anliegen in Ruhe an und melde mich in Kürze persönlich bei dir zurück.
       </p>
     `)}
   `;
 
-  return externalEmailLayout("Wir haben deine Nachricht erhalten! 🎵", content);
+  return externalEmailLayout("Ich habe deine Nachricht erhalten", content);
 }
 
 /**
@@ -218,132 +289,132 @@ function coursePaymentBox(amount, kVorname, kNachname) {
 
   return externalInfoBox(
     `
-      <p style="margin: 0 0 12px 0; font-size: 15px; line-height: 1.5; color: ${STYLE.colors.text};">
+      <p style="margin: 0 0 14px 0; font-size: 14px; line-height: 1.55; color: ${STYLE.colors.text};">
         Diese E-Mail dient zugleich als <strong>Zahlungsaufforderung</strong>. Bitte überweist die Kursgebühr von <strong>${safeAmount}</strong> (für 10 Kurseinheiten) auf folgendes Konto:
       </p>
-      <p style="margin: 0 0 12px 0; font-size: 15px; line-height: 1.7; color: ${STYLE.colors.text};">
-        <strong>Empfänger:</strong> Alexander Flöter<br>
-        <strong>IBAN:</strong> DE28 1203 0000 1200 7970 64<br>
-        <strong>Betrag:</strong> ${safeAmount}<br>
-        <strong>Verwendungszweck:</strong> ${verwendungszweck}
-      </p>
-      <p style="margin: 0; font-size: 13px; line-height: 1.5; color: ${STYLE.colors.lightText};">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="width: 100%; border-collapse: collapse; background: #ffffff; border: 1px solid #f4dec4; border-radius: 8px;">
+        <tr>
+          <td style="padding: 9px 14px; font-size: 14px; color: ${STYLE.colors.lightText}; border-bottom: 1px solid #f6ebe0; width: 38%;">Empfänger</td>
+          <td style="padding: 9px 14px; font-size: 14px; color: ${STYLE.colors.primary}; font-weight: 600; border-bottom: 1px solid #f6ebe0;">Alexander Flöter</td>
+        </tr>
+        <tr>
+          <td style="padding: 9px 14px; font-size: 14px; color: ${STYLE.colors.lightText}; border-bottom: 1px solid #f6ebe0;">IBAN</td>
+          <td style="padding: 9px 14px; font-size: 14px; color: ${STYLE.colors.primary}; font-weight: 600; border-bottom: 1px solid #f6ebe0; font-family: monospace;">DE28 1203 0000 1200 7970 64</td>
+        </tr>
+        <tr>
+          <td style="padding: 9px 14px; font-size: 14px; color: ${STYLE.colors.lightText}; border-bottom: 1px solid #f6ebe0;">Betrag</td>
+          <td style="padding: 9px 14px; font-size: 14px; color: ${STYLE.colors.accentDark}; font-weight: 700; border-bottom: 1px solid #f6ebe0;">${safeAmount}</td>
+        </tr>
+        <tr>
+          <td style="padding: 9px 14px; font-size: 14px; color: ${STYLE.colors.lightText};">Verwendungszweck</td>
+          <td style="padding: 9px 14px; font-size: 14px; color: ${STYLE.colors.primary}; font-weight: 600;">${verwendungszweck}</td>
+        </tr>
+      </table>
+      <p style="margin: 12px 0 0 0; font-size: 13px; line-height: 1.5; color: ${STYLE.colors.lightText};">
         <em>Hinweis: Inhaber des Karlsruher Passes erhalten 30 % Rabatt auf die Kursgebühr.</em>
       </p>
     `,
-    "Zahlungsaufforderung & Kontodaten 💳",
+    "Zahlungsaufforderung & Kontodaten",
   );
 }
+
+const MONDAY_COURSE_DATES_2027 = [
+  "18.01.2027",
+  "25.01.2027",
+  "01.02.2027",
+  "08.02.2027",
+  "15.02.2027",
+  "22.02.2027",
+  "15.03.2027",
+  "22.03.2027",
+  "05.04.2027",
+  "12.04.2027",
+];
+
+const WEDNESDAY_COURSE_DATES_2027 = [
+  "20.01.2027",
+  "27.01.2027",
+  "03.02.2027",
+  "10.02.2027",
+  "17.02.2027",
+  "24.02.2027",
+  "10.03.2027",
+  "24.03.2027",
+  "07.04.2027",
+  "14.04.2027",
+];
 
 function getLesPetitsAmisRegistrationAutoReplyHtml(kVorname, vVorname, courseName, kNachname = "") {
   const safeKVorname = escapeHtml(kVorname);
   const safeVVorname = escapeHtml(vVorname);
   const content = `
-    <p style="font-size: 16px; line-height: 1.6;">Hallo <strong>${safeKVorname}</strong> und <strong>${safeVVorname}</strong>,</p>
-    <p style="font-size: 16px; line-height: 1.6;">
-      ich habe eure Anmeldung für den <strong>Musikkurs für Kinder (Les Petits Amis)</strong> erhalten. Ich freue mich wirklich sehr über das Interesse!
+    <p style="font-size: 15px; line-height: 1.65; margin: 0 0 12px 0;">Hallo <strong>${safeKVorname}</strong> und <strong>${safeVVorname}</strong>,</p>
+    <p style="font-size: 15px; line-height: 1.65; margin: 0 0 18px 0;">
+      ich habe eure Anmeldung für den <strong>Musikkurs für Kinder (Les Petits Amis)</strong> erhalten. Ich freue mich sehr über euer Interesse!
     </p>
     ${coursePaymentBox("99 €", kVorname, kNachname)}
-    ${externalInfoBox(
-      `
-      <ul style="margin: 10px 0; padding-left: 20px; font-size: 15px; line-height: 1.5; color: ${STYLE.colors.text};">
-        <li>18.01.2027</li>
-        <li>25.01.2027</li>
-        <li>01.02.2027</li>
-        <li>08.02.2027</li>
-        <li>15.02.2027</li>
-        <li>22.02.2027</li>
-        <li>15.03.2027</li>
-        <li>22.03.2027</li>
-        <li>05.04.2027</li>
-        <li>12.04.2027</li>
-        <li><strong>19.04.2027</strong> <em>(Ersatztermin, falls ein Termin ausfällt – am 01.03., 08.03. sowie am 29.03. Ostermontag/Osterferien BW findet kein Kurs statt)</em></li>
-      </ul>
-      <p style="margin-top: 15px; font-size: 14px; color: ${STYLE.colors.lightText};">
-        📅 <em>Die Termine findest du auch als iCal-Datei im Anhang dieser E-Mail – einfach öffnen und im Kalender speichern!</em>
-      </p>
-    `,
-      "Die Termine im Überblick",
-    )}
+    ${courseDatesBox({
+      scheduleLabel: "montags um 09:30 Uhr",
+      dates: MONDAY_COURSE_DATES_2027,
+      backupDate: "19.04.2027",
+      holidayNote:
+        "Hinweis: Am 01.03., 08.03. sowie am 29.03.2027 (Ostermontag / Osterferien BW) findet kein Kurs statt. Der 19.04.2027 ist als Ersatztermin eingeplant, falls ein regulärer Termin ausfallen sollte.",
+    })}
   `;
 
-  return externalEmailLayout("Anmeldebestätigung & Zahlungsaufforderung 🎵", content);
+  return externalEmailLayout("Anmeldebestätigung & Zahlungsaufforderung", content);
 }
 
 function getKitaDrachenhoehleRegistrationAutoReplyHtml(kVorname, vVorname, courseName, kNachname = "") {
   const safeKVorname = escapeHtml(kVorname);
   const safeVVorname = escapeHtml(vVorname);
   const content = `
-    <p style="font-size: 16px; line-height: 1.6;">Hallo <strong>${safeKVorname}</strong> und <strong>${safeVVorname}</strong>,</p>
-    <p style="font-size: 16px; line-height: 1.6;">
-      ich habe eure Anmeldung für den <strong>Musikkurs für Kinder (Kita Drachenhöhle)</strong> erhalten. Ich freue mich wirklich sehr über das Interesse!
+    <p style="font-size: 15px; line-height: 1.65; margin: 0 0 12px 0;">Hallo <strong>${safeKVorname}</strong> und <strong>${safeVVorname}</strong>,</p>
+    <p style="font-size: 15px; line-height: 1.65; margin: 0 0 18px 0;">
+      ich habe eure Anmeldung für den <strong>Musikkurs für Kinder (Kita Drachenhöhle)</strong> erhalten. Ich freue mich sehr über euer Interesse!
     </p>
     ${coursePaymentBox("99 €", kVorname, kNachname)}
-    ${externalInfoBox(
-      `
-      <ul style="margin: 10px 0; padding-left: 20px; font-size: 15px; line-height: 1.5; color: ${STYLE.colors.text};">
-        <li>20.01.2027</li>
-        <li>27.01.2027</li>
-        <li>03.02.2027</li>
-        <li>10.02.2027</li>
-        <li>17.02.2027</li>
-        <li>24.02.2027</li>
-        <li>10.03.2027</li>
-        <li>24.03.2027</li>
-        <li>07.04.2027</li>
-        <li>14.04.2027</li>
-        <li><strong>21.04.2027</strong> <em>(Ersatztermin, falls ein Termin ausfällt – am 03.03., 17.03. sowie am 31.03. Osterferien BW findet kein Kurs statt)</em></li>
-      </ul>
-      <p style="margin-top: 15px; font-size: 14px; color: ${STYLE.colors.lightText};">
-        📅 <em>Die Termine findest du auch als iCal-Datei im Anhang dieser E-Mail – einfach öffnen und im Kalender speichern!</em>
-      </p>
-    `,
-      "Die Termine im Überblick",
-    )}
+    ${courseDatesBox({
+      scheduleLabel: "mittwochs um 09:30 Uhr",
+      dates: WEDNESDAY_COURSE_DATES_2027,
+      backupDate: "21.04.2027",
+      holidayNote:
+        "Hinweis: Am 03.03., 17.03. sowie am 31.03.2027 (Osterferien BW) findet kein Kurs statt. Der 21.04.2027 ist als Ersatztermin eingeplant, falls ein regulärer Termin ausfallen sollte.",
+    })}
   `;
 
-  return externalEmailLayout("Anmeldebestätigung & Zahlungsaufforderung 🎵", content);
+  return externalEmailLayout("Anmeldebestätigung & Zahlungsaufforderung", content);
 }
 
 function getPfinztalRegistrationAutoReplyHtml(kVorname, vVorname, courseName, kurszeit, kNachname = "") {
   const safeKVorname = escapeHtml(kVorname);
   const safeVVorname = escapeHtml(vVorname);
   const safeKurszeit = escapeHtml(kurszeit);
-  const kurszeitHtml = kurszeit
-    ? `<p style="font-size: 16px; line-height: 1.6; margin-bottom: 10px;">Ausgewählte Kurszeit: <strong>${safeKurszeit}</strong></p>`
+  const kurszeitBadgeHtml = kurszeit
+    ? `
+      <div style="background-color: #fff3e4; border: 1px solid #f6cfa4; border-radius: 8px; padding: 11px 16px; margin: 0 0 18px 0; font-size: 15px; color: ${STYLE.colors.primary};">
+        <span style="color: ${STYLE.colors.lightText};">Ausgewählte Kurszeit:</span> <strong>${safeKurszeit}</strong>
+      </div>
+    `
     : "";
 
   const content = `
-    <p style="font-size: 16px; line-height: 1.6;">Hallo <strong>${safeKVorname}</strong> und <strong>${safeVVorname}</strong>,</p>
-    <p style="font-size: 16px; line-height: 1.6;">
-      ich habe eure Anmeldung für den <strong>Musikkurs für Kinder (Pfinztal)</strong> erhalten. Ich freue mich wirklich sehr über das Interesse!
+    <p style="font-size: 15px; line-height: 1.65; margin: 0 0 12px 0;">Hallo <strong>${safeKVorname}</strong> und <strong>${safeVVorname}</strong>,</p>
+    <p style="font-size: 15px; line-height: 1.65; margin: 0 0 16px 0;">
+      ich habe eure Anmeldung für den <strong>Musikkurs für Kinder (Pfinztal)</strong> erhalten. Ich freue mich sehr über euer Interesse!
     </p>
-    ${kurszeitHtml}
+    ${kurszeitBadgeHtml}
     ${coursePaymentBox("119 €", kVorname, kNachname)}
-    ${externalInfoBox(
-      `
-      <ul style="margin: 10px 0; padding-left: 20px; font-size: 15px; line-height: 1.5; color: ${STYLE.colors.text};">
-        <li>18.01.2027</li>
-        <li>25.01.2027</li>
-        <li>01.02.2027</li>
-        <li>08.02.2027</li>
-        <li>15.02.2027</li>
-        <li>22.02.2027</li>
-        <li>15.03.2027</li>
-        <li>22.03.2027</li>
-        <li>05.04.2027</li>
-        <li>12.04.2027</li>
-        <li><strong>19.04.2027</strong> <em>(Ersatztermin, falls ein Termin ausfällt – am 01.03., 08.03. sowie am 29.03. Ostermontag/Osterferien BW findet kein Kurs statt)</em></li>
-      </ul>
-      <p style="margin-top: 15px; font-size: 14px; color: ${STYLE.colors.lightText};">
-        📅 <em>Die Termine findest du auch als iCal-Datei im Anhang dieser E-Mail – einfach öffnen und im Kalender speichern!</em>
-      </p>
-    `,
-      "Die Termine im Überblick",
-    )}
+    ${courseDatesBox({
+      scheduleLabel: kurszeit ? `montags · ${kurszeit}` : "montags",
+      dates: MONDAY_COURSE_DATES_2027,
+      backupDate: "19.04.2027",
+      holidayNote:
+        "Hinweis: Am 01.03., 08.03. sowie am 29.03.2027 (Ostermontag / Osterferien BW) findet kein Kurs statt. Der 19.04.2027 ist als Ersatztermin eingeplant, falls ein regulärer Termin ausfallen sollte.",
+    })}
   `;
 
-  return externalEmailLayout("Anmeldebestätigung & Zahlungsaufforderung 🎵", content);
+  return externalEmailLayout("Anmeldebestätigung & Zahlungsaufforderung", content);
 }
 
 function getCourseRegistrationAutoReplyHtml(vorname, courseName, kurszeit) {
@@ -351,25 +422,25 @@ function getCourseRegistrationAutoReplyHtml(vorname, courseName, kurszeit) {
   const safeCourseName = escapeHtml(courseName);
   const safeKurszeit = escapeHtml(kurszeit);
   const kurszeitHtml = kurszeit
-    ? `<p style="font-size: 16px; line-height: 1.6;">Dein gewünschtes Zeitfenster: <strong>${safeKurszeit}</strong></p>`
+    ? `<p style="font-size: 15px; line-height: 1.65; margin: 0 0 16px 0;">Dein gewünschtes Zeitfenster: <strong>${safeKurszeit}</strong></p>`
     : "";
 
   const content = `
-    <p style="font-size: 16px; line-height: 1.6;">Hallo <strong>${safeVorname}</strong>,</p>
-    <p style="font-size: 16px; line-height: 1.6;">
-      ich habe deine Anmeldung für <strong>${safeCourseName}</strong> erhalten. Ich freue mich wirklich sehr über dein Interesse!
+    <p style="font-size: 15px; line-height: 1.65; margin: 0 0 12px 0;">Hallo <strong>${safeVorname}</strong>,</p>
+    <p style="font-size: 15px; line-height: 1.65; margin: 0 0 16px 0;">
+      ich habe deine Anmeldung für <strong>${safeCourseName}</strong> erhalten. Ich freue mich sehr über dein Interesse!
     </p>
     ${kurszeitHtml}
     ${externalInfoBox(
       `
-      <p style="margin: 0 0 10px 0; font-size: 15px; line-height: 1.5;">Ich schaue mir direkt an, welche Plätze noch frei sind, und melde mich dann ganz bald persönlich mit allen weiteren Details bei dir zurück.</p>
-      <p style="margin: 0; font-size: 14px; line-height: 1.5; color: ${STYLE.colors.lightText};"><em>Wichtiger Hinweis: Da die Plätze begrenzt sind, kann ich den Platz oder das gewünschte Zeitfenster leider nicht immer fest garantieren. Wenn der Kurs voll ist, ist er voll – aber ich schaue dann natürlich gerne mit dir gemeinsam nach einer guten Alternative!</em></p>
+      <p style="margin: 0 0 10px 0; font-size: 15px; line-height: 1.55;">Ich schaue mir direkt an, welche Plätze noch frei sind, und melde mich bald persönlich mit allen weiteren Details bei dir zurück.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 1.5; color: ${STYLE.colors.lightText};"><em>Hinweis: Da die Plätze begrenzt sind, kann ich den Platz oder das gewünschte Zeitfenster nicht immer fest garantieren. Sollte ein Kurs voll sein, schauen wir gerne gemeinsam nach einer passenden Alternative.</em></p>
     `,
       "Wie geht es jetzt weiter?",
     )}
   `;
 
-  return externalEmailLayout("Vielen Dank für die Anmeldung! 🎵", content);
+  return externalEmailLayout("Vielen Dank für die Anmeldung", content);
 }
 
 // ============================================================================
@@ -406,15 +477,15 @@ function getInternalCourseRegistrationHtml(data) {
   const headerHtml = internalHeader(
     "Neue Kursanmeldung",
     safeKurs,
-    "#0ea5e9 0%, #0284c7 100%", // Blue gradient
-    "#38bdf8", // Blue border
-    "#e0f2fe", // Subtitle color
+    "#ff9f43 0%, #e07a5f 100%",
+    "#d95b43",
+    "#fff6ec",
   );
 
   const kurszeitAlertHtml = data.kurszeit
     ? `
-    <div style="background-color: #f0f9ff; border-left: 4px solid #0ea5e9; padding: 15px 20px; margin-bottom: 25px; border-radius: 0 8px 8px 0;">
-      <p style="margin: 0; color: #0369a1; font-size: 15px;"><strong>Gewünschte Kurszeit:</strong> ${safeKurszeit}</p>
+    <div style="background-color: #fff9f2; border: 1px solid #f6dcc0; border-left: 4px solid #ff9f43; padding: 14px 18px; margin-bottom: 24px; border-radius: 8px;">
+      <p style="margin: 0; color: ${STYLE.colors.primary}; font-size: 15px;"><strong>Gewünschte Kurszeit:</strong> ${safeKurszeit}</p>
     </div>
   `
     : "";
@@ -429,11 +500,11 @@ function getInternalCourseRegistrationHtml(data) {
     { label: "Adresse", value: safeAdresse },
     {
       label: "E-Mail",
-      value: `<a href="mailto:${safeEmail}" style="color: #0ea5e9; text-decoration: none; font-weight: 500;">${safeEmail}</a>`,
+      value: `<a href="mailto:${safeEmail}" style="color: ${STYLE.colors.accentDark}; text-decoration: none; font-weight: 600;">${safeEmail}</a>`,
     },
     {
       label: "Telefon",
-      value: `<a href="tel:${safeTelHref}" style="color: ${STYLE.colors.intVal}; text-decoration: none; font-weight: 500;">${safeTelefon}</a>`,
+      value: `<a href="tel:${safeTelHref}" style="color: ${STYLE.colors.intVal}; text-decoration: none; font-weight: 600;">${safeTelefon}</a>`,
     },
   ]);
 
@@ -444,8 +515,8 @@ function getInternalCourseRegistrationHtml(data) {
     {
       label: "Medien-Erlaubnis",
       value: data.medien
-        ? '<span style="color: #10b981;">✓ Ja erteilt</span>'
-        : '<span style="color: #ef4444;">✗ Nein</span>',
+        ? '<span style="color: #15803d;">Ja, erteilt</span>'
+        : '<span style="color: #b91c1c;">Nein</span>',
     },
     {
       fullWidth: true,
@@ -456,8 +527,8 @@ function getInternalCourseRegistrationHtml(data) {
     {
       fullWidth: true,
       content: msgContent,
-      padding: "15px",
-      style: `background-color: ${STYLE.colors.intBgBody}; border-radius: 6px; color: ${STYLE.colors.intText}; line-height: 1.6; font-size: 15px; font-style: italic;`,
+      padding: "14px 16px",
+      style: `background-color: #fff9f2; border: 1px solid #f6dcc0; border-radius: 8px; color: ${STYLE.colors.intText}; line-height: 1.6; font-size: 14px;`,
     },
   ]);
 
@@ -480,23 +551,23 @@ function getInternalContactHtml(data) {
   const headerHtml = internalHeader(
     "Neue Kontaktanfrage",
     "kleine-musikschule.de",
-    "#10b981 0%, #059669 100%", // Green gradient
-    "#34d399", // Green border
-    "#d1fae5", // Subtitle color
+    "#ff9f43 0%, #e07a5f 100%",
+    "#d95b43",
+    "#fff6ec",
   );
 
   const senderSection = internalTableSection("Absender-Daten", [
     { label: "Name", value: safeName },
     {
       label: "E-Mail",
-      value: `<a href="mailto:${safeEmail}" style="color: #10b981; text-decoration: none; font-weight: 500;">${safeEmail}</a>`,
+      value: `<a href="mailto:${safeEmail}" style="color: ${STYLE.colors.accentDark}; text-decoration: none; font-weight: 600;">${safeEmail}</a>`,
     },
   ]);
 
   const locationSection = internalTableSection("Standort (Optional)", [
     {
       label: "Adresse / Ort",
-      value: safeLocation || '<span style="color:#94a3b8; font-weight:normal;">Nicht angegeben</span>',
+      value: safeLocation || `<span style="color:${STYLE.colors.muted}; font-weight:normal;">Nicht angegeben</span>`,
     },
     { label: "Koordinaten", value: `<span style="font-family: monospace;">${safeCoordinates}</span>` },
   ]);
@@ -506,8 +577,8 @@ function getInternalContactHtml(data) {
     {
       fullWidth: true,
       content: msgContent,
-      padding: "20px",
-      style: `background-color: ${STYLE.colors.intBgBody}; border-radius: 8px; color: ${STYLE.colors.intText}; line-height: 1.6; font-size: 15px; border-left: 4px solid #34d399; margin-top: 10px; display: block;`,
+      padding: "16px 18px",
+      style: `background-color: #fff9f2; border: 1px solid #f6dcc0; border-left: 4px solid #ff9f43; border-radius: 8px; color: ${STYLE.colors.intText}; line-height: 1.6; font-size: 15px; display: block;`,
     },
   ]);
 

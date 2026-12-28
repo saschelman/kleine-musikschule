@@ -211,43 +211,6 @@ async function handleCourseRegistration(req, res) {
     effectiveKurszeit = pfinztalCourse.value;
   }
 
-  if (testSubmission) {
-    try {
-      const { subject, htmlContent, icsAttachment } = buildCourseConfirmationEmail(
-        kVorname,
-        kNachname,
-        vVorname,
-        kurs,
-        effectiveKurszeit,
-      );
-
-      const testMailOptions = {
-        to: TEST_EMAIL_RECIPIENT,
-        replyTo: TEST_EMAIL_RECIPIENT,
-        subject: `[TEST] ${subject}`,
-        html: injectTestBanner(htmlContent, { email, kurs, kurszeit: effectiveKurszeit }),
-      };
-
-      if (icsAttachment) {
-        testMailOptions.attachments = [icsAttachment];
-      }
-
-      await sendEmailViaResend(testMailOptions);
-
-      const availability = isPfinztal ? await getPfinztalAvailability().catch(() => null) : null;
-      return res.status(200).json({
-        ok: true,
-        testMode: true,
-        recipient: TEST_EMAIL_RECIPIENT,
-        message: `Test-E-Mail wurde an ${TEST_EMAIL_RECIPIENT} versendet. Es wurden keine Counter verändert.`,
-        availability,
-      });
-    } catch (error) {
-      console.error("[kursanmeldung-test-error]", error);
-      return res.status(500).json({ error: "Test-E-Mail konnte nicht versendet werden." });
-    }
-  }
-
   if (!MAIL_TO) {
     return res.status(500).json({ error: "Mail-Empfänger ist nicht konfiguriert." });
   }
@@ -266,6 +229,54 @@ async function handleCourseRegistration(req, res) {
     nachricht,
     medien,
   });
+
+  if (testSubmission) {
+    try {
+      const { subject, htmlContent, icsAttachment } = buildCourseConfirmationEmail(
+        kVorname,
+        kNachname,
+        vVorname,
+        kurs,
+        effectiveKurszeit,
+      );
+
+      const testCustomerMailOptions = {
+        to: TEST_EMAIL_RECIPIENT,
+        replyTo: TEST_EMAIL_RECIPIENT,
+        subject: `[TEST] ${subject}`,
+        html: injectTestBanner(htmlContent, { email, kurs, kurszeit: effectiveKurszeit }),
+      };
+
+      if (icsAttachment) {
+        testCustomerMailOptions.attachments = [icsAttachment];
+      }
+
+      const testSchoolMailOptions = {
+        to: MAIL_TO,
+        replyTo: TEST_EMAIL_RECIPIENT,
+        subject: `[TEST] Neue Anmeldung: ${kurs}`,
+        html: injectTestBanner(internalHtml, { email, kurs, kurszeit: effectiveKurszeit }),
+      };
+
+      await Promise.all([
+        sendEmailViaResend(testSchoolMailOptions),
+        sendEmailViaResend(testCustomerMailOptions),
+      ]);
+
+      const availability = isPfinztal ? await getPfinztalAvailability().catch(() => null) : null;
+      return res.status(200).json({
+        ok: true,
+        testMode: true,
+        recipient: TEST_EMAIL_RECIPIENT,
+        schoolRecipient: MAIL_TO,
+        message: `Test-E-Mails wurden an ${TEST_EMAIL_RECIPIENT} (Kundenbestätigung) und ${MAIL_TO} (Schul-Benachrichtigung) versendet. Es wurden keine Counter verändert.`,
+        availability,
+      });
+    } catch (error) {
+      console.error("[kursanmeldung-test-error]", error);
+      return res.status(500).json({ error: "Test-E-Mails konnten nicht versendet werden." });
+    }
+  }
 
   const baseData = {
     kVorname,

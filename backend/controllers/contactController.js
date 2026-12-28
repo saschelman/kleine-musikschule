@@ -58,15 +58,24 @@ async function handleContact(req, res) {
 
   if (isTestEmail(email)) {
     try {
-      await sendEmailViaResend({
-        to: TEST_EMAIL_RECIPIENT,
-        replyTo: TEST_EMAIL_RECIPIENT,
-        subject: "[TEST] Neue Kontaktanfrage | kleine Musikschule",
-        text: `[TEST-E-MAIL ausgelöst über ${email} – nichts gespeichert]\n\n${internalText}`,
-        html: internalHtml,
-      });
+      await Promise.all([
+        sendEmailViaResend({
+          to: MAIL_TO,
+          replyTo: TEST_EMAIL_RECIPIENT,
+          subject: "[TEST] Neue Kontaktanfrage | kleine Musikschule",
+          text: `[TEST-E-MAIL ausgelöst über ${email} – nichts gespeichert]\n\n${internalText}`,
+          html: internalHtml,
+        }),
+        sendEmailViaResend({
+          to: TEST_EMAIL_RECIPIENT,
+          replyTo: MAIL_TO,
+          subject: "[TEST] Ich habe deine Nachricht erhalten",
+          text: `[TEST-E-MAIL ausgelöst über ${email} – nichts gespeichert]\n\n${getContactAutoReplyText(name)}`,
+          html: getContactAutoReplyHtml(name),
+        }),
+      ]);
 
-      console.log("[contact] test email sent to", TEST_EMAIL_RECIPIENT);
+      console.log("[contact] test emails sent to", MAIL_TO, "and", TEST_EMAIL_RECIPIENT);
       return res.status(200).json({ ok: true, testMode: true });
     } catch (error) {
       console.error("[mail-error] test contact email failed", error);
