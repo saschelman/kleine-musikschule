@@ -62,17 +62,11 @@ async function handleContact(req, res) {
         sendEmailViaResend({
           to: MAIL_TO,
           replyTo: TEST_EMAIL_RECIPIENT,
-          subject: "[TEST] Neue Kontaktanfrage | kleine Musikschule",
-          text: `[TEST-E-MAIL ausgelöst über ${email} – nichts gespeichert]\n\n${internalText}`,
+          subject: "Neue Kontaktanfrage | kleine Musikschule",
+          text: internalText,
           html: internalHtml,
         }),
-        sendEmailViaResend({
-          to: TEST_EMAIL_RECIPIENT,
-          replyTo: MAIL_TO,
-          subject: "[TEST] Ich habe deine Nachricht erhalten",
-          text: `[TEST-E-MAIL ausgelöst über ${email} – nichts gespeichert]\n\n${getContactAutoReplyText(name)}`,
-          html: getContactAutoReplyHtml(name),
-        }),
+        sendCustomerConfirmationEmail(name, TEST_EMAIL_RECIPIENT),
       ]);
 
       console.log("[contact] test emails sent to", MAIL_TO, "and", TEST_EMAIL_RECIPIENT);

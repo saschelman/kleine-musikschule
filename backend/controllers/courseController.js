@@ -1,7 +1,7 @@
 const prisma = require("../services/db");
 
 const { sendEmailViaResend, getIcsAttachment, MAIL_TO, TEST_EMAIL_RECIPIENT } = require("../services/emailService");
-const { sanitizeText, sanitizeSingleLine, isValidEmail, isTestEmail, escapeHtml } = require("../utils/validation");
+const { sanitizeText, sanitizeSingleLine, isValidEmail, isTestEmail } = require("../utils/validation");
 const {
   getCourseRegistrationAutoReplyHtml,
   getLesPetitsAmisRegistrationAutoReplyHtml,
@@ -116,24 +116,6 @@ function buildCourseConfirmationEmail(kVorname, kNachname, vVorname, courseName,
   return { subject, htmlContent, icsAttachment };
 }
 
-function injectTestBanner(htmlContent, { email, kurs, kurszeit }) {
-  const safeEmail = escapeHtml(email);
-  const safeKurs = escapeHtml(kurs);
-  const safeKurszeit = kurszeit ? ` (${escapeHtml(kurszeit)})` : "";
-  const banner = `
-    <div style="max-width: 600px; margin: 0 auto 16px auto; background: #fff7ed; border: 1px solid #fdba74; border-left: 4px solid #ea580c; border-radius: 8px; padding: 14px 18px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #7c2d12; font-size: 14px; line-height: 1.5;">
-      <strong>TEST-E-MAIL</strong><br>
-      Ausgelöst über <strong>${safeEmail}</strong> für <strong>${safeKurs}${safeKurszeit}</strong>.<br>
-      Es wurden keine Daten in der Datenbank gespeichert und keine Teilnehmer-Counter verändert.
-    </div>
-  `;
-
-  if (/<body[^>]*>/i.test(htmlContent)) {
-    return htmlContent.replace(/(<body[^>]*>)/i, `$1${banner}`);
-  }
-  return `${banner}${htmlContent}`;
-}
-
 async function sendKursanmeldungConfirmationEmail(kVorname, kNachname, vVorname, email, courseName, kurszeit) {
   const { subject, htmlContent, icsAttachment } = buildCourseConfirmationEmail(
     kVorname,
@@ -232,36 +214,23 @@ async function handleCourseRegistration(req, res) {
 
   if (testSubmission) {
     try {
-      const { subject, htmlContent, icsAttachment } = buildCourseConfirmationEmail(
+      const emailToSchool = sendEmailViaResend({
+        to: MAIL_TO,
+        replyTo: TEST_EMAIL_RECIPIENT,
+        subject: `Neue Anmeldung: ${kurs}`,
+        html: internalHtml,
+      });
+
+      const emailToCustomer = sendKursanmeldungConfirmationEmail(
         kVorname,
         kNachname,
         vVorname,
+        TEST_EMAIL_RECIPIENT,
         kurs,
         effectiveKurszeit,
       );
 
-      const testCustomerMailOptions = {
-        to: TEST_EMAIL_RECIPIENT,
-        replyTo: TEST_EMAIL_RECIPIENT,
-        subject: `[TEST] ${subject}`,
-        html: injectTestBanner(htmlContent, { email, kurs, kurszeit: effectiveKurszeit }),
-      };
-
-      if (icsAttachment) {
-        testCustomerMailOptions.attachments = [icsAttachment];
-      }
-
-      const testSchoolMailOptions = {
-        to: MAIL_TO,
-        replyTo: TEST_EMAIL_RECIPIENT,
-        subject: `[TEST] Neue Anmeldung: ${kurs}`,
-        html: injectTestBanner(internalHtml, { email, kurs, kurszeit: effectiveKurszeit }),
-      };
-
-      await Promise.all([
-        sendEmailViaResend(testSchoolMailOptions),
-        sendEmailViaResend(testCustomerMailOptions),
-      ]);
+      await Promise.all([emailToSchool, emailToCustomer]);
 
       const availability = isPfinztal ? await getPfinztalAvailability().catch(() => null) : null;
       return res.status(200).json({
@@ -269,7 +238,7 @@ async function handleCourseRegistration(req, res) {
         testMode: true,
         recipient: TEST_EMAIL_RECIPIENT,
         schoolRecipient: MAIL_TO,
-        message: `Test-E-Mails wurden an ${TEST_EMAIL_RECIPIENT} (Kundenbestätigung) und ${MAIL_TO} (Schul-Benachrichtigung) versendet. Es wurden keine Counter verändert.`,
+        message: `Test-Anmeldung erfolgreich: Bestätigung an ${TEST_EMAIL_RECIPIENT} und Anmelde-Benachrichtigung an ${MAIL_TO} wurden versendet. Es wurden keine Counter verändert.`,
         availability,
       });
     } catch (error) {
