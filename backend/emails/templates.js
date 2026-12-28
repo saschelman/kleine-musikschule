@@ -35,6 +35,25 @@ const STYLE = {
 };
 
 /**
+ * Email-safe logo lockup matching the website header (Asset-1 graphic + stacked "kleine / musikschule")
+ */
+const emailLogoLockup = (align = "center") => `
+  <a href="https://www.kleine-musikschule.de/" style="text-decoration: none; display: inline-block;">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; ${align === "center" ? "margin: 0 auto;" : ""}">
+      <tr>
+        <td valign="middle" style="padding: 0 12px 0 0;">
+          <img src="https://www.kleine-musikschule.de/images/logo-email.png" alt="Logo der kleinen Musikschule Karlsruhe" width="102" height="60" style="display: block; width: 102px; height: 60px; border: 0;">
+        </td>
+        <td valign="middle" align="left" style="padding: 4px 0 0 0; text-align: left; font-family: 'Source Sans Pro', ${STYLE.fontExternal}; letter-spacing: -0.015em;">
+          <div style="font-size: 23px; font-weight: 700; line-height: 0.95; color: #d95b43;">kleine</div>
+          <div style="font-size: 18px; font-weight: 600; line-height: 1.05; color: #1c345c; margin-top: 1px;">musikschule</div>
+        </td>
+      </tr>
+    </table>
+  </a>
+`;
+
+/**
  * Base layout for external automated replies (sent to clients)
  */
 const externalEmailLayout = (title, contentHtml) => `
@@ -43,7 +62,9 @@ const externalEmailLayout = (title, contentHtml) => `
       <div style="max-width: 600px; margin: 0 auto; background: ${STYLE.colors.bgCard}; padding: 40px; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.05);">
         
         <div style="text-align: center; margin-bottom: 30px;">
-          <img src="https://kleine-musikschule.de/images/logo_small.png" alt="Kleine Musikschule Karlsruhe" style="max-width: 120px; height: auto; margin-bottom: 20px;">
+          <div style="margin-bottom: 22px;">
+            ${emailLogoLockup("center")}
+          </div>
           <h1 style="color: ${STYLE.colors.primary}; margin: 0; font-size: 24px;">${title}</h1>
         </div>
         
