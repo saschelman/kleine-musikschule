@@ -518,6 +518,12 @@
       background: #fafafa;
     }
 
+    .course-slot-option--waitlist {
+      grid-column: 1 / -1;
+      background: #fff9f2;
+      border-color: rgba(255, 159, 67, 0.35);
+    }
+
     .course-slot-option label {
       margin-bottom: 0.2rem !important;
     }
@@ -776,6 +782,12 @@
                     <label for="kurszeit_2">Kurs 2 (15:45 - 16:25 Uhr)</label>
                     <span class="course-slot-counter" data-slot-counter="kurs2">Plätze werden geladen...</span>
                   </div>
+                  <div class="course-slot-option course-slot-option--waitlist" data-slot-option="warteliste">
+                    <input disabled="" id="kurszeit_warteliste" name="Kurszeit" required="" type="radio"
+                      value="Warteliste" />
+                    <label for="kurszeit_warteliste">Warteliste (unverbindlich)</label>
+                    <span class="course-slot-counter">Falls dein Wunschkurs voll ist – ich melde mich direkt bei dir, sobald ein Platz frei wird.</span>
+                  </div>
                 </div>
               </div>
               <div class="field">
@@ -989,7 +1001,7 @@
 
     async function loadPfinztalAvailability(retryCount = 0) {
       try {
-        const response = await fetch(`${API_BASE_URL}/api/kursanmeldung/pfinztal/status`, {
+        const response = await fetch(`${API_BASE_URL}/api/kursanmeldung/pfinztal/status?_t=${Date.now()}`, {
           cache: "no-store",
         });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -1016,6 +1028,7 @@
       const submitBtn = registrationForm.querySelector('input[type="submit"]');
       const radio1 = document.getElementById("kurszeit_1");
       const radio2 = document.getElementById("kurszeit_2");
+      const radioWaitlist = document.getElementById("kurszeit_warteliste");
 
       const kurs1 = getCourseById("kurs1");
       const kurs2 = getCourseById("kurs2");
@@ -1035,8 +1048,11 @@
       if (!usingTestEmail) {
         if (radio1) radio1.disabled = kurs1Full;
         if (radio2) radio2.disabled = kurs2Full;
+        if (radioWaitlist) radioWaitlist.disabled = false;
 
-        if (radio1 && radio2) {
+        if (allFull && radioWaitlist) {
+          radioWaitlist.checked = true;
+        } else if (radio1 && radio2) {
           if (radio1.checked && kurs1Full && !kurs2Full) {
             radio2.checked = true;
           } else if (radio2.checked && kurs2Full && !kurs1Full) {
@@ -1045,8 +1061,13 @@
         }
       }
 
+      const waitlistSelected = Boolean(radioWaitlist && radioWaitlist.checked);
+
       if (!isOpen && URL_TEST_MODE) {
-        if (submitBtn) submitBtn.value = "Test-Anmeldung senden";
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.value = waitlistSelected ? "Test-Warteliste senden" : "Test-Anmeldung senden";
+        }
         if (notice) {
           notice.innerHTML =
             "<strong>Testmodus aktiv:</strong> Vor dem 01.01.2027 sind nur Test-Anmeldungen mit einer <strong>@test.de</strong>-E-Mail-Adresse möglich. Die Test-E-Mail geht an alexfloeter@gmail.com und verändert keine Counter.";
@@ -1056,19 +1077,23 @@
 
       if (allFull && !usingTestEmail) {
         if (submitBtn) {
-          submitBtn.disabled = true;
-          submitBtn.value = "Alle Kurse ausgebucht";
+          submitBtn.disabled = false;
+          submitBtn.value = "Auf die Warteliste eintragen";
         }
         if (notice) {
           notice.innerHTML =
-            '<strong>Hinweis:</strong> Beide Kurse in Pfinztal sind aktuell ausgebucht (je 7 von 7 Plätzen belegt). Bei Fragen oder für die Warteliste schreibe mir gerne an <a href="mailto:alex@kleine-musikschule.de">alex@kleine-musikschule.de</a>.';
+            "<strong>Hinweis:</strong> Beide Kurse in Pfinztal sind aktuell ausgebucht (je 7 von 7 Plätzen belegt). Du kannst dich unten gerne unverbindlich auf die <strong>Warteliste</strong> eintragen – sobald ein Platz frei wird, melde ich mich direkt bei dir.";
         }
         return;
       }
 
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.value = usingTestEmail ? "Test-E-Mail senden" : "Verbindliche Anmeldung senden";
+        if (usingTestEmail) {
+          submitBtn.value = waitlistSelected ? "Test-Warteliste senden" : "Test-E-Mail senden";
+        } else {
+          submitBtn.value = waitlistSelected ? "Auf die Warteliste eintragen" : "Verbindliche Anmeldung senden";
+        }
       }
       if (notice) {
         notice.innerHTML =
@@ -1079,6 +1104,26 @@
     if (emailInput) {
       emailInput.addEventListener("input", syncRegistrationAvailability);
     }
+
+    registrationForm.querySelectorAll('input[name="Kurszeit"]').forEach((radio) => {
+      radio.addEventListener("change", syncRegistrationAvailability);
+    });
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") {
+        loadPfinztalAvailability();
+      }
+    });
+
+    window.addEventListener("pageshow", function () {
+      loadPfinztalAvailability();
+    });
+
+    setInterval(function () {
+      if (document.visibilityState === "visible") {
+        loadPfinztalAvailability();
+      }
+    }, 30000);
 
     function prefillTestForm() {
       const defaults = {
@@ -1173,6 +1218,14 @@
                 "Eine Test-E-Mail wurde an alexfloeter@gmail.com versendet. Es wurden keine Counter verändert.",
               "success",
             );
+          } else if (resData.waitlist) {
+            showFormPopup(
+              "Auf der Warteliste eingetragen",
+              "Vielen Dank für dein Interesse! Du stehst jetzt auf der Warteliste für Pfinztal. Wenn sich etwas ergibt oder ein Platz frei wird, melde ich mich direkt bei dir.",
+              "success",
+            );
+            form.reset();
+            loadPfinztalAvailability();
           } else {
             showFormPopup(
               "Erfolgreich angemeldet!",

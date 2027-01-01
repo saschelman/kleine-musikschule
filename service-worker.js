@@ -1,4 +1,4 @@
-const CACHE_NAME = "musikschule-v40";
+const CACHE_NAME = "musikschule-v41";
 const urlsToCache = [
   "/assets/css/main.css",
   "/assets/css/main.min.css",
@@ -28,13 +28,19 @@ self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
   const isSameOrigin = url.origin === self.location.origin;
+
+  // Never intercept or cache cross-origin requests (e.g. backend API status/counters) or API paths.
+  if (!isSameOrigin || url.pathname.startsWith("/api/")) {
+    return;
+  }
+
   const isCodeOrDoc =
     request.mode === "navigate" ||
     url.pathname.endsWith(".html") ||
     url.pathname.endsWith(".css") ||
     url.pathname.endsWith(".js");
 
-  if (isSameOrigin && isCodeOrDoc) {
+  if (isCodeOrDoc) {
     event.respondWith(
       fetch(request)
         .then((response) => {

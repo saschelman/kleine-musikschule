@@ -7,11 +7,13 @@ const {
   getLesPetitsAmisRegistrationAutoReplyHtml,
   getKitaDrachenhoehleRegistrationAutoReplyHtml,
   getPfinztalRegistrationAutoReplyHtml,
+  getPfinztalWaitlistAutoReplyHtml,
   getInternalCourseRegistrationHtml,
 } = require("../emails/templates");
 
 const COURSE_REGISTRATION_OPEN_AT = new Date("2027-01-01T00:00:00+01:00").getTime();
 const PFINZTAL_MAX_PARTICIPANTS = 7;
+const PFINZTAL_WAITLIST_VALUE = "Warteliste";
 
 const PFINZTAL_COURSES = [
   {
@@ -25,6 +27,10 @@ const PFINZTAL_COURSES = [
     lockKey: 763272,
   },
 ];
+
+function isWaitlistKurszeit(kurszeit) {
+  return typeof kurszeit === "string" && /warteliste/i.test(kurszeit.trim());
+}
 
 function resolvePfinztalCourse(kurszeit) {
   if (!kurszeit || typeof kurszeit !== "string") return null;
@@ -78,7 +84,11 @@ async function getPfinztalAvailability() {
 }
 
 async function getPfinztalStatus(_req, res) {
-  res.set("Cache-Control", "no-store");
+  res.set({
+    "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
+    Pragma: "no-cache",
+    Expires: "0",
+  });
   try {
     const availability = await getPfinztalAvailability();
     return res.status(200).json({ ok: true, ...availability });
@@ -102,13 +112,18 @@ function buildCourseConfirmationEmail(kVorname, kNachname, vVorname, courseName,
     icsAttachment = getIcsAttachment("assets/downloads/kita-drachenhoehle-termine.ics", "Kita-Drachenhoehle-Termine.ics");
     subject = `Anmeldebestätigung & Zahlungsaufforderung: ${courseName}`;
   } else if (courseName && courseName.includes("Pfinztal")) {
-    htmlContent = getPfinztalRegistrationAutoReplyHtml(kVorname, vVorname, courseName, kurszeit, kNachname);
-    let icsFile = "assets/downloads/pfinztal-termine-2.ics";
-    if (kurszeit && (kurszeit.includes("15:00") || kurszeit.includes("Kurs 1"))) {
-      icsFile = "assets/downloads/pfinztal-termine-1.ics";
+    if (isWaitlistKurszeit(kurszeit)) {
+      htmlContent = getPfinztalWaitlistAutoReplyHtml(kVorname, vVorname, courseName);
+      subject = `Warteliste: ${courseName}`;
+    } else {
+      htmlContent = getPfinztalRegistrationAutoReplyHtml(kVorname, vVorname, courseName, kurszeit, kNachname);
+      let icsFile = "assets/downloads/pfinztal-termine-2.ics";
+      if (kurszeit && (kurszeit.includes("15:00") || kurszeit.includes("Kurs 1"))) {
+        icsFile = "assets/downloads/pfinztal-termine-1.ics";
+      }
+      icsAttachment = getIcsAttachment(icsFile, "Pfinztal-Termine.ics");
+      subject = `Anmeldebestätigung & Zahlungsaufforderung: ${courseName}`;
     }
-    icsAttachment = getIcsAttachment(icsFile, "Pfinztal-Termine.ics");
-    subject = `Anmeldebestätigung & Zahlungsaufforderung: ${courseName}`;
   } else {
     htmlContent = getCourseRegistrationAutoReplyHtml(vVorname, courseName, kurszeit);
   }
@@ -184,18 +199,26 @@ async function handleCourseRegistration(req, res) {
   }
 
   let pfinztalCourse = null;
+  let isWaitlist = false;
   let effectiveKurszeit = kurszeit;
   if (isPfinztal) {
-    pfinztalCourse = resolvePfinztalCourse(kurszeit);
-    if (!pfinztalCourse) {
-      return res.status(400).json({ error: "Bitte eine gültige Kurszeit für Pfinztal auswählen." });
+    if (isWaitlistKurszeit(kurszeit)) {
+      isWaitlist = true;
+      effectiveKurszeit = PFINZTAL_WAITLIST_VALUE;
+    } else {
+      pfinztalCourse = resolvePfinztalCourse(kurszeit);
+      if (!pfinztalCourse) {
+        return res.status(400).json({ error: "Bitte eine gültige Kurszeit oder Warteliste für Pfinztal auswählen." });
+      }
+      effectiveKurszeit = pfinztalCourse.value;
     }
-    effectiveKurszeit = pfinztalCourse.value;
   }
 
   if (!MAIL_TO) {
     return res.status(500).json({ error: "Mail-Empfänger ist nicht konfiguriert." });
   }
+
+  const internalSubject = isWaitlist ? `Neue Wartelisten-Anmeldung: ${kurs}` : `Neue Anmeldung: ${kurs}`;
 
   const internalHtml = getInternalCourseRegistrationHtml({
     kurs,
@@ -217,7 +240,7 @@ async function handleCourseRegistration(req, res) {
       const emailToSchool = sendEmailViaResend({
         to: MAIL_TO,
         replyTo: TEST_EMAIL_RECIPIENT,
-        subject: `Neue Anmeldung: ${kurs}`,
+        subject: internalSubject,
         html: internalHtml,
       });
 
@@ -236,6 +259,7 @@ async function handleCourseRegistration(req, res) {
       return res.status(200).json({
         ok: true,
         testMode: true,
+        waitlist: isWaitlist,
         recipient: TEST_EMAIL_RECIPIENT,
         schoolRecipient: MAIL_TO,
         message: `Test-Anmeldung erfolgreich: Bestätigung an ${TEST_EMAIL_RECIPIENT} und Anmelde-Benachrichtigung an ${MAIL_TO} wurden versendet. Es wurden keine Counter verändert.`,
@@ -262,7 +286,18 @@ async function handleCourseRegistration(req, res) {
     medien,
   };
 
-  if (isPfinztal) {
+  if (isPfinztal && isWaitlist) {
+    try {
+      await prisma.kursPfinztal.create({
+        data: {
+          ...baseData,
+          kurszeit: PFINZTAL_WAITLIST_VALUE,
+        },
+      });
+    } catch (dbError) {
+      console.error("[db-error] Fehler beim Speichern der Pfinztal-Warteliste:", dbError);
+    }
+  } else if (isPfinztal) {
     try {
       const registrationResult = await prisma.$transaction(async (tx) => {
         await tx.$executeRaw`SELECT pg_advisory_xact_lock(${pfinztalCourse.lockKey})`;
@@ -296,7 +331,7 @@ async function handleCourseRegistration(req, res) {
       if (registrationResult.isFull) {
         const availability = await getPfinztalAvailability().catch(() => null);
         return res.status(409).json({
-          error: `${effectiveKurszeit} ist leider bereits ausgebucht (maximal ${PFINZTAL_MAX_PARTICIPANTS} Teilnehmer).`,
+          error: `${effectiveKurszeit} ist leider bereits ausgebucht (maximal ${PFINZTAL_MAX_PARTICIPANTS} Teilnehmer). Du kannst dich stattdessen gerne auf die Warteliste eintragen.`,
           code: "COURSE_FULL",
           availability,
         });
@@ -333,7 +368,7 @@ async function handleCourseRegistration(req, res) {
     const emailToSchool = sendEmailViaResend({
       to: MAIL_TO,
       replyTo: email,
-      subject: `Neue Anmeldung: ${kurs}`,
+      subject: internalSubject,
       html: internalHtml,
     });
 
@@ -354,7 +389,7 @@ async function handleCourseRegistration(req, res) {
     await Promise.all([emailToSchool, emailToCustomer]);
 
     const availability = isPfinztal ? await getPfinztalAvailability().catch(() => null) : null;
-    return res.status(200).json({ ok: true, availability });
+    return res.status(200).json({ ok: true, waitlist: isWaitlist, availability });
   } catch (error) {
     console.error("[kursanmeldung-error]", error);
     return res.status(500).json({ error: "Anmeldung konnte nicht verarbeitet werden." });

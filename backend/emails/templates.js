@@ -417,6 +417,29 @@ function getPfinztalRegistrationAutoReplyHtml(kVorname, vVorname, courseName, ku
   return externalEmailLayout("Anmeldebestätigung & Zahlungsaufforderung", content);
 }
 
+function getPfinztalWaitlistAutoReplyHtml(kVorname, vVorname, courseName) {
+  const safeKVorname = escapeHtml(kVorname);
+  const safeVVorname = escapeHtml(vVorname);
+  const safeCourseName = escapeHtml(courseName || "Musikkurs für Kinder (Pfinztal)");
+
+  const content = `
+    <p style="font-size: 15px; line-height: 1.65; margin: 0 0 12px 0;">Hallo <strong>${safeKVorname}</strong> und <strong>${safeVVorname}</strong>,</p>
+    <p style="font-size: 15px; line-height: 1.65; margin: 0 0 18px 0;">
+      vielen Dank für euer Interesse am <strong>${safeCourseName}</strong>. Leider scheinen aktuell alle Kurse voll zu sein.
+    </p>
+    ${externalInfoBox(
+      `
+      <p style="margin: 0; font-size: 15px; line-height: 1.6; color: ${STYLE.colors.text};">
+        Ich habe euch auf die <strong>Warteliste</strong> gesetzt. Wenn sich etwas ergibt oder ein Platz frei wird, melde ich mich direkt bei euch.
+      </p>
+    `,
+      "Eintrag auf der Warteliste",
+    )}
+  `;
+
+  return externalEmailLayout("Warteliste – Musikkurs Pfinztal", content);
+}
+
 function getCourseRegistrationAutoReplyHtml(vorname, courseName, kurszeit) {
   const safeVorname = escapeHtml(vorname);
   const safeCourseName = escapeHtml(courseName);
@@ -598,6 +621,7 @@ module.exports = {
   getLesPetitsAmisRegistrationAutoReplyHtml,
   getKitaDrachenhoehleRegistrationAutoReplyHtml,
   getPfinztalRegistrationAutoReplyHtml,
+  getPfinztalWaitlistAutoReplyHtml,
   getInternalCourseRegistrationHtml,
   getInternalContactText,
   getInternalContactHtml,
