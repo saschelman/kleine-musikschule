@@ -1,12 +1,14 @@
 const { PrismaClient } = require('@prisma/client');
 const ExcelJS = require('exceljs');
+const fs = require('fs');
+const os = require('os');
 const path = require('path');
 
 const prisma = new PrismaClient();
 
 async function exportToExcel() {
   console.log('Rufe Kursanmeldungen aus der Datenbank ab...');
-  
+
   try {
     const [pfinztalRegs, lesPetitsAmisRegs, drachenhoehleRegs, archiveRegs] = await Promise.all([
       prisma.kursPfinztal.findMany({ orderBy: { createdAt: 'desc' } }),
@@ -27,7 +29,9 @@ async function exportToExcel() {
     const groupedRegistrations = {};
 
     pfinztalRegs.forEach((reg) => {
-      const timeSuffix = reg.kurszeit ? ` (${reg.kurszeit.split(' ')[0]} ${reg.kurszeit.split(' ')[1]})` : '';
+      const parts = reg.kurszeit ? reg.kurszeit.trim().split(/\s+/) : [];
+      const shortLabel = parts.length >= 2 ? `${parts[0]} ${parts[1]}` : parts[0] || '';
+      const timeSuffix = shortLabel ? ` (${shortLabel})` : '';
       const groupKey = `Pfinztal${timeSuffix}`;
       if (!groupedRegistrations[groupKey]) groupedRegistrations[groupKey] = [];
       groupedRegistrations[groupKey].push({ ...reg, kurs: 'Musikkurs für Kinder (Pfinztal)' });
@@ -79,7 +83,7 @@ async function exportToExcel() {
       // Excel Tabellenblatt-Namen dürfen maximal 31 Zeichen lang sein und keine bestimmten Sonderzeichen enthalten
       let baseName = groupKey.replace(/[\\/*?:\[\]]/g, '').substring(0, 28).trim();
       if (!baseName) baseName = `Kurs ${sheetCounter}`;
-      
+
       let safeSheetName = baseName;
       let counter = 1;
       while (workbook.getWorksheet(safeSheetName)) {
@@ -118,16 +122,27 @@ async function exportToExcel() {
           medien: reg.medien ? 'Ja' : 'Nein',
         });
       });
-      
+
       sheetCounter++;
     }
 
-    // Datei speichern
-    const filePath = path.join(__dirname, 'kursanmeldungen-export.xlsx');
+    // Datei außerhalb des Git-Repositories in iCloud Drive speichern
+    const defaultExportDir = path.join(
+      os.homedir(),
+      'Library',
+      'Mobile Documents',
+      'com~apple~CloudDocs',
+      'Kleine Musikschule',
+      'Kurse',
+    );
+    const exportDir = process.argv[2] || process.env.EXPORT_DIR || defaultExportDir;
+    fs.mkdirSync(exportDir, { recursive: true });
+    const dateStamp = new Date().toISOString().slice(0, 10);
+    const filePath = path.join(exportDir, `kursanmeldungen-export-${dateStamp}.xlsx`);
     await workbook.xlsx.writeFile(filePath);
-    
-    console.log(`\n✅ Erfolgreich exportiert!`);
-    console.log(`Es wurden ${totalCount} Anmeldungen in ${Object.keys(groupedRegistrations).length} Tabellenblätter (Kurse) aufgeteilt und gespeichert in:`);
+
+    console.log(`\nErfolgreich exportiert!`);
+    console.log(`Es wurden ${totalCount} Anmeldungen in ${Object.keys(groupedRegistrations).length} Tabellenblätter (Kurse) aufgeteilt und außerhalb des Projekts gespeichert in:`);
     console.log(filePath);
 
   } catch (error) {
