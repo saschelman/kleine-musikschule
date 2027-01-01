@@ -1,19 +1,39 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="de">
 <head>
-<meta charset="utf-8">
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="supported-color-schemes" content="light dark">
+  <style>
+    :root {
+      color-scheme: light dark;
+      supported-color-schemes: light dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      body {
+        background-color: #121316 !important;
+        color: #f0f1f4 !important;
+      }
+      .sig-text { color: #e4e6eb !important; }
+      .sig-strong { color: #f5f6f8 !important; }
+      .sig-muted { color: #b8bec8 !important; }
+      .sig-link { color: #ffb067 !important; }
+      .sig-divider { border-left-color: #463a2c !important; }
+      .sig-logo-pill { background-color: #fdfaf6 !important; border-radius: 12px !important; }
+    }
+  </style>
 </head>
-<body style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; background-color: #ffffff; padding: 20px; color: #333; margin: 0;">
+<body style="font-family: 'Source Sans Pro', 'Helvetica Neue', Helvetica, Arial, sans-serif; background-color: #ffffff; padding: 20px; color: #222222; margin: 0;">
 
   <!-- LOGO (TOP) -->
   <div style="margin-bottom: 30px;">
     <a href="https://www.kleine-musikschule.de/" style="text-decoration: none; display: inline-block;">
-      <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" class="sig-logo-pill" style="border-collapse: collapse; background-color: #fdfaf6; border-radius: 12px;">
         <tr>
-          <td valign="middle" style="padding: 0 12px 0 0;">
+          <td valign="middle" style="padding: 10px 12px 10px 16px;">
             <img src="https://www.kleine-musikschule.de/images/logo-email.png" alt="Logo der kleinen Musikschule Karlsruhe" width="102" height="60" style="display: block; width: 102px; height: 60px; border: 0;">
           </td>
-          <td valign="middle" align="left" style="padding: 4px 0 0 0; text-align: left; font-family: 'Source Sans Pro', 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: -0.015em;">
+          <td valign="middle" align="left" style="padding: 14px 18px 10px 0; text-align: left; font-family: 'Source Sans Pro', 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: -0.015em;">
             <div style="font-size: 23px; font-weight: 700; line-height: 0.95; color: #d95b43;">kleine</div>
             <div style="font-size: 18px; font-weight: 600; line-height: 1.05; color: #1c345c; margin-top: 1px;">musikschule</div>
           </td>
@@ -23,7 +43,7 @@
   </div>
   
   <!-- INHALT / TEXT (Hier schreibst du deine E-Mail) -->
-  <div style="font-size: 16px; line-height: 1.6; min-height: 80px;">
+  <div class="sig-text" style="font-size: 16px; line-height: 1.6; min-height: 80px;">
     
     <br><br>
     
@@ -31,10 +51,10 @@
   
   <!-- FOOTER (BOTTOM) -->
   <div style="margin-top: 30px; font-family: 'Source Sans Pro', 'Helvetica Neue', Helvetica, Arial, sans-serif;">
-    <p style="font-size: 16px; line-height: 1.5; margin: 0 0 15px 0; color: #2c2c2c;">
+    <p class="sig-text" style="font-size: 16px; line-height: 1.5; margin: 0 0 15px 0; color: #222222;">
       Herzliche musikalische Grüße,<br>
-      <strong style="color: #1c345c;">Alexander Flöter</strong><br>
-      <span style="color: #645d56; font-size: 14px;">Kleine Musikschule Karlsruhe</span>
+      <strong class="sig-strong" style="color: #1a1a1a;">Alexander Flöter</strong><br>
+      <span class="sig-muted" style="color: #55504a; font-size: 14px;">Kleine Musikschule Karlsruhe</span>
     </p>
     
     <table cellpadding="0" cellspacing="0" border="0" style="margin-top: 15px;">
@@ -42,11 +62,11 @@
         <td valign="top" style="padding-right: 15px;">
           <img src="https://www.kleine-musikschule.de/images/alex-portrait-square.jpg" alt="Alexander Flöter" width="100" height="100" style="width: 100px; height: 100px; border-radius: 50%; border: 3px solid #ff9f43; display: block;">
         </td>
-        <td valign="middle" style="font-size: 14px; line-height: 1.55; color: #645d56; border-left: 2px solid #f6dcc0; padding-left: 15px;">
-          <strong style="color: #1c345c;">Telefon:</strong> <a href="tel:+4915208905901" style="color: #d95b43; text-decoration: none; font-weight: 600;">+49 152 0890 5901</a><br>
-          <strong style="color: #1c345c;">E-Mail:</strong> <a href="mailto:alex@kleine-musikschule.de" style="color: #d95b43; text-decoration: none; font-weight: 600;">alex@kleine-musikschule.de</a><br>
-          <strong style="color: #1c345c;">Web:</strong> <a href="https://www.kleine-musikschule.de" style="color: #d95b43; text-decoration: none; font-weight: 600;">kleine-musikschule.de</a><br>
-          <span style="font-size: 12px; color: #8c837a; display: block; margin-top: 5px;">Karlsruhe, Deutschland</span>
+        <td valign="middle" class="sig-divider sig-muted" style="font-size: 14px; line-height: 1.55; color: #55504a; border-left: 2px solid #f6dcc0; padding-left: 15px;">
+          <strong class="sig-strong" style="color: #1a1a1a;">Telefon:</strong> <a class="sig-link" href="tel:+4915208905901" style="color: #c84b31; text-decoration: none; font-weight: 600;">+49 152 0890 5901</a><br>
+          <strong class="sig-strong" style="color: #1a1a1a;">E-Mail:</strong> <a class="sig-link" href="mailto:alex@kleine-musikschule.de" style="color: #c84b31; text-decoration: none; font-weight: 600;">alex@kleine-musikschule.de</a><br>
+          <strong class="sig-strong" style="color: #1a1a1a;">Web:</strong> <a class="sig-link" href="https://www.kleine-musikschule.de" style="color: #c84b31; text-decoration: none; font-weight: 600;">kleine-musikschule.de</a><br>
+          <span class="sig-muted" style="font-size: 12px; color: #6e675f; display: block; margin-top: 5px;">Karlsruhe, Deutschland</span>
         </td>
       </tr>
     </table>
