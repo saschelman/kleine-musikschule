@@ -1,4 +1,10 @@
-require("dotenv").config();
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+const externalEnvPath = path.join(os.homedir(), ".kleine-musikschule.env");
+require("dotenv").config({
+  path: fs.existsSync(externalEnvPath) ? externalEnvPath : path.join(__dirname, ".env"),
+});
 const express = require("express");
 const helmet = require("helmet");
 const cors = require("cors");

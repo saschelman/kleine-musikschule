@@ -1,8 +1,15 @@
-const { PrismaClient } = require('@prisma/client');
-const ExcelJS = require('exceljs');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
+
+// Zugangsdaten bevorzugt außerhalb des Projektordners laden (~/.kleine-musikschule.env)
+const externalEnvPath = path.join(os.homedir(), '.kleine-musikschule.env');
+const localEnvPath = path.join(__dirname, '.env');
+const envPath = fs.existsSync(externalEnvPath) ? externalEnvPath : localEnvPath;
+require('dotenv').config({ path: envPath });
+
+const { PrismaClient } = require('@prisma/client');
+const ExcelJS = require('exceljs');
 
 const prisma = new PrismaClient();
 
