@@ -10,12 +10,11 @@ require('dotenv').config({ path: envPath });
 
 const { PrismaClient } = require('@prisma/client');
 const ExcelJS = require('exceljs');
-
 const prisma = new PrismaClient();
 
 async function exportToExcel() {
   console.log('Rufe Kursanmeldungen aus der Datenbank ab...');
-  
+
   try {
     const [pfinztalRegs, lesPetitsAmisRegs, drachenhoehleRegs, archiveRegs] = await Promise.all([
       prisma.kursPfinztal.findMany({ orderBy: { createdAt: 'desc' } }),
@@ -90,7 +89,7 @@ async function exportToExcel() {
       // Excel Tabellenblatt-Namen dürfen maximal 31 Zeichen lang sein und keine bestimmten Sonderzeichen enthalten
       let baseName = groupKey.replace(/[\\/*?:\[\]]/g, '').substring(0, 28).trim();
       if (!baseName) baseName = `Kurs ${sheetCounter}`;
-      
+
       let safeSheetName = baseName;
       let counter = 1;
       while (workbook.getWorksheet(safeSheetName)) {
@@ -129,7 +128,7 @@ async function exportToExcel() {
           medien: reg.medien ? 'Ja' : 'Nein',
         });
       });
-      
+
       sheetCounter++;
     }
 
@@ -147,7 +146,7 @@ async function exportToExcel() {
     const dateStamp = new Date().toISOString().slice(0, 10);
     const filePath = path.join(exportDir, `kursanmeldungen-export-${dateStamp}.xlsx`);
     await workbook.xlsx.writeFile(filePath);
-    
+
     console.log(`\nErfolgreich exportiert!`);
     console.log(`Es wurden ${totalCount} Anmeldungen in ${Object.keys(groupedRegistrations).length} Tabellenblätter (Kurse) aufgeteilt und außerhalb des Projekts gespeichert in:`);
     console.log(filePath);

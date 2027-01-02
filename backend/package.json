@@ -7,8 +7,9 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "db:push": "prisma db push",
-    "studio": "prisma studio",
+    "db:push": "node run-prisma.js db push",
+    "studio": "node run-prisma.js studio",
+    "export": "node export-excel.js",
     "postinstall": "prisma generate"
   },
   "engines": {
